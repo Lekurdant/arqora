@@ -21,7 +21,8 @@ export default defineConfig({
         actual: './actual.html',
         jarvis: './jarvis.html',
         gendevis: './gen-devis.html',
-        julie: './julie.html'
+        julie: './julie.html',
+        thanksgod: './thanksgod.html'
       }
     },
     copyPublicDir: true
