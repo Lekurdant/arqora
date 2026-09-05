@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Actual · Étude de cas — Arqova</title>
+<meta name="description" content="Case study : Actual, app mobile d'actualités françaises. Résumés IA vérifiés par deux juges, directs et radios, et les votes du Parlement en quasi-direct. Expo, Firebase, Gemini." />
+<link rel="icon" href="images/favicon.png" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" />
+<style>
+:root {
+  --paper: #f2ede3;
+  --paper-2: #e9e3d6;
+  --card: #fbf9f4;
+  --ink: #17150f;
+  --ink-2: #5c574c;
+  --ink-3: #8f897a;
+  --red: #b8321f;
+  --red-dim: rgba(184,50,31,0.10);
+  --line: rgba(23,21,15,0.10);
+  --line-strong: rgba(23,21,15,0.22);
+  --radius: 14px;
+  --radius-lg: 22px;
+  --radius-xl: 32px;
+  --font-sans: 'Geist', -apple-system, BlinkMacSystemFont, 'Inter', sans-serif;
+  --font-mono: 'Geist Mono', 'JetBrains Mono', monospace;
+  --font-display: 'Instrument Serif', Georgia, serif;
+  --maxw: 1240px;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: var(--paper); color: var(--ink); font-family: var(--font-sans); font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+body { overflow-x: hidden; background:
+  radial-gradient(ellipse 70% 40% at 50% -5%, rgba(184,50,31,0.10), transparent 60%),
+  radial-gradient(ellipse 50% 40% at 90% 20%, rgba(23,21,15,0.05), transparent 60%),
+  var(--paper); }
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+.wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 32px; }
+.section { padding: 120px 0; position: relative; }
+.section + .section { padding-top: 0; }
+
+.eyebrow { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-2); padding: 6px 12px; border: 1px solid var(--line-strong); border-radius: 999px; background: rgba(255,255,255,0.35); }
+.eyebrow .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--red); box-shadow: 0 0 10px rgba(184,50,31,0.6); }
+.h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(48px, 7vw, 100px); line-height: 1.0; letter-spacing: -0.025em; margin: 0; }
+.h2 { font-family: var(--font-display); font-weight: 400; font-size: clamp(38px, 4.6vw, 66px); line-height: 1.04; letter-spacing: -0.02em; margin: 0 0 12px; }
+.h3 { font-family: var(--font-sans); font-weight: 500; font-size: 20px; letter-spacing: -0.01em; margin: 0; }
+.italic { font-style: italic; }
+.lede { font-size: 19px; color: var(--ink-2); line-height: 1.55; max-width: 680px; }
+.mono { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.02em; color: var(--ink-3); }
+.red { color: var(--red); }
+
+/* Nav */
+.nav { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); z-index: 100; display: flex; align-items: center; gap: 28px; padding: 8px 8px 8px 14px; background: rgba(251,249,244,0.75); backdrop-filter: blur(20px) saturate(140%); -webkit-backdrop-filter: blur(20px) saturate(140%); border: 1px solid var(--line-strong); border-radius: 999px; box-shadow: 0 8px 32px rgba(23,21,15,0.12); }
+.nav-logo { display: flex; align-items: center; gap: 10px; font-family: var(--font-display); font-size: 22px; letter-spacing: -0.02em; }
+.nav-logo img { width: 26px; height: 26px; border-radius: 7px; }
+.nav-logo i { display: inline-block; width: 7px; height: 7px; background: var(--red); margin-left: -6px; margin-top: 8px; }
+.nav-links { display: flex; gap: 22px; font-size: 13px; color: var(--ink-2); }
+.nav-links a { text-decoration: none; transition: color 0.2s; }
+.nav-links a:hover { color: var(--ink); }
+.nav-cta { display: inline-flex; align-items: center; gap: 5px; padding: 7px 13px; background: var(--ink); color: var(--paper); border-radius: 999px; font-size: 11px; font-weight: 600; text-decoration: none; white-space: nowrap; transition: transform 0.2s; }
+.nav-cta:hover { transform: scale(1.04); }
+
+/* Hero */
+.hero { padding: 180px 0 80px; position: relative; text-align: center; }
+.hero-meta { display: flex; justify-content: center; gap: 36px; flex-wrap: wrap; margin-top: 56px; font-family: var(--font-mono); font-size: 11px; color: var(--ink-3); letter-spacing: 0.08em; text-transform: uppercase; }
+.hero-meta-item { display: flex; flex-direction: column; gap: 4px; align-items: center; }
+.hero-meta-item strong { font-family: var(--font-sans); color: var(--ink); font-weight: 500; font-size: 14px; letter-spacing: 0; text-transform: none; }
+.hero-stage { margin-top: 90px; display: flex; gap: 28px; justify-content: center; align-items: flex-end; perspective: 1400px; }
+.hero-stage .phone:nth-child(1) { transform: rotateY(14deg) translateY(30px); }
+.hero-stage .phone:nth-child(3) { transform: rotateY(-14deg) translateY(30px); }
+.hero-stage .phone:nth-child(2) { transform: translateY(-10px) scale(1.06); z-index: 2; }
+
+/* Buttons */
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 999px; font-size: 14px; font-weight: 500; text-decoration: none; border: 1px solid transparent; cursor: pointer; transition: all 0.2s; font-family: var(--font-sans); }
+.btn-primary { background: var(--ink); color: var(--paper); }
+.btn-primary:hover { box-shadow: 0 10px 30px rgba(23,21,15,0.25); transform: translateY(-1px); }
+.btn-ghost { background: rgba(255,255,255,0.4); color: var(--ink); border-color: var(--line-strong); }
+.btn-ghost:hover { background: rgba(255,255,255,0.8); }
+
+/* Cards */
+.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 28px; position: relative; transition: all 0.3s; }
+.card:hover { border-color: var(--line-strong); transform: translateY(-2px); box-shadow: 0 20px 40px rgba(23,21,15,0.06); }
+.card-num { font-family: var(--font-mono); font-size: 11px; color: var(--red); letter-spacing: 0.1em; }
+.grid { display: grid; gap: 20px; }
+.grid-2 { grid-template-columns: repeat(2, 1fr); }
+.grid-3 { grid-template-columns: repeat(3, 1fr); }
+.grid-4 { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 900px) { .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; } }
+.section-head { display: flex; flex-direction: column; gap: 16px; margin-bottom: 64px; max-width: 760px; }
+.section-head .eyebrow { align-self: flex-start; }
+
+/* Marquee */
+.divider-marquee { border-top: 1px solid var(--line-strong); border-bottom: 1px solid var(--line-strong); padding: 18px 0; overflow: hidden; background: rgba(255,255,255,0.25); margin: 80px 0; }
+.marquee-track { display: flex; gap: 56px; white-space: nowrap; animation: marquee 40s linear infinite; font-family: var(--font-mono); font-size: 13px; color: var(--ink-2); text-transform: uppercase; letter-spacing: 0.12em; width: max-content; }
+.marquee-track span { display: inline-flex; align-items: center; gap: 12px; }
+.marquee-track .sep { color: var(--red); }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* Phone */
+.phone { width: 250px; height: 540px; border-radius: 40px; background: #0b0b0d; border: 1px solid #2a2a2e; padding: 8px; position: relative; box-shadow: 0 40px 80px rgba(23,21,15,0.35), inset 0 0 0 2px #1c1c20; flex-shrink: 0; transition: transform 0.6s cubic-bezier(.2,.8,.2,1); }
+.phone::before { content: ""; position: absolute; top: 16px; left: 50%; transform: translateX(-50%); width: 84px; height: 22px; background: #000; border-radius: 999px; z-index: 2; }
+.phone-screen { width: 100%; height: 100%; border-radius: 32px; overflow: hidden; background: var(--paper); position: relative; }
+.phone-screen img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.phone-caption { text-align: center; margin-top: 18px; }
+.phone-caption b { display: block; font-weight: 500; font-size: 14px; }
+.phone-caption span { font-family: var(--font-mono); font-size: 11px; color: var(--ink-3); letter-spacing: 0.06em; text-transform: uppercase; }
+.phones-row { display: flex; gap: 40px; justify-content: center; flex-wrap: wrap; align-items: flex-start; }
+
+/* Pipeline */
+.pipeline { padding: 50px 30px; border: 1px solid var(--line-strong); border-radius: var(--radius-xl); background: linear-gradient(180deg, rgba(255,255,255,0.5), rgba(255,255,255,0.15)); position: relative; overflow: hidden; }
+.pipeline-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 0; margin-top: 30px; }
+.pnode { display: flex; flex-direction: column; align-items: center; gap: 10px; flex-shrink: 0; width: 150px; text-align: center; }
+.pnode-icon { width: 60px; height: 60px; border-radius: 16px; background: var(--card); border: 1px solid var(--line-strong); display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-size: 26px; transition: all 0.4s; }
+.pnode.active .pnode-icon { background: var(--ink); color: var(--paper); border-color: var(--ink); box-shadow: 0 10px 30px rgba(23,21,15,0.25); transform: translateY(-4px); }
+.pnode b { font-size: 13px; font-weight: 500; }
+.pnode span { font-size: 12px; color: var(--ink-3); line-height: 1.4; }
+.pline { flex: 1; height: 2px; background: var(--line-strong); margin-top: 29px; position: relative; overflow: hidden; border-radius: 2px; }
+.pline-fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: var(--red); transition: width 0.9s ease; }
+@media (max-width: 900px) { .pipeline-row { flex-direction: column; gap: 24px; align-items: center; } .pline { display: none; } }
+
+/* Stat */
+.stat { text-align: center; padding: 36px 20px; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--card); }
+.stat b { display: block; font-family: var(--font-display); font-size: 56px; line-height: 1; letter-spacing: -0.03em; color: var(--ink); font-weight: 400; }
+.stat span { display: block; margin-top: 10px; font-size: 13px; color: var(--ink-2); }
+
+/* Pill */
+.pill { display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 999px; background: rgba(255,255,255,0.5); border: 1px solid var(--line-strong); font-family: var(--font-mono); font-size: 11px; color: var(--ink-2); letter-spacing: 0.04em; }
+.pill.red { color: var(--red); border-color: rgba(184,50,31,0.35); background: var(--red-dim); }
+
+/* Timeline */
+.timeline { display: flex; flex-direction: column; gap: 0; border-left: 2px solid var(--line-strong); margin-left: 8px; }
+.tl-item { position: relative; padding: 0 0 28px 28px; }
+.tl-item::before { content: ""; position: absolute; left: -7px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--paper); border: 2px solid var(--red); }
+.tl-item .mono { color: var(--red); margin-bottom: 4px; display: block; }
+.tl-item b { font-weight: 500; display: block; }
+.tl-item p { margin: 4px 0 0; font-size: 14px; color: var(--ink-2); }
+
+/* Reveal */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.8s ease, transform 0.8s cubic-bezier(.2,.8,.2,1); }
+.reveal.in { opacity: 1; transform: none; }
+
+/* Footer */
+.footer { padding: 80px 0 60px; border-top: 1px solid var(--line-strong); margin-top: 60px; text-align: center; color: var(--ink-3); font-size: 13px; }
+.footer-big { font-family: var(--font-display); font-size: clamp(90px, 16vw, 240px); line-height: 0.9; letter-spacing: -0.04em; color: rgba(23,21,15,0.06); margin: 40px 0 60px; user-select: none; pointer-events: none; }
+
+@media (max-width: 720px) {
+  .nav-links { display: none; }
+  .section { padding: 80px 0; }
+  .hero { padding: 140px 0 60px; }
+  .wrap { padding: 0 20px; }
+  .hero-stage { flex-direction: column; align-items: center; }
+  .hero-stage .phone { transform: none !important; }
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-logo"><img src="images/actual-icon.png" alt="" />Actual<i></i></div>
+  <div class="nav-links">
+    <a href="#produit">Produit</a>
+    <a href="#pipeline">Résumés IA</a>
+    <a href="#votes">Parlement</a>
+    <a href="#stack">Stack</a>
+  </div>
+  <a class="nav-cta" href="index.html">← Arqova</a>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="wrap">
+    <div style="display:flex;justify-content:center;margin-bottom:28px">
+      <span class="eyebrow"><span class="dot"></span>Étude de cas · 2026 · App mobile</span>
+    </div>
+
+    <h1 class="h1">
+      L'actu française,<br />
+      <span class="italic red">résumée et vérifiée.</span>
+    </h1>
+
+    <p class="lede" style="margin:32px auto 0">
+      Actual rassemble les JT, les directs et les radios en une édition du matin
+      résumée par l'IA, puis contrôlée par deux juges avant publication.
+      Et chaque vote du Parlement y devient une fiche lisible, dans le quart d'heure.
+    </p>
+
+    <div style="display:flex;gap:12px;justify-content:center;margin-top:36px;flex-wrap:wrap">
+      <a class="btn btn-primary" href="#produit">Découvrir l'app</a>
+      <a class="btn btn-ghost" href="#pipeline">Comment l'IA est vérifiée</a>
+    </div>
+
+    <div class="hero-meta">
+      <div class="hero-meta-item"><span>Rôle</span><strong>Solo · Produit + Design + Dev</strong></div>
+      <div class="hero-meta-item"><span>Période</span><strong>2026</strong></div>
+      <div class="hero-meta-item"><span>Plateformes</span><strong>Android · iOS</strong></div>
+      <div class="hero-meta-item"><span>Statut</span><strong class="red">● En production</strong></div>
+    </div>
+
+    <div class="hero-stage">
+      <div class="phone"><div class="phone-screen"><img src="images/actual-screen-votes-an.webp" alt="Actual · Ils ont voté" /></div></div>
+      <div class="phone"><div class="phone-screen"><img src="images/actual-screen-home.webp" alt="Actual · Édition du matin" /></div></div>
+      <div class="phone"><div class="phone-screen"><img src="images/actual-screen-vote-detail.webp" alt="Actual · Fiche d'un scrutin" /></div></div>
+    </div>
+  </div>
+</header>
+
+<div class="divider-marquee">
+  <div class="marquee-track">
+    <span>Édition du matin<span class="sep">◆</span></span><span>Résumés IA vérifiés<span class="sep">◆</span></span><span>Directs et radios<span class="sep">◆</span></span><span>Ils ont voté<span class="sep">◆</span></span><span>Push en quasi-direct<span class="sep">◆</span></span><span>Widgets Android<span class="sep">◆</span></span>
+    <span>Édition du matin<span class="sep">◆</span></span><span>Résumés IA vérifiés<span class="sep">◆</span></span><span>Directs et radios<span class="sep">◆</span></span><span>Ils ont voté<span class="sep">◆</span></span><span>Push en quasi-direct<span class="sep">◆</span></span><span>Widgets Android<span class="sep">◆</span></span>
+  </div>
+</div>
+
+<!-- PROBLÈME -->
+<section class="section" id="probleme">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow"><span class="dot"></span>01 · Le constat</span>
+      <h2 class="h2">Trop de vidéos, <span class="italic red">pas assez de temps.</span></h2>
+      <p class="lede">L'information française vit sur YouTube : JT, directs, débats, enquêtes. Des heures par jour. Et quand l'IA résume, elle invente des noms. Actual part de ces deux contraintes.</p>
+    </div>
+    <div class="grid grid-3">
+      <div class="card reveal">
+        <div class="card-num">CONSTAT · 01</div>
+        <h3 class="h3" style="margin:14px 0 10px">Des heures d'actualité par jour</h3>
+        <p style="margin:0;font-size:14px;color:var(--ink-2)">Une vingtaine de chaînes sélectionnées à la main, des directs de plusieurs heures. Personne ne regarde tout. Il faut un résumé fidèle, rangé par rubrique, prêt le matin.</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-num">CONSTAT · 02</div>
+        <h3 class="h3" style="margin:14px 0 10px">Les votes du Parlement sont illisibles</h3>
+        <p style="margin:0;font-size:14px;color:var(--ink-2)">« Texte de la commission mixte paritaire », « motion de rejet préalable ». Le jargon cache le sort de la loi. Il faut dire qui a voté quoi, et ce que ça change.</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-num">CONSTAT · 03</div>
+        <h3 class="h3" style="margin:14px 0 10px">L'IA seule n'est pas fiable</h3>
+        <p style="margin:0;font-size:14px;color:var(--ink-2)">Un modèle rapide invente des chiffres et des noms. Chaque résumé est donc relu par deux juges automatiques. Un résumé refusé n'est jamais publié.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUIT -->
+<section class="section" id="produit">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow"><span class="dot"></span>02 · Le produit</span>
+      <h2 class="h2">Un journal du matin, <span class="italic red">qui se lit en 3 minutes.</span></h2>
+      <p class="lede">Une interface éditoriale, chaleureuse, loin des fils infinis. Typographie de journal, cartes claires, chiffres officiels.</p>
+    </div>
+
+    <div class="grid grid-3" style="margin-bottom:80px">
+      <div class="card reveal">
+        <div class="pill red">Édition du matin</div>
+        <h3 class="h3" style="margin:16px 0 8px">« Bonjour, voici l'essentiel. »</h3>
+        <p style="margin:0;font-size:14px;color:var(--ink-2)">Les publications depuis la veille, résumées et rangées par rubrique : la une, société, monde, idées, enquêtes.</p>
+      </div>
+      <div class="card reveal">
+        <div class="pill red">Directs et radios</div>
+        <h3 class="h3" style="margin:16px 0 8px">Les chaînes info en direct, 8 radios</h3>
+        <p style="margin:0;font-size:14px;color:var(--ink-2)">franceinfo, LCI, les directs YouTube détectés sans quota supplémentaire, et un lecteur radio qui continue en arrière-plan.</p>
+      </div>
+      <div class="card reveal">
+        <div class="pill red">Résumé à la demande</div>
+        <h3 class="h3" style="margin:16px 0 8px">Un résumé qui s'écrit sous les yeux</h3>
+        <p style="margin:0;font-size:14px;color:var(--ink-2)">Thèse, essentiel, puces, puis « Je vérifie les faits… ». Si l'on quitte avant la fin, une notification prévient quand c'est prêt.</p>
+      </div>
+      <div class="card reveal">
+        <div class="pill red">Ils ont voté</div>
+        <h3 class="h3" style="margin:16px 0 8px">Le Parlement, texte par texte</h3>
+        <p style="margin:0;font-size:14px;color:var(--ink-2)">Assemblée nationale et Parlement européen. Chiffres officiels, position de chaque groupe, explication IA d'après les débats en séance.</p>
+      </div>
+      <div class="card reveal">
+        <div class="pill red">Ton fil</div>
+        <h3 class="h3" style="margin:16px 0 8px">Rien que tes chaînes</h3>
+        <p style="margin:0;font-size:14px;color:var(--ink-2)">On suit des chaînes depuis Explorer, et un brief quotidien personnalisé se construit, avec ses propres notifications.</p>
+      </div>
+      <div class="card reveal">
+        <div class="pill red">Widgets Android</div>
+        <h3 class="h3" style="margin:16px 0 8px">Le brief et le dernier vote, sur l'écran d'accueil</h3>
+        <p style="margin:0;font-size:14px;color:var(--ink-2)">Deux widgets natifs : l'édition du matin en un coup d'œil, et le dernier scrutin avec son résultat.</p>
+      </div>
+    </div>
+
+    <div class="phones-row reveal">
+      <div>
+        <div class="phone"><div class="phone-screen"><img src="images/actual-screen-video.webp" alt="Page vidéo avec résumé" /></div></div>
+        <div class="phone-caption"><b>Page vidéo</b><span>Lecteur · résumé · transcription</span></div>
+      </div>
+      <div>
+        <div class="phone"><div class="phone-screen"><img src="images/actual-screen-explorer.webp" alt="Explorer les chaînes" /></div></div>
+        <div class="phone-caption"><b>Explorer</b><span>Chaînes et radios sélectionnées</span></div>
+      </div>
+      <div>
+        <div class="phone"><div class="phone-screen"><img src="images/actual-screen-live.webp" alt="Direct franceinfo et radio" /></div></div>
+        <div class="phone-caption"><b>Le direct</b><span>Chaîne info + lecteur radio</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PIPELINE -->
+<section class="section" id="pipeline">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow"><span class="dot"></span>03 · Les résumés IA</span>
+      <h2 class="h2">Rapide au clic, <span class="italic red">jugé avant publication.</span></h2>
+      <p class="lede">Le défi : résumer des centaines de vidéos par jour avec des quotas gratuits, sans jamais publier un fait inventé. La réponse est une chaîne à deux vitesses, entièrement automatisée côté serveur.</p>
+    </div>
+
+    <div class="pipeline reveal">
+      <div class="mono" style="color:var(--red)">CHAÎNE DE TRAITEMENT · CLOUD FUNCTIONS</div>
+      <div class="pipeline-row" id="pipelineRow">
+        <div class="pnode"><div class="pnode-icon">1</div><b>Nouvelle vidéo</b><span>Détectée toutes les 30 min sur les chaînes suivies</span></div>
+        <div class="pline"><div class="pline-fill"></div></div>
+        <div class="pnode"><div class="pnode-icon">2</div><b>Transcription</b><span>Sous-titres YouTube, ou lecture directe de la vidéo par Gemini</span></div>
+        <div class="pline"><div class="pline-fill"></div></div>
+        <div class="pnode"><div class="pnode-icon">3</div><b>Résumé</b><span>Modèle léger au clic, modèle de fond en arrière-plan</span></div>
+        <div class="pline"><div class="pline-fill"></div></div>
+        <div class="pnode"><div class="pnode-icon">4</div><b>Deux juges</b><span>Fidélité au matériau, puis relecture à l'aveugle</span></div>
+        <div class="pline"><div class="pline-fill"></div></div>
+        <div class="pnode"><div class="pnode-icon">5</div><b>Publié</b><span>Édition du matin, push « résumé prêt »</span></div>
+      </div>
+    </div>
+
+    <div class="grid grid-3" style="margin-top:24px">
+      <div class="card reveal">
+        <div class="card-num">DÉCISION · 01</div>
+        <h3 class="h3" style="margin:14px 0 10px">Deux modèles, deux vitesses</h3>
+        <p style="margin:0;font-size:14px;color:var(--ink-2)">Un modèle léger répond en quelques secondes quand on ouvre une vidéo. Un modèle plus lourd repasse derrière toutes les 10 minutes et remplace le résumé s'il fait mieux. Choisi après un banc sur 6 vraies vidéos, de 1 minute à 4 heures.</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-num">DÉCISION · 02</div>
+        <h3 class="h3" style="margin:14px 0 10px">Un moissonneur sur PC</h3>
+        <p style="margin:0;font-size:14px;color:var(--ink-2)">YouTube bloque les serveurs, pas les box résidentielles. Un petit script Node tourne sur un PC, récupère les sous-titres des vidéos longues, et les téléphones ne servent que de filet de secours.</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-num">DÉCISION · 03</div>
+        <h3 class="h3" style="margin:14px 0 10px">Le refus est une réponse</h3>
+        <p style="margin:0;font-size:14px;color:var(--ink-2)">Un résumé rejeté par les juges retourne au bloc court, jamais à l'écran. Zéro nom inventé sur le modèle de fond, mesuré sur le banc. Le coût reste dans les quotas gratuits.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VOTES -->
+<section class="section" id="votes">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow"><span class="dot"></span>04 · Ils ont voté</span>
+      <h2 class="h2">Chaque scrutin, <span class="italic red">dans le quart d'heure.</span></h2>
+      <p class="lede">Les données publiques du Parlement arrivent la nuit, en JSON et en jargon. Actual les lit en journée sur les pages publiques, les traduit, et prévient les abonnés dès que les députés ont voté.</p>
+    </div>
+
+    <div class="grid grid-2" style="align-items:start">
+      <div class="reveal">
+        <div class="timeline">
+          <div class="tl-item"><span class="mono">TOUTES LES 10 MIN · 9H → MINUIT</span><b>Lecture des pages de l'Assemblée</b><p>Les 20 derniers scrutins sont relus, reconstruits au format open data et passés au même analyseur que le fichier officiel de la nuit.</p></div>
+          <div class="tl-item"><span class="mono">DANS LE QUART D'HEURE</span><b>La fiche apparaît dans l'app</b><p>Chiffres officiels, position majoritaire de chaque groupe, importance du vote (texte entier, motion de censure, motion de rejet).</p></div>
+          <div class="tl-item"><span class="mono">DANS LA FOULÉE</span><b>Push « Ils viennent de voter »</b><p>Les abonnés reçoivent le résultat. Dans l'app, une bulle glisse depuis le haut, quel que soit l'onglet ouvert.</p></div>
+          <div class="tl-item"><span class="mono">LA NUIT</span><b>Explication refaite avec le compte rendu</b><p>Quand le compte rendu de séance est publié, l'IA réécrit « ce qu'ils ont dit » groupe par groupe. Une réécriture refusée par les juges garde la version d'avant.</p></div>
+          <div class="tl-item" style="padding-bottom:0"><span class="mono">CHAQUE LUNDI · 9H30</span><b>Lecture des partis</b><p>« Ce que disent ses votes » est recalculé par parti. L'ancienne lecture reste tant que la base n'a pas assez bougé.</p></div>
+        </div>
+      </div>
+      <div class="phones-row reveal" style="gap:24px">
+        <div>
+          <div class="phone"><div class="phone-screen"><img src="images/actual-screen-vote-detail.webp" alt="Fiche d'un scrutin" /></div></div>
+          <div class="phone-caption"><b>Fiche du scrutin</b><span>Résultat · majorité requise</span></div>
+        </div>
+        <div>
+          <div class="phone"><div class="phone-screen"><img src="images/actual-screen-vote-detail-2.webp" alt="Qui a voté quoi" /></div></div>
+          <div class="phone-caption"><b>Qui a voté quoi</b><span>Position de chaque groupe</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CHIFFRES -->
+<section class="section" id="chiffres">
+  <div class="wrap">
+    <div class="grid grid-4">
+      <div class="stat reveal"><b>25</b><span>Cloud Functions en production</span></div>
+      <div class="stat reveal"><b>2</b><span>juges automatiques par résumé</span></div>
+      <div class="stat reveal"><b>10<span style="font-size:28px"> min</span></b><span>entre un vote et sa fiche dans l'app</span></div>
+      <div class="stat reveal"><b>1</b><span>personne, du design aux mises à jour OTA</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- STACK -->
+<section class="section" id="stack">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow"><span class="dot"></span>05 · Stack technique</span>
+      <h2 class="h2">Tout assumé <span class="italic red">en solo.</span></h2>
+      <p class="lede">De la maquette aux mises à jour en production, en passant par les refus d'Apple et les quotas de YouTube.</p>
+    </div>
+    <div class="grid grid-3">
+      <div class="card reveal">
+        <div class="mono" style="margin-bottom:18px;color:var(--red)">MOBILE</div>
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div><div style="font-size:15px;font-weight:500">Expo · React Native</div><div style="font-size:13px;color:var(--ink-2);margin-top:2px">Expo Router, TanStack Query, NativeWind</div></div>
+          <div><div style="font-size:15px;font-weight:500">EAS Build + Update</div><div style="font-size:13px;color:var(--ink-2);margin-top:2px">Mises à jour OTA sans repasser par les stores</div></div>
+          <div><div style="font-size:15px;font-weight:500">Widgets natifs Android</div><div style="font-size:13px;color:var(--ink-2);margin-top:2px">Brief du matin, dernier vote</div></div>
+        </div>
+      </div>
+      <div class="card reveal">
+        <div class="mono" style="margin-bottom:18px;color:var(--red)">SERVEUR</div>
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div><div style="font-size:15px;font-weight:500">Firebase</div><div style="font-size:13px;color:var(--ink-2);margin-top:2px">Firestore, 25 Cloud Functions, push</div></div>
+          <div><div style="font-size:15px;font-weight:500">YouTube Data API</div><div style="font-size:13px;color:var(--ink-2);margin-top:2px">Chaînes, vidéos, directs détectés sans quota</div></div>
+          <div><div style="font-size:15px;font-weight:500">Open data Parlement</div><div style="font-size:13px;color:var(--ink-2);margin-top:2px">Assemblée nationale + HowTheyVote (UE)</div></div>
+        </div>
+      </div>
+      <div class="card reveal">
+        <div class="mono" style="margin-bottom:18px;color:var(--red)">IA</div>
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div><div style="font-size:15px;font-weight:500">Gemini</div><div style="font-size:13px;color:var(--ink-2);margin-top:2px">Résumé au clic, lecture directe des vidéos, juges</div></div>
+          <div><div style="font-size:15px;font-weight:500">Gemma</div><div style="font-size:13px;color:var(--ink-2);margin-top:2px">Résumés de fond, 14 400 par jour dans le gratuit</div></div>
+          <div><div style="font-size:15px;font-weight:500">Moissonneur Node</div><div style="font-size:13px;color:var(--ink-2);margin-top:2px">Sous-titres des vidéos longues, depuis un PC</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="contact" class="footer">
+  <div class="wrap">
+    <span class="eyebrow"><span class="dot"></span>Disponible pour de nouveaux projets</span>
+    <div class="footer-big">Actual</div>
+    <div style="margin-bottom:32px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+      <a class="btn btn-primary" href="/projet">Discuter d'un projet →</a>
+      <a class="btn btn-ghost" href="index.html">← Retour au site</a>
+    </div>
+    <div class="mono" style="color:var(--ink-3)">© 2026 Arqova · Étude de cas portfolio · Produit + Design + Dev</div>
+  </div>
+</footer>
+
+<script>
+  (function(){
+    var nodes = document.querySelectorAll('#pipelineRow .pnode');
+    var fills = document.querySelectorAll('#pipelineRow .pline-fill');
+    var i = 0;
+    function tick(){
+      nodes.forEach(function(n, idx){ n.classList.toggle('active', idx === i); });
+      fills.forEach(function(f, idx){ f.style.width = i > idx ? '100%' : (i === idx ? '60%' : '0%'); });
+      i = (i + 1) % nodes.length;
+    }
+    tick(); setInterval(tick, 1800);
+    var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+  })();
+</script>
+
+</body>
+</html>

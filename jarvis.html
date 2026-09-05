@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Jarvis · Étude de cas — Arqova</title>
+<meta name="description" content="Case study : Jarvis, assistant vocal personnel en français. Deux cerveaux (Gemini Flash + Claude Opus via Agent SDK), voix temps réel, mémoire Markdown + Git, agenda, mails, tâches." />
+<link rel="icon" href="images/favicon.png" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" />
+<style>
+:root {
+  --bg-0: #07070a;
+  --bg-1: #0e0d14;
+  --bg-card: rgba(255,255,255,0.035);
+  --line: rgba(255,255,255,0.08);
+  --line-strong: rgba(255,255,255,0.18);
+  --fg: #f3efe7;
+  --fg-muted: #b3ada2;
+  --fg-dim: #7a756c;
+  --amber: #f0b35a;
+  --amber-dim: rgba(240,179,90,0.16);
+  --violet: #a48cf7;
+  --violet-dim: rgba(164,140,247,0.16);
+  --rose: #f28cb0;
+  --radius: 14px;
+  --radius-lg: 22px;
+  --radius-xl: 32px;
+  --font-sans: 'Geist', -apple-system, BlinkMacSystemFont, 'Inter', sans-serif;
+  --font-mono: 'Geist Mono', 'JetBrains Mono', monospace;
+  --font-display: 'Instrument Serif', Georgia, serif;
+  --maxw: 1240px;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: var(--bg-0); color: var(--fg); font-family: var(--font-sans); font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+body { overflow-x: hidden; background:
+  radial-gradient(ellipse 70% 45% at 50% -10%, rgba(240,179,90,0.12), transparent 60%),
+  radial-gradient(ellipse 50% 40% at 85% 25%, rgba(164,140,247,0.10), transparent 60%),
+  radial-gradient(ellipse 40% 40% at 10% 60%, rgba(242,140,176,0.06), transparent 60%),
+  var(--bg-0); }
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+.wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 32px; }
+.section { padding: 120px 0; position: relative; }
+.section + .section { padding-top: 0; }
+
+.eyebrow { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--fg-dim); padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: rgba(255,255,255,0.02); }
+.eyebrow .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--amber); box-shadow: 0 0 10px var(--amber); }
+.h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(48px, 7vw, 100px); line-height: 1.0; letter-spacing: -0.025em; margin: 0; }
+.h2 { font-family: var(--font-display); font-weight: 400; font-size: clamp(38px, 4.6vw, 66px); line-height: 1.04; letter-spacing: -0.02em; margin: 0 0 12px; }
+.h3 { font-family: var(--font-sans); font-weight: 500; font-size: 20px; letter-spacing: -0.01em; margin: 0; }
+.italic { font-style: italic; }
+.lede { font-size: 19px; color: var(--fg-muted); line-height: 1.55; max-width: 680px; }
+.mono { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.02em; color: var(--fg-dim); }
+.amber { color: var(--amber); }
+.violet { color: var(--violet); }
+.grad { background: linear-gradient(90deg, var(--amber), var(--rose) 55%, var(--violet)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* Nav */
+.nav { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); z-index: 100; display: flex; align-items: center; gap: 28px; padding: 8px 8px 8px 14px; background: rgba(14,13,20,0.7); backdrop-filter: blur(20px) saturate(140%); -webkit-backdrop-filter: blur(20px) saturate(140%); border: 1px solid var(--line); border-radius: 999px; box-shadow: 0 8px 32px rgba(0,0,0,0.5); }
+.nav-logo { display: flex; align-items: center; gap: 10px; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.3em; text-transform: uppercase; }
+.nav-logo img { width: 26px; height: 26px; }
+.nav-links { display: flex; gap: 22px; font-size: 13px; color: var(--fg-muted); }
+.nav-links a { text-decoration: none; transition: color 0.2s; }
+.nav-links a:hover { color: var(--fg); }
+.nav-cta { display: inline-flex; align-items: center; gap: 5px; padding: 7px 13px; background: var(--amber); color: #1a1206; border-radius: 999px; font-size: 11px; font-weight: 600; text-decoration: none; white-space: nowrap; transition: transform 0.2s; }
+.nav-cta:hover { transform: scale(1.04); }
+
+/* Hero */
+.hero { padding: 180px 0 80px; position: relative; text-align: center; }
+.hero-meta { display: flex; justify-content: center; gap: 36px; flex-wrap: wrap; margin-top: 56px; font-family: var(--font-mono); font-size: 11px; color: var(--fg-dim); letter-spacing: 0.08em; text-transform: uppercase; }
+.hero-meta-item { display: flex; flex-direction: column; gap: 4px; align-items: center; }
+.hero-meta-item strong { font-family: var(--font-sans); color: var(--fg); font-weight: 500; font-size: 14px; letter-spacing: 0; text-transform: none; }
+
+/* Buttons */
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 999px; font-size: 14px; font-weight: 500; text-decoration: none; border: 1px solid transparent; cursor: pointer; transition: all 0.2s; font-family: var(--font-sans); }
+.btn-primary { background: var(--amber); color: #1a1206; }
+.btn-primary:hover { box-shadow: 0 0 30px var(--amber-dim); transform: translateY(-1px); }
+.btn-ghost { background: rgba(255,255,255,0.04); color: var(--fg); border-color: var(--line); }
+.btn-ghost:hover { background: rgba(255,255,255,0.08); }
+
+/* Window frame */
+.window { border-radius: var(--radius-xl); border: 1px solid var(--line-strong); background: #000; overflow: hidden; box-shadow: 0 50px 120px rgba(0,0,0,0.7), 0 0 80px rgba(240,179,90,0.08); position: relative; }
+.window-bar { height: 38px; display: flex; align-items: center; gap: 8px; padding: 0 16px; background: rgba(255,255,255,0.03); border-bottom: 1px solid var(--line); }
+.window-bar i { width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,0.12); display: inline-block; }
+.window-bar span { margin-left: auto; font-family: var(--font-mono); font-size: 11px; color: var(--fg-dim); letter-spacing: 0.1em; }
+.window img { width: 100%; height: auto; }
+
+/* Cards */
+.card { background: var(--bg-card); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 28px; position: relative; transition: all 0.3s; backdrop-filter: blur(6px); }
+.card:hover { border-color: var(--line-strong); transform: translateY(-2px); }
+.card-num { font-family: var(--font-mono); font-size: 11px; color: var(--amber); letter-spacing: 0.1em; }
+.grid { display: grid; gap: 20px; }
+.grid-2 { grid-template-columns: repeat(2, 1fr); }
+.grid-3 { grid-template-columns: repeat(3, 1fr); }
+.grid-4 { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 900px) { .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; } }
+.section-head { display: flex; flex-direction: column; gap: 16px; margin-bottom: 64px; max-width: 760px; }
+.section-head .eyebrow { align-self: flex-start; }
+
+/* Marquee */
+.divider-marquee { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 18px 0; overflow: hidden; background: rgba(255,255,255,0.015); margin: 80px 0; }
+.marquee-track { display: flex; gap: 56px; white-space: nowrap; animation: marquee 40s linear infinite; font-family: var(--font-mono); font-size: 13px; color: var(--fg-muted); text-transform: uppercase; letter-spacing: 0.12em; width: max-content; }
+.marquee-track span { display: inline-flex; align-items: center; gap: 12px; }
+.marquee-track .sep { color: var(--amber); }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* Brains */
+.brain { padding: 36px; border-radius: var(--radius-xl); border: 1px solid var(--line); position: relative; overflow: hidden; background: var(--bg-card); }
+.brain.fast { background: radial-gradient(ellipse at top left, rgba(240,179,90,0.16), transparent 60%), var(--bg-card); }
+.brain.deep { background: radial-gradient(ellipse at top left, rgba(164,140,247,0.18), transparent 60%), var(--bg-card); }
+.brain .tag { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; }
+.brain h3 { font-family: var(--font-display); font-weight: 400; font-size: 40px; letter-spacing: -0.02em; margin: 10px 0 14px; line-height: 1.05; }
+.brain p { margin: 0; color: var(--fg-muted); font-size: 15px; }
+.brain ul { margin: 18px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 14px; }
+.brain li { display: flex; gap: 10px; align-items: flex-start; }
+.brain li::before { content: "◆"; font-size: 9px; margin-top: 6px; }
+.brain.fast li::before { color: var(--amber); }
+.brain.deep li::before { color: var(--violet); }
+
+/* Latency bar */
+.lat { margin-top: 28px; padding: 32px 30px 26px; border: 1px solid var(--line); border-radius: var(--radius-xl); background: rgba(0,0,0,0.3); }
+.lat-track { position: relative; height: 4px; background: var(--line); border-radius: 4px; margin: 46px 0 14px; }
+.lat-track .fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 4px; background: linear-gradient(90deg, var(--amber), var(--violet)); transition: width 2.4s cubic-bezier(.2,.8,.2,1); }
+.lat-mark { position: absolute; top: -40px; transform: translateX(-50%); text-align: center; white-space: nowrap; }
+.lat-mark::after { content: ""; position: absolute; left: 50%; top: 34px; width: 10px; height: 10px; border-radius: 50%; background: var(--bg-0); border: 2px solid var(--amber); transform: translateX(-50%); }
+.lat-mark.v::after { border-color: var(--violet); }
+.lat-mark b { display: block; font-family: var(--font-display); font-size: 22px; font-weight: 400; line-height: 1; }
+.lat-mark span { font-family: var(--font-mono); font-size: 10px; color: var(--fg-dim); letter-spacing: 0.08em; text-transform: uppercase; }
+.lat-legend { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 11px; color: var(--fg-dim); letter-spacing: 0.06em; }
+@media (max-width: 720px) { .lat-mark b { font-size: 16px; } .lat-mark span { display: none; } }
+
+/* Chat mock */
+.chat { border-radius: var(--radius-xl); border: 1px solid var(--line); background: rgba(0,0,0,0.35); padding: 28px; display: flex; flex-direction: column; gap: 14px; position: relative; overflow: hidden; }
+.chat::before { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 60% 50% at 80% 100%, rgba(164,140,247,0.12), transparent 60%); pointer-events: none; }
+.bubble { max-width: 78%; padding: 12px 16px; border-radius: 18px; font-size: 14px; line-height: 1.45; position: relative; backdrop-filter: blur(10px); }
+.bubble.me { align-self: flex-end; background: linear-gradient(135deg, rgba(240,179,90,0.35), rgba(242,140,176,0.28)); border: 1px solid rgba(240,179,90,0.3); }
+.bubble.ai { align-self: flex-start; background: rgba(255,255,255,0.05); border: 1px solid var(--line); }
+.bubble .who { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--fg-dim); margin-bottom: 4px; display: flex; gap: 8px; align-items: center; }
+.bubble .who .badge { padding: 2px 7px; border-radius: 999px; border: 1px solid var(--line); font-size: 9px; }
+.bubble .who .badge.v { color: var(--violet); border-color: rgba(164,140,247,0.4); }
+.bubble .who .badge.a { color: var(--amber); border-color: rgba(240,179,90,0.4); }
+.wave { display: flex; align-items: center; gap: 3px; height: 26px; align-self: flex-start; margin-top: 4px; }
+.wave i { width: 3px; border-radius: 3px; background: var(--amber); animation: wave 1.2s ease-in-out infinite; height: 8px; }
+.wave i:nth-child(2) { animation-delay: .1s } .wave i:nth-child(3) { animation-delay: .2s } .wave i:nth-child(4) { animation-delay: .3s } .wave i:nth-child(5) { animation-delay: .4s } .wave i:nth-child(6) { animation-delay: .5s } .wave i:nth-child(7) { animation-delay: .6s } .wave i:nth-child(8) { animation-delay: .7s }
+@keyframes wave { 0%,100% { height: 6px; opacity: .5 } 50% { height: 24px; opacity: 1 } }
+.chat-input { margin-top: 10px; display: flex; align-items: center; gap: 10px; padding: 10px 10px 10px 18px; border-radius: 999px; border: 1px solid var(--line-strong); background: rgba(255,255,255,0.03); font-size: 14px; color: var(--fg-dim); }
+.chat-input .mic { margin-left: auto; width: 34px; height: 34px; border-radius: 50%; background: radial-gradient(circle at 30% 30%, var(--amber), #8a5a1a); box-shadow: 0 0 20px var(--amber-dim); }
+
+/* Stat */
+.stat { text-align: center; padding: 36px 20px; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--bg-card); }
+.stat b { display: block; font-family: var(--font-display); font-size: 56px; line-height: 1; letter-spacing: -0.03em; font-weight: 400; }
+.stat span { display: block; margin-top: 10px; font-size: 13px; color: var(--fg-muted); }
+
+/* Pill */
+.pill { display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 999px; background: rgba(255,255,255,0.04); border: 1px solid var(--line); font-family: var(--font-mono); font-size: 11px; color: var(--fg-muted); letter-spacing: 0.04em; }
+.pill.amber { color: var(--amber); border-color: rgba(240,179,90,0.4); background: var(--amber-dim); }
+.pill.violet { color: var(--violet); border-color: rgba(164,140,247,0.4); background: var(--violet-dim); }
+
+/* Feature icon */
+.ficon { width: 42px; height: 42px; border-radius: 12px; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.05); border: 1px solid var(--line); font-size: 18px; margin-bottom: 18px; }
+
+/* Reveal */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.8s ease, transform 0.8s cubic-bezier(.2,.8,.2,1); }
+.reveal.in { opacity: 1; transform: none; }
+
+/* Footer */
+.footer { padding: 80px 0 60px; border-top: 1px solid var(--line); margin-top: 60px; text-align: center; color: var(--fg-dim); font-size: 13px; }
+.footer-big { font-family: var(--font-mono); font-size: clamp(60px, 12vw, 180px); letter-spacing: 0.3em; line-height: 0.9; color: rgba(255,255,255,0.04); margin: 40px 0 60px; user-select: none; pointer-events: none; text-transform: uppercase; }
+
+@media (max-width: 720px) {
+  .nav-links { display: none; }
+  .section { padding: 80px 0; }
+  .hero { padding: 140px 0 60px; }
+  .wrap { padding: 0 20px; }
+  .brain h3 { font-size: 30px; }
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-logo"><img src="images/jarvis-logo.png" alt="" />Jarvis</div>
+  <div class="nav-links">
+    <a href="#cerveaux">Cerveaux</a>
+    <a href="#voix">Voix</a>
+    <a href="#memoire">Mémoire</a>
+    <a href="#quotidien">Quotidien</a>
+    <a href="#stack">Stack</a>
+  </div>
+  <a class="nav-cta" href="index.html">← Arqova</a>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="wrap">
+    <div style="display:flex;justify-content:center;margin-bottom:28px">
+      <span class="eyebrow"><span class="dot"></span>R&amp;D interne · 2026 · Assistant vocal</span>
+    </div>
+
+    <h1 class="h1">
+      Un assistant vocal<br />
+      <span class="italic grad">qui te connaît.</span>
+    </h1>
+
+    <p class="lede" style="margin:32px auto 0">
+      Jarvis répond à la voix, en français, en moins d'une seconde. Il lit l'agenda,
+      les mails et les tâches, se souvient de tout dans une mémoire en Markdown,
+      et prend des initiatives sans jamais devenir agaçant.
+    </p>
+
+    <div style="display:flex;gap:12px;justify-content:center;margin-top:36px;flex-wrap:wrap">
+      <a class="btn btn-primary" href="#cerveaux">Comment il pense</a>
+      <a class="btn btn-ghost" href="#voix">Écouter la latence</a>
+    </div>
+
+    <div class="hero-meta">
+      <div class="hero-meta-item"><span>Rôle</span><strong>Solo · Architecture + Dev</strong></div>
+      <div class="hero-meta-item"><span>Période</span><strong>Août 2026 → aujourd'hui</strong></div>
+      <div class="hero-meta-item"><span>Surfaces</span><strong>Bureau · Web · Telegram</strong></div>
+      <div class="hero-meta-item"><span>Statut</span><strong class="amber">● En usage quotidien</strong></div>
+    </div>
+
+    <div class="window reveal in" style="margin-top:80px">
+      <div class="window-bar"><i></i><i></i><i></i><span>JARVIS · LOCALHOST:3939</span></div>
+      <img src="images/jarvis-ecran-accueil.webp" alt="Écran d'accueil de Jarvis : la sphère et le mot de passe à prononcer" />
+    </div>
+  </div>
+</header>
+
+<div class="divider-marquee">
+  <div class="marquee-track">
+    <span>Voix temps réel<span class="sep">◆</span></span><span>Deux cerveaux<span class="sep">◆</span></span><span>Mémoire Markdown + Git<span class="sep">◆</span></span><span>Agenda · Mails · Tâches<span class="sep">◆</span></span><span>Le professeur<span class="sep">◆</span></span><span>Le majordome<span class="sep">◆</span></span><span>1 561 tests<span class="sep">◆</span></span>
+    <span>Voix temps réel<span class="sep">◆</span></span><span>Deux cerveaux<span class="sep">◆</span></span><span>Mémoire Markdown + Git<span class="sep">◆</span></span><span>Agenda · Mails · Tâches<span class="sep">◆</span></span><span>Le professeur<span class="sep">◆</span></span><span>Le majordome<span class="sep">◆</span></span><span>1 561 tests<span class="sep">◆</span></span>
+  </div>
+</div>
+
+<!-- CERVEAUX -->
+<section class="section" id="cerveaux">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow"><span class="dot"></span>01 · Architecture</span>
+      <h2 class="h2">Deux cerveaux, <span class="italic amber">un seul interlocuteur.</span></h2>
+      <p class="lede">Un assistant vocal doit répondre tout de suite. Un assistant utile doit aller vérifier. Les deux ne tiennent pas dans le même modèle, alors Jarvis en a deux, et un routeur à règles qui ne demande jamais à une IA de décider.</p>
+    </div>
+
+    <div class="grid grid-2">
+      <div class="brain fast reveal">
+        <div class="tag amber">LA BOUCHE · GEMINI FLASH</div>
+        <h3>Parle en premier, à chaque tour.</h3>
+        <p>Rapide et peu coûteux, il tient environ 90 % de la conversation. Quand une question demande un fait, il ne devine pas : il dit une phrase courte et passe le relais.</p>
+        <ul>
+          <li>Réponse en flux, découpée en phrases, synthétisée pendant qu'il écrit encore</li>
+          <li>Marqueur d'escalade invisible, jamais prononcé</li>
+          <li>Secours automatique si l'API tombe, requête doublée après 1,5 s</li>
+        </ul>
+      </div>
+      <div class="brain deep reveal">
+        <div class="tag violet">LES MAINS · CLAUDE OPUS 5 · AGENT SDK</div>
+        <h3>Fouille, agit, et revient.</h3>
+        <p>Session chaude permanente. Il lit le vault, recoupe, écrit une note, lance une tâche de fond, envoie un mail après accord. Pendant ce temps la conversation continue.</p>
+        <ul>
+          <li>Outils MCP locaux : agenda, mails, Asana, tâches</li>
+          <li>Garde-fous : lire = libre, écrire = demander, secrets = jamais</li>
+          <li>Interchangeable avec Codex d'un interrupteur, même consigne, même dossier</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="lat reveal">
+      <div class="mono" style="color:var(--amber)">MESURÉ DE BOUT EN BOUT · UNE QUESTION QUI DEMANDE D'ALLER CHERCHER</div>
+      <div class="lat-track">
+        <div class="fill" id="latFill"></div>
+        <div class="lat-mark" style="left:0%"><b>0 s</b><span>Début de la question</span></div>
+        <div class="lat-mark" style="left:17%"><b>4,2 s</b><span>Fin de la question</span></div>
+        <div class="lat-mark" style="left:21%"><b>5,2 s</b><span>Phrase d'attente</span></div>
+        <div class="lat-mark" style="left:33%"><b>8,1 s</b><span>Gemini répond à la suite</span></div>
+        <div class="lat-mark v" style="left:100%"><b>24,5 s</b><span>Réponse de fond d'Opus</span></div>
+      </div>
+      <div class="lat-legend"><span>Chouc continue de parler pendant qu'Opus fouille</span><span>La réponse attend un blanc, personne n'est coupé</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- VOIX -->
+<section class="section" id="voix">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow"><span class="dot"></span>02 · La voix</span>
+      <h2 class="h2">Un pont maison, <span class="italic amber">pas une boîte noire.</span></h2>
+      <p class="lede">Le speech-to-speech a été rejeté : il perd le texte, donc la mémoire, les outils et les logs. Jarvis garde une cascade écoute → texte → cerveau → voix, et grappille les millisecondes à chaque étape.</p>
+    </div>
+
+    <div class="grid grid-2" style="align-items:start">
+      <div class="chat reveal">
+        <div class="mono" style="margin-bottom:6px">SESSION VOCALE · MODE CONTINU</div>
+        <div class="bubble me"><div class="who">Chouc · à la voix</div>salut, ma journée ?</div>
+        <div class="bubble ai"><div class="who">Jarvis <span class="badge a">Gemini</span></div>Bonjour Chouc. Trois rendez-vous, une tâche Asana qui traîne depuis mardi, et le dépôt next-julie a des fichiers non commités.</div>
+        <div class="bubble me"><div class="who">Chouc · à la voix</div>qu'est-ce qu'on avait décidé pour la galerie de Julie ?</div>
+        <div class="bubble ai"><div class="who">Jarvis <span class="badge a">Gemini</span></div>Je regarde dans le vault, je te dis ça.</div>
+        <div class="bubble ai"><div class="who">Jarvis <span class="badge v">Opus · vault</span></div>Le 22 août : rangées justifiées plutôt qu'une grille, deux œuvres par rangée maximum sur téléphone, et aucun mouvement au survol des vignettes.</div>
+        <div class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="chat-input">Parle à Jarvis…<div class="mic"></div></div>
+      </div>
+      <div class="grid" style="gap:16px">
+        <div class="card reveal">
+          <div class="card-num">OREILLE</div>
+          <h3 class="h3" style="margin:12px 0 8px">Deepgram nova-3, en continu</h3>
+          <p style="margin:0;font-size:14px;color:var(--fg-muted)">Le micro reste ouvert, la fin de phrase est détectée au silence. Une touche maintenue passe en push-to-talk franc et gagne 330 ms. Les deux modes ne se mélangent jamais.</p>
+        </div>
+        <div class="card reveal">
+          <div class="card-num">BOUCHE</div>
+          <h3 class="h3" style="margin:12px 0 8px">Google Chirp 3 HD, en flux gRPC</h3>
+          <p style="margin:0;font-size:14px;color:var(--fg-muted)">Premier son environ 266 ms après la première phrase. Trois voix au sélecteur, une voix de secours qui reprend les paquets si Google tombe en plein tour.</p>
+        </div>
+        <div class="card reveal">
+          <div class="card-num">RÉFLEXE</div>
+          <h3 class="h3" style="margin:12px 0 8px">Des transitions pré-générées</h3>
+          <p style="margin:0;font-size:14px;color:var(--fg-muted)">Huit phrases d'attente synthétisées à l'avance, la moitié avec le prénom. Si le cerveau dépasse le délai, Jarvis en glisse une en 0 ms et la vraie réponse s'enchaîne derrière.</p>
+        </div>
+        <div class="card reveal">
+          <div class="card-num">PONT</div>
+          <h3 class="h3" style="margin:12px 0 8px">125 à 171 ms, hors cerveau</h3>
+          <p style="margin:0;font-size:14px;color:var(--fg-muted)">AudioWorklet dans le navigateur, WebSocket vers le serveur, connexions sortantes gardées chaudes. La poignée de main TLS coûtait plus cher que la synthèse.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MÉMOIRE -->
+<section class="section" id="memoire">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow"><span class="dot"></span>03 · La mémoire</span>
+      <h2 class="h2">Du Markdown et Git, <span class="italic violet">pas de base de données.</span></h2>
+      <p class="lede">Toute la mémoire de Jarvis est un vault Obsidian : profil, projets, décisions, journal. Lisible par un humain, versionné, et c'est lui qui fait foi. Tout le reste est calculé et jetable.</p>
+    </div>
+
+    <div class="window reveal">
+      <div class="window-bar"><i></i><i></i><i></i><span>JARVIS · LE VAULT EN CONSTELLATION</span></div>
+      <img src="images/jarvis-ecran-vault.webp" alt="Le vault de Jarvis affiché en graphe : notes reliées, explorateur, bulle de conversation" />
+    </div>
+
+    <div class="grid grid-4" style="margin-top:24px">
+      <div class="card reveal"><div class="ficon">✦</div><h3 class="h3" style="margin:0 0 8px;font-size:17px">Le graphe des notes</h3><p style="margin:0;font-size:14px;color:var(--fg-muted)">Les liens entre notes deviennent une constellation. Un clic ouvre la note en onglet, éditable, Ctrl+S pour enregistrer.</p></div>
+      <div class="card reveal"><div class="ficon">◎</div><h3 class="h3" style="margin:0 0 8px;font-size:17px">Les conversations</h3><p style="margin:0;font-size:14px;color:var(--fg-muted)">Chaque fil est gardé et rouvrable dans l'état exact. Jarvis cite de mémoire le premier message d'un fil rouvert.</p></div>
+      <div class="card reveal"><div class="ficon">☾</div><h3 class="h3" style="margin:0 0 8px;font-size:17px">Le consolidateur</h3><p style="margin:0;font-size:14px;color:var(--fg-muted)">Au réveil du serveur, il écrit le journal du dernier jour actif et propose les leçons à trier.</p></div>
+      <div class="card reveal"><div class="ficon">⌘</div><h3 class="h3" style="margin:0 0 8px;font-size:17px">Un commit par écriture</h3><p style="margin:0;font-size:14px;color:var(--fg-muted)">Chaque note écrite par une IA est commitée. On sait toujours qui a changé quoi, et on revient en arrière en une commande.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTIDIEN -->
+<section class="section" id="quotidien">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow"><span class="dot"></span>04 · Au quotidien</span>
+      <h2 class="h2">Il lit, il rappelle, <span class="italic amber">il propose.</span></h2>
+      <p class="lede">Les API officielles en direct, aucun hub tiers : gratuit pour toujours, un seul saut réseau, et les jetons restent sur la machine.</p>
+    </div>
+    <div class="grid grid-3">
+      <div class="card reveal">
+        <div class="pill amber">Agenda</div>
+        <h3 class="h3" style="margin:16px 0 8px">Google Calendar, deux comptes</h3>
+        <p style="margin:0;font-size:14px;color:var(--fg-muted)">« C'est quoi mon programme ? » lit un cache local, quasi instantané. Rappels à quatre moments avant un rendez-vous, dits à la voix.</p>
+      </div>
+      <div class="card reveal">
+        <div class="pill amber">Mails</div>
+        <h3 class="h3" style="margin:16px 0 8px">Gmail, IMAP, Outlook</h3>
+        <p style="margin:0;font-size:14px;color:var(--fg-muted)">Chaque boîte a un nom court qu'on dit à voix haute. Lecture à la demande, brouillons préparés, la veille signale le nouveau toutes les deux minutes.</p>
+      </div>
+      <div class="card reveal">
+        <div class="pill amber">Tâches</div>
+        <h3 class="h3" style="margin:16px 0 8px">Asana et tâches de fond</h3>
+        <p style="margin:0;font-size:14px;color:var(--fg-muted)">Les tâches du jour synchronisées. Une demande de développement part dans une session séparée, et une notification coupe la ligne quand c'est fini.</p>
+      </div>
+      <div class="card reveal">
+        <div class="pill violet">Le professeur</div>
+        <h3 class="h3" style="margin:16px 0 8px">Révision espacée, à la voix</h3>
+        <p style="margin:0;font-size:14px;color:var(--fg-muted)">Fiches cinéma, musique, livres, et un parcours de code écrit à la main : 81 leçons, 189 exercices. Un juge relit la réponse, une coquille ne compte plus faux.</p>
+      </div>
+      <div class="card reveal">
+        <div class="pill violet">Le majordome</div>
+        <h3 class="h3" style="margin:16px 0 8px">Proactif, jamais agaçant</h3>
+        <p style="margin:0;font-size:14px;color:var(--fg-muted)">Toutes les 20 minutes il regarde l'état réel et choisit la seule chose qui vaut d'être dite, ou rien. Jamais deux fois la même phrase, 45 minutes minimum entre deux propositions.</p>
+      </div>
+      <div class="card reveal">
+        <div class="pill violet">Les garde-fous</div>
+        <h3 class="h3" style="margin:16px 0 8px">Ce qui passe, ce qui se demande</h3>
+        <p style="margin:0;font-size:14px;color:var(--fg-muted)">Lire est libre. Écrire hors du vault, lancer une commande, envoyer un mail : Jarvis demande. Les fichiers d'identifiants ne sont jamais accessibles, même sur un oui.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CHIFFRES -->
+<section class="section" id="chiffres">
+  <div class="wrap">
+    <div class="grid grid-4">
+      <div class="stat reveal"><b>~266<span style="font-size:28px"> ms</span></b><span>premier son après la première phrase</span></div>
+      <div class="stat reveal"><b>1 561</b><span>tests automatisés sur le serveur</span></div>
+      <div class="stat reveal"><b>2</b><span>cerveaux, un routeur à règles, zéro appel IA pour décider</span></div>
+      <div class="stat reveal"><b>24/7</b><span>un daemon sur PC, une fenêtre Electron, Telegram en poche</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- STACK -->
+<section class="section" id="stack">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow"><span class="dot"></span>05 · Stack technique</span>
+      <h2 class="h2">Assemblé <span class="italic amber">brique par brique.</span></h2>
+      <p class="lede">Chaque fournisseur a été mesuré avant d'être retenu, et chaque marche arrière est documentée. Rien n'attache Jarvis à une machine ni à un abonnement.</p>
+    </div>
+    <div class="grid grid-3">
+      <div class="card reveal">
+        <div class="mono" style="margin-bottom:18px;color:var(--amber)">CERVEAUX</div>
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div><div style="font-size:15px;font-weight:500">Gemini Flash</div><div style="font-size:13px;color:var(--fg-muted);margin-top:2px">La conversation, en flux SSE</div></div>
+          <div><div style="font-size:15px;font-weight:500">Claude Agent SDK · Opus 5</div><div style="font-size:13px;color:var(--fg-muted);margin-top:2px">Session chaude, outils MCP locaux</div></div>
+          <div><div style="font-size:15px;font-weight:500">Codex SDK</div><div style="font-size:13px;color:var(--fg-muted);margin-top:2px">Second cerveau lourd, au choix</div></div>
+        </div>
+      </div>
+      <div class="card reveal">
+        <div class="mono" style="margin-bottom:18px;color:var(--amber)">VOIX</div>
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div><div style="font-size:15px;font-weight:500">Deepgram nova-3</div><div style="font-size:13px;color:var(--fg-muted);margin-top:2px">Transcription en direct, français</div></div>
+          <div><div style="font-size:15px;font-weight:500">Google Chirp 3 HD</div><div style="font-size:13px;color:var(--fg-muted);margin-top:2px">Synthèse en flux gRPC, Aura-2 en secours</div></div>
+          <div><div style="font-size:15px;font-weight:500">AudioWorklet + WebSocket</div><div style="font-size:13px;color:var(--fg-muted);margin-top:2px">PCM 16 kHz, pont maison</div></div>
+        </div>
+      </div>
+      <div class="card reveal">
+        <div class="mono" style="margin-bottom:18px;color:var(--amber)">PLATEFORME</div>
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div><div style="font-size:15px;font-weight:500">Node.js</div><div style="font-size:13px;color:var(--fg-muted);margin-top:2px">Daemon, veilleur Windows, 1 561 tests</div></div>
+          <div><div style="font-size:15px;font-weight:500">Electron</div><div style="font-size:13px;color:var(--fg-muted);margin-top:2px">Fenêtre de bureau, icône, micro autorisé</div></div>
+          <div><div style="font-size:15px;font-weight:500">Markdown + Git · Telegram</div><div style="font-size:13px;color:var(--fg-muted);margin-top:2px">Mémoire versionnée, client léger</div></div>
+        </div>
+      </div>
+    </div>
+    <p class="mono" style="margin-top:28px;text-align:center">Projet privé, sans démo publique. Les mêmes briques se déploient chez un client : agent vocal, mémoire d'entreprise, intégrations métier.</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="contact" class="footer">
+  <div class="wrap">
+    <span class="eyebrow"><span class="dot"></span>Disponible pour de nouveaux projets</span>
+    <div class="footer-big">Jarvis</div>
+    <div style="margin-bottom:32px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+      <a class="btn btn-primary" href="/projet">Discuter d'un agent vocal →</a>
+      <a class="btn btn-ghost" href="index.html">← Retour au site</a>
+    </div>
+    <div class="mono" style="color:var(--fg-dim)">© 2026 Arqova · Étude de cas portfolio · Architecture + Dev</div>
+  </div>
+</footer>
+
+<script>
+  (function(){
+    var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); if (e.target.querySelector('#latFill')) { setTimeout(function(){ document.getElementById('latFill').style.width = '100%'; }, 300); } io.unobserve(e.target); } }); }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+  })();
+</script>
+
+</body>
+</html>

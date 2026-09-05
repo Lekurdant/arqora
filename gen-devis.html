@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Gen-devis · Étude de cas — Arqova</title>
+<meta name="description" content="Case study : Gen-devis, un générateur de devis et factures en un seul fichier HTML, sans serveur ni abonnement. Chapitres, TVA, remise, acompte, signatures, PDF." />
+<link rel="icon" href="images/favicon.png" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" />
+<style>
+:root {
+  --bg-0: #12121f;
+  --bg-1: #1a1a2e;
+  --bg-card: rgba(255,255,255,0.04);
+  --line: rgba(255,255,255,0.09);
+  --line-strong: rgba(255,255,255,0.2);
+  --fg: #f4f4f6;
+  --fg-muted: #b4b6c4;
+  --fg-dim: #7b7e92;
+  --green: #6fd39a;
+  --green-dim: rgba(111,211,154,0.16);
+  --blue: #6db3f2;
+  --paper: #ffffff;
+  --paper-ink: #17171f;
+  --radius: 14px;
+  --radius-lg: 22px;
+  --radius-xl: 32px;
+  --font-sans: 'Geist', -apple-system, BlinkMacSystemFont, 'Inter', sans-serif;
+  --font-mono: 'Geist Mono', 'JetBrains Mono', monospace;
+  --font-display: 'Instrument Serif', Georgia, serif;
+  --maxw: 1240px;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: var(--bg-0); color: var(--fg); font-family: var(--font-sans); font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+body { overflow-x: hidden; background:
+  radial-gradient(ellipse 70% 45% at 50% -10%, rgba(111,211,154,0.10), transparent 60%),
+  radial-gradient(ellipse 50% 40% at 90% 30%, rgba(109,179,242,0.08), transparent 60%),
+  linear-gradient(180deg, var(--bg-1), var(--bg-0) 40%); }
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+.wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 32px; }
+.section { padding: 120px 0; position: relative; }
+.section + .section { padding-top: 0; }
+
+.eyebrow { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--fg-dim); padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: rgba(255,255,255,0.02); }
+.eyebrow .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); box-shadow: 0 0 10px var(--green); }
+.h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(48px, 7vw, 100px); line-height: 1.0; letter-spacing: -0.025em; margin: 0; }
+.h2 { font-family: var(--font-display); font-weight: 400; font-size: clamp(38px, 4.6vw, 66px); line-height: 1.04; letter-spacing: -0.02em; margin: 0 0 12px; }
+.h3 { font-family: var(--font-sans); font-weight: 500; font-size: 20px; letter-spacing: -0.01em; margin: 0; }
+.italic { font-style: italic; }
+.lede { font-size: 19px; color: var(--fg-muted); line-height: 1.55; max-width: 680px; }
+.mono { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.02em; color: var(--fg-dim); }
+.green { color: var(--green); }
+
+/* Nav */
+.nav { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); z-index: 100; display: flex; align-items: center; gap: 28px; padding: 8px 8px 8px 16px; background: rgba(26,26,46,0.72); backdrop-filter: blur(20px) saturate(140%); -webkit-backdrop-filter: blur(20px) saturate(140%); border: 1px solid var(--line); border-radius: 999px; box-shadow: 0 8px 32px rgba(0,0,0,0.45); }
+.nav-logo { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14px; letter-spacing: -0.01em; }
+.nav-logo i { width: 22px; height: 26px; border-radius: 4px 8px 4px 4px; background: var(--paper); position: relative; display: inline-block; }
+.nav-logo i::before, .nav-logo i::after { content: ""; position: absolute; left: 5px; right: 5px; height: 2px; background: var(--bg-1); top: 9px; }
+.nav-logo i::after { top: 15px; right: 9px; }
+.nav-links { display: flex; gap: 22px; font-size: 13px; color: var(--fg-muted); }
+.nav-links a { text-decoration: none; transition: color 0.2s; }
+.nav-links a:hover { color: var(--fg); }
+.nav-cta { display: inline-flex; align-items: center; gap: 5px; padding: 7px 13px; background: var(--green); color: #0a1a10; border-radius: 999px; font-size: 11px; font-weight: 600; text-decoration: none; white-space: nowrap; transition: transform 0.2s; }
+.nav-cta:hover { transform: scale(1.04); }
+
+/* Hero */
+.hero { padding: 180px 0 80px; position: relative; text-align: center; }
+.hero-meta { display: flex; justify-content: center; gap: 36px; flex-wrap: wrap; margin-top: 56px; font-family: var(--font-mono); font-size: 11px; color: var(--fg-dim); letter-spacing: 0.08em; text-transform: uppercase; }
+.hero-meta-item { display: flex; flex-direction: column; gap: 4px; align-items: center; }
+.hero-meta-item strong { font-family: var(--font-sans); color: var(--fg); font-weight: 500; font-size: 14px; letter-spacing: 0; text-transform: none; }
+
+/* Buttons */
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 999px; font-size: 14px; font-weight: 500; text-decoration: none; border: 1px solid transparent; cursor: pointer; transition: all 0.2s; font-family: var(--font-sans); }
+.btn-primary { background: var(--green); color: #0a1a10; }
+.btn-primary:hover { box-shadow: 0 0 30px var(--green-dim); transform: translateY(-1px); }
+.btn-ghost { background: rgba(255,255,255,0.04); color: var(--fg); border-color: var(--line); }
+.btn-ghost:hover { background: rgba(255,255,255,0.08); }
+
+/* Document frame */
+.doc { border-radius: var(--radius-xl); border: 1px solid var(--line-strong); background: #0b0b14; overflow: hidden; box-shadow: 0 50px 120px rgba(0,0,0,0.6); position: relative; }
+.doc-bar { height: 38px; display: flex; align-items: center; gap: 8px; padding: 0 16px; background: rgba(255,255,255,0.03); border-bottom: 1px solid var(--line); }
+.doc-bar i { width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,0.12); display: inline-block; }
+.doc-bar span { margin-left: auto; font-family: var(--font-mono); font-size: 11px; color: var(--fg-dim); letter-spacing: 0.1em; }
+.doc img { width: 100%; height: auto; }
+.doc-tall { max-height: 640px; overflow: hidden; position: relative; }
+.doc-tall::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 160px; background: linear-gradient(180deg, transparent, var(--bg-0)); pointer-events: none; }
+.doc-tall img { transition: transform 6s linear; }
+.doc-tall:hover img { transform: translateY(calc(-100% + 640px)); }
+
+/* Cards */
+.card { background: var(--bg-card); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 28px; position: relative; transition: all 0.3s; }
+.card:hover { border-color: var(--line-strong); transform: translateY(-2px); }
+.card-num { font-family: var(--font-mono); font-size: 11px; color: var(--green); letter-spacing: 0.1em; }
+.grid { display: grid; gap: 20px; }
+.grid-2 { grid-template-columns: repeat(2, 1fr); }
+.grid-3 { grid-template-columns: repeat(3, 1fr); }
+.grid-4 { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 900px) { .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; } }
+.section-head { display: flex; flex-direction: column; gap: 16px; margin-bottom: 64px; max-width: 760px; }
+.section-head .eyebrow { align-self: flex-start; }
+
+/* Marquee */
+.divider-marquee { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 18px 0; overflow: hidden; background: rgba(255,255,255,0.015); margin: 80px 0; }
+.marquee-track { display: flex; gap: 56px; white-space: nowrap; animation: marquee 40s linear infinite; font-family: var(--font-mono); font-size: 13px; color: var(--fg-muted); text-transform: uppercase; letter-spacing: 0.12em; width: max-content; }
+.marquee-track span { display: inline-flex; align-items: center; gap: 12px; }
+.marquee-track .sep { color: var(--green); }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* Mini invoice (CSS) */
+.mini { background: var(--paper); color: var(--paper-ink); border-radius: 18px; padding: 28px 30px; box-shadow: 0 30px 60px rgba(0,0,0,0.45); font-size: 13px; position: relative; transform: rotate(-1.2deg); transition: transform 0.5s cubic-bezier(.2,.8,.2,1); }
+.mini:hover { transform: rotate(0deg) translateY(-4px); }
+.mini .top { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 1px solid #e6e6ea; padding-bottom: 14px; margin-bottom: 14px; }
+.mini .title { font-family: var(--font-display); font-size: 30px; letter-spacing: -0.02em; line-height: 1; }
+.mini .num { font-family: var(--font-mono); font-size: 11px; color: #8a8a95; margin-top: 4px; }
+.mini .row { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px dashed #ececf0; }
+.mini .row.chap { background: var(--bg-1); color: #fff; margin: 8px -12px 4px; padding: 6px 12px; border-radius: 6px; border: 0; font-weight: 600; font-size: 12px; letter-spacing: 0.04em; }
+.mini .row span:last-child { font-family: var(--font-mono); }
+.mini .total { display: flex; justify-content: space-between; margin-top: 14px; padding: 12px 14px; background: var(--bg-1); color: #fff; border-radius: 8px; font-weight: 600; }
+.mini .total span:last-child { font-family: var(--font-mono); }
+.mini .sig { display: flex; gap: 24px; margin-top: 18px; }
+.mini .sig div { flex: 1; border-top: 1px solid #c9c9d0; padding-top: 6px; font-family: var(--font-mono); font-size: 10px; color: #8a8a95; letter-spacing: 0.08em; text-transform: uppercase; }
+
+/* Toggle mock */
+.toggle { display: inline-flex; border: 1px solid var(--line-strong); border-radius: 999px; padding: 4px; gap: 4px; background: rgba(0,0,0,0.3); }
+.toggle span { padding: 6px 14px; border-radius: 999px; font-size: 12px; font-family: var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg-dim); }
+.toggle span.on { background: var(--green); color: #0a1a10; font-weight: 600; }
+
+/* Stat */
+.stat { text-align: center; padding: 36px 20px; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--bg-card); }
+.stat b { display: block; font-family: var(--font-display); font-size: 56px; line-height: 1; letter-spacing: -0.03em; font-weight: 400; }
+.stat span { display: block; margin-top: 10px; font-size: 13px; color: var(--fg-muted); }
+
+/* Pill */
+.pill { display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 999px; background: rgba(255,255,255,0.04); border: 1px solid var(--line); font-family: var(--font-mono); font-size: 11px; color: var(--fg-muted); letter-spacing: 0.04em; }
+.pill.green { color: var(--green); border-color: rgba(111,211,154,0.4); background: var(--green-dim); }
+
+/* Code */
+.code { background: #0a0a12; border: 1px solid var(--line); border-radius: var(--radius); font-family: var(--font-mono); font-size: 12.5px; line-height: 1.7; overflow: hidden; }
+.code-head { padding: 10px 16px; border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 10px; color: var(--fg-dim); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; }
+.code-body { padding: 18px 20px; color: #d6d8e6; white-space: pre; overflow-x: auto; }
+.code .k { color: #c4a8ff; } .code .s { color: var(--green); } .code .c { color: #5a6478; font-style: italic; } .code .f { color: var(--blue); }
+
+/* Reveal */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.8s ease, transform 0.8s cubic-bezier(.2,.8,.2,1); }
+.reveal.in { opacity: 1; transform: none; }
+
+/* Footer */
+.footer { padding: 80px 0 60px; border-top: 1px solid var(--line); margin-top: 60px; text-align: center; color: var(--fg-dim); font-size: 13px; }
+.footer-big { font-family: var(--font-display); font-size: clamp(70px, 14vw, 200px); line-height: 0.9; letter-spacing: -0.04em; color: rgba(255,255,255,0.04); margin: 40px 0 60px; user-select: none; pointer-events: none; }
+
+@media (max-width: 720px) {
+  .nav-links { display: none; }
+  .section { padding: 80px 0; }
+  .hero { padding: 140px 0 60px; }
+  .wrap { padding: 0 20px; }
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-logo"><i></i>Gen-devis</div>
+  <div class="nav-links">
+    <a href="#pourquoi">Pourquoi</a>
+    <a href="#outil">L'outil</a>
+    <a href="#decisions">Décisions</a>
+    <a href="#stack">Stack</a>
+  </div>
+  <a class="nav-cta" href="index.html">← Arqova</a>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="wrap">
+    <div style="display:flex;justify-content:center;margin-bottom:28px">
+      <span class="eyebrow"><span class="dot"></span>Outil interne · 2026 · Un seul fichier HTML</span>
+    </div>
+
+    <h1 class="h1">
+      Un devis propre,<br />
+      <span class="italic green">en cinq minutes.</span>
+    </h1>
+
+    <p class="lede" style="margin:32px auto 0">
+      Gen-devis est un générateur de devis et de factures qui tient dans un fichier HTML.
+      Pas de serveur, pas de compte, pas d'abonnement : on l'ouvre, on remplit,
+      on imprime en PDF. Les données restent sur la machine.
+    </p>
+
+    <div style="display:flex;gap:12px;justify-content:center;margin-top:36px;flex-wrap:wrap">
+      <a class="btn btn-primary" href="#outil">Voir l'outil</a>
+      <a class="btn btn-ghost" href="#decisions">Pourquoi zéro dépendance</a>
+    </div>
+
+    <div class="hero-meta">
+      <div class="hero-meta-item"><span>Rôle</span><strong>Solo · Design + Dev</strong></div>
+      <div class="hero-meta-item"><span>Période</span><strong>Mars 2026</strong></div>
+      <div class="hero-meta-item"><span>Format</span><strong>1 fichier · 0 dépendance</strong></div>
+      <div class="hero-meta-item"><span>Statut</span><strong class="green">● En usage</strong></div>
+    </div>
+
+    <div class="doc reveal in" style="margin-top:80px">
+      <div class="doc-bar"><i></i><i></i><i></i><span>DEVIS-GENERATOR.HTML · FICHIER LOCAL</span></div>
+      <div class="doc-tall"><img src="images/gen-devis-ecran-complet.webp" alt="Le générateur de devis rempli : chapitres, lignes, totaux, signatures" /></div>
+    </div>
+    <div class="mono" style="margin-top:14px">Survole le document pour le faire défiler</div>
+  </div>
+</header>
+
+<div class="divider-marquee">
+  <div class="marquee-track">
+    <span>Devis ↔ Facture<span class="sep">◆</span></span><span>Chapitres et lignes<span class="sep">◆</span></span><span>Remise · TVA · Acompte<span class="sep">◆</span></span><span>Sauvegarde JSON<span class="sep">◆</span></span><span>PDF par le navigateur<span class="sep">◆</span></span><span>Zéro dépendance<span class="sep">◆</span></span>
+    <span>Devis ↔ Facture<span class="sep">◆</span></span><span>Chapitres et lignes<span class="sep">◆</span></span><span>Remise · TVA · Acompte<span class="sep">◆</span></span><span>Sauvegarde JSON<span class="sep">◆</span></span><span>PDF par le navigateur<span class="sep">◆</span></span><span>Zéro dépendance<span class="sep">◆</span></span>
+  </div>
+</div>
+
+<!-- POURQUOI -->
+<section class="section" id="pourquoi">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow"><span class="dot"></span>01 · Le besoin</span>
+      <h2 class="h2">Le devis est la première chose <span class="italic green">que le client voit.</span></h2>
+      <p class="lede">Un freelance envoie des devis toutes les semaines. Les outils en ligne demandent un compte et un abonnement pour ça. Le tableur casse les calculs et rend mal. Il fallait autre chose.</p>
+    </div>
+    <div class="grid grid-3">
+      <div class="card reveal">
+        <div class="card-num">AVANT · 01</div>
+        <h3 class="h3" style="margin:14px 0 10px">Les logiciels de facturation</h3>
+        <p style="margin:0;font-size:14px;color:var(--fg-muted)">Un abonnement mensuel, un compte, et les données des clients chez un tiers. Pour quelques devis par mois, c'est disproportionné.</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-num">AVANT · 02</div>
+        <h3 class="h3" style="margin:14px 0 10px">Le tableur</h3>
+        <p style="margin:0;font-size:14px;color:var(--fg-muted)">Une formule cassée, une TVA oubliée, un rendu qui sent le tableur. Et chaque devis est une copie de plus à retrouver.</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-num">CIBLE</div>
+        <h3 class="h3" style="margin:14px 0 10px">Cinq minutes, un beau PDF</h3>
+        <p style="margin:0;font-size:14px;color:var(--fg-muted)">Ouvrir un fichier, remplir, imprimer. Les totaux se calculent seuls, le devis se transforme en facture d'un clic, et il se conserve en JSON.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OUTIL -->
+<section class="section" id="outil">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow"><span class="dot"></span>02 · L'outil</span>
+      <h2 class="h2">Tout ce qu'il faut, <span class="italic green">rien de plus.</span></h2>
+      <p class="lede">Une page qui ressemble déjà au document final. On écrit directement dedans, et ce qu'on voit à l'écran est ce qui sort à l'impression.</p>
+    </div>
+
+    <div class="grid grid-2" style="align-items:center;margin-bottom:80px">
+      <div class="reveal">
+        <div class="mini">
+          <div class="top">
+            <div><div class="title">DEVIS</div><div class="num"># 2026-014</div></div>
+            <div class="toggle"><span class="on">Devis</span><span>Facture</span></div>
+          </div>
+          <div class="row chap"><span>1. CONCEPTION</span><span></span></div>
+          <div class="row"><span>Atelier de cadrage et arborescence</span><span>450,00 €</span></div>
+          <div class="row"><span>Maquettes desktop et mobile</span><span>1 350,00 €</span></div>
+          <div class="row chap"><span>2. DÉVELOPPEMENT</span><span></span></div>
+          <div class="row"><span>Intégration Next.js, 6 pages</span><span>2 250,00 €</span></div>
+          <div class="row"><span>Espace client</span><span>2 700,00 €</span></div>
+          <div class="row"><span>Remise 5 %</span><span>-445,00 €</span></div>
+          <div class="row"><span>TVA 20 %</span><span>1 691,00 €</span></div>
+          <div class="total"><span>Solde à payer</span><span>7 146,00 €</span></div>
+          <div class="sig"><div>Signature client</div><div>Signature prestataire</div></div>
+        </div>
+      </div>
+      <div class="grid" style="gap:16px">
+        <div class="card reveal">
+          <div class="pill green">Structure</div>
+          <h3 class="h3" style="margin:14px 0 8px">Chapitres, sous-chapitres, lignes</h3>
+          <p style="margin:0;font-size:14px;color:var(--fg-muted)">Un devis se lit par phases. Chaque ligne a ses jours et son prix unitaire, et se déplace d'un clic vers le haut ou le bas.</p>
+        </div>
+        <div class="card reveal">
+          <div class="pill green">Calculs</div>
+          <h3 class="h3" style="margin:14px 0 8px">Sous-total, remise, TVA, acompte, solde</h3>
+          <p style="margin:0;font-size:14px;color:var(--fg-muted)">Tout se recalcule à la frappe. Le montant déjà payé donne le solde à payer, en gros, là où le client regarde.</p>
+        </div>
+        <div class="card reveal">
+          <div class="pill green">Bascule</div>
+          <h3 class="h3" style="margin:14px 0 8px">Devis ↔ Facture</h3>
+          <p style="margin:0;font-size:14px;color:var(--fg-muted)">Le même document change de titre et de mentions. La facture reprend le devis signé sans rien ressaisir.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid grid-2">
+      <div class="reveal">
+        <div class="doc"><div class="doc-bar"><i></i><i></i><i></i><span>LIGNES</span></div><img src="images/gen-devis-ecran-lignes.webp" alt="Tableau des chapitres et des lignes du devis" /></div>
+        <div class="mono" style="margin-top:12px">Les chapitres en bandeau, les lignes réordonnables, la ligne vide d'un clic</div>
+      </div>
+      <div class="reveal">
+        <div class="doc"><div class="doc-bar"><i></i><i></i><i></i><span>TOTAUX</span></div><img src="images/gen-devis-ecran-totaux.webp" alt="Bloc des totaux : remise, TVA, total, montant payé, solde" /></div>
+        <div class="mono" style="margin-top:12px">Remarques et conditions à gauche, la colonne des totaux à droite</div>
+        <div class="grid" style="gap:12px;margin-top:20px">
+          <div class="card" style="padding:18px 20px"><b style="font-weight:500">Logo par glisser-déposer</b><div style="font-size:13px;color:var(--fg-muted);margin-top:2px">Le logo est encodé dans le fichier de sauvegarde, il voyage avec le devis.</div></div>
+          <div class="card" style="padding:18px 20px"><b style="font-weight:500">Sauvegarde et reprise</b><div style="font-size:13px;color:var(--fg-muted);margin-top:2px">Export JSON, rechargement, et une sauvegarde automatique dans le navigateur contre les fermetures malheureuses.</div></div>
+          <div class="card" style="padding:18px 20px"><b style="font-weight:500">Impression PDF</b><div style="font-size:13px;color:var(--fg-muted);margin-top:2px">Une feuille de style d'impression cache les boutons et les poignées. Le navigateur fait le PDF, sans bibliothèque.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DÉCISIONS -->
+<section class="section" id="decisions">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow"><span class="dot"></span>03 · Décisions</span>
+      <h2 class="h2">Un fichier <span class="italic green">qui durera dix ans.</span></h2>
+      <p class="lede">Le choix le plus important n'est pas une fonctionnalité, c'est ce qu'on a refusé d'ajouter.</p>
+    </div>
+    <div class="grid grid-3">
+      <div class="card reveal">
+        <div class="card-num">CHOIX · 01</div>
+        <h3 class="h3" style="margin:14px 0 10px">Zéro dépendance</h3>
+        <p style="margin:0;font-size:14px;color:var(--fg-muted)">Pas de framework, pas de bibliothèque PDF, pas de CDN. Le fichier s'ouvre hors ligne, sur n'importe quel navigateur, et n'aura jamais de mise à jour cassante.</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-num">CHOIX · 02</div>
+        <h3 class="h3" style="margin:14px 0 10px">Les données restent chez toi</h3>
+        <p style="margin:0;font-size:14px;color:var(--fg-muted)">Un devis est un fichier JSON sur ton disque. Clients, montants, conditions : rien ne part sur un serveur. Rien à héberger, rien à sécuriser.</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-num">CHOIX · 03</div>
+        <h3 class="h3" style="margin:14px 0 10px">Une version par client</h3>
+        <p style="margin:0;font-size:14px;color:var(--fg-muted)">Pour un client récurrent, une copie dédiée embarque son logo, ses mentions et ses conditions. Le devis suivant part en trois minutes.</p>
+      </div>
+    </div>
+
+    <div class="code reveal" style="margin-top:24px">
+      <div class="code-head">devis-generator.html · l'essentiel du calcul</div>
+      <div class="code-body"><span class="k">function</span> <span class="f">calculate</span>() {
+  <span class="k">let</span> subtotal = 0;
+  document.querySelectorAll(<span class="s">'#itemsBody tr'</span>).forEach(row => {
+    <span class="k">if</span> (row.dataset.type !== <span class="s">'item'</span>) <span class="k">return</span>;      <span class="c">// les chapitres ne comptent pas</span>
+    <span class="k">const</span> amount = qty(row) * price(row);
+    row.querySelector(<span class="s">'.item-amount'</span>).textContent = <span class="f">formatMoney</span>(amount);
+    subtotal += amount;
+  });
+  <span class="k">const</span> discount = subtotal * rate(<span class="s">'#discountRate'</span>);
+  <span class="k">const</span> tax      = (subtotal - discount) * rate(<span class="s">'#taxRate'</span>);
+  <span class="k">const</span> total    = subtotal - discount + tax;
+  <span class="f">show</span>(<span class="s">'#balanceDue'</span>, total - paid());              <span class="c">// ce que le client voit en premier</span>
+  localStorage.setItem(<span class="s">'devis_autosave'</span>, JSON.stringify(<span class="f">gatherData</span>()));
+}</div>
+    </div>
+  </div>
+</section>
+
+<!-- CHIFFRES -->
+<section class="section" id="chiffres">
+  <div class="wrap">
+    <div class="grid grid-4">
+      <div class="stat reveal"><b>1</b><span>fichier HTML, ouvert depuis le disque</span></div>
+      <div class="stat reveal"><b>0</b><span>dépendance, serveur ou abonnement</span></div>
+      <div class="stat reveal"><b>2<span style="font-size:28px"> jours</span></b><span>de la première ligne au premier devis envoyé</span></div>
+      <div class="stat reveal"><b>5<span style="font-size:28px"> min</span></b><span>pour un devis complet, signé, en PDF</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- STACK -->
+<section class="section" id="stack">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow"><span class="dot"></span>04 · Stack technique</span>
+      <h2 class="h2">Le web, <span class="italic green">sans rien autour.</span></h2>
+      <p class="lede">Ce que le navigateur sait faire seul suffit largement pour un document d'une page.</p>
+    </div>
+    <div class="grid grid-3">
+      <div class="card reveal">
+        <div class="mono" style="margin-bottom:18px;color:var(--green)">FRONT</div>
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div><div style="font-size:15px;font-weight:500">HTML · CSS · JavaScript</div><div style="font-size:13px;color:var(--fg-muted);margin-top:2px">Vanilla, 778 lignes, un seul fichier</div></div>
+          <div><div style="font-size:15px;font-weight:500">Champs éditables en place</div><div style="font-size:13px;color:var(--fg-muted);margin-top:2px">Le formulaire est le document</div></div>
+        </div>
+      </div>
+      <div class="card reveal">
+        <div class="mono" style="margin-bottom:18px;color:var(--green)">DONNÉES</div>
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div><div style="font-size:15px;font-weight:500">JSON local</div><div style="font-size:13px;color:var(--fg-muted);margin-top:2px">Export et import par FileReader, logo inclus</div></div>
+          <div><div style="font-size:15px;font-weight:500">localStorage</div><div style="font-size:13px;color:var(--fg-muted);margin-top:2px">Sauvegarde automatique à chaque frappe</div></div>
+        </div>
+      </div>
+      <div class="card reveal">
+        <div class="mono" style="margin-bottom:18px;color:var(--green)">SORTIE</div>
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div><div style="font-size:15px;font-weight:500">CSS @media print</div><div style="font-size:13px;color:var(--fg-muted);margin-top:2px">Le rendu écran devient le PDF</div></div>
+          <div><div style="font-size:15px;font-weight:500">window.print()</div><div style="font-size:13px;color:var(--fg-muted);margin-top:2px">Aucune bibliothèque PDF embarquée</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="contact" class="footer">
+  <div class="wrap">
+    <span class="eyebrow"><span class="dot"></span>Disponible pour de nouveaux projets</span>
+    <div class="footer-big">Gen-devis</div>
+    <div style="margin-bottom:32px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+      <a class="btn btn-primary" href="/projet">Un outil sur mesure pour votre équipe →</a>
+      <a class="btn btn-ghost" href="index.html">← Retour au site</a>
+    </div>
+    <div class="mono" style="color:var(--fg-dim)">© 2026 Arqova · Étude de cas portfolio · Design + Dev</div>
+  </div>
+</footer>
+
+<script>
+  (function(){
+    var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+  })();
+</script>
+
+</body>
+</html>

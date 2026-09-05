@@ -17,7 +17,11 @@ export default defineConfig({
         monochromes: './monochromes.html',
         dassetix: './dassetix.html',
         weezdraw: './weezdraw.html',
-        macite: './macite.html'
+        macite: './macite.html',
+        actual: './actual.html',
+        jarvis: './jarvis.html',
+        gendevis: './gen-devis.html',
+        julie: './julie.html'
       }
     },
     copyPublicDir: true

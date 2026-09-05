@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Julie Chevassus · Étude de cas — Arqova</title>
+<meta name="description" content="Case study : refonte du site de Julie Chevassus, peintre et graveuse. Galerie en rangées justifiées, visionneuse plein écran, back-office pour publier seule. Next.js, Vercel, Cloudflare R2." />
+<link rel="icon" href="images/favicon.png" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" />
+<style>
+:root {
+  --bg: #fbfbfa;
+  --bg-2: #f2f2ef;
+  --card: #ffffff;
+  --ink: #111111;
+  --ink-2: #55554f;
+  --ink-3: #8c8c85;
+  --accent: #2f6f5e;
+  --accent-dim: rgba(47,111,94,0.10);
+  --line: rgba(17,17,17,0.09);
+  --line-strong: rgba(17,17,17,0.2);
+  --radius: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 22px;
+  --font-sans: 'Geist', -apple-system, BlinkMacSystemFont, 'Inter', sans-serif;
+  --font-mono: 'Geist Mono', 'JetBrains Mono', monospace;
+  --font-display: 'Instrument Serif', Georgia, serif;
+  --maxw: 1240px;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); font-family: var(--font-sans); font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+body { overflow-x: hidden; }
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+.wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 32px; }
+.section { padding: 120px 0; position: relative; }
+.section + .section { padding-top: 0; }
+
+.eyebrow { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-2); padding: 6px 12px; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--card); }
+.eyebrow .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+.h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(48px, 7vw, 100px); line-height: 1.0; letter-spacing: -0.025em; margin: 0; }
+.h2 { font-family: var(--font-display); font-weight: 400; font-size: clamp(38px, 4.6vw, 66px); line-height: 1.04; letter-spacing: -0.02em; margin: 0 0 12px; }
+.h3 { font-family: var(--font-sans); font-weight: 500; font-size: 20px; letter-spacing: -0.01em; margin: 0; }
+.italic { font-style: italic; }
+.lede { font-size: 19px; color: var(--ink-2); line-height: 1.55; max-width: 680px; }
+.mono { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.02em; color: var(--ink-3); }
+.accent { color: var(--accent); }
+.caps { font-family: var(--font-sans); font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--ink-2); }
+
+/* Nav */
+.nav { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); z-index: 100; display: flex; align-items: center; gap: 28px; padding: 8px 8px 8px 18px; background: rgba(255,255,255,0.8); backdrop-filter: blur(20px) saturate(140%); -webkit-backdrop-filter: blur(20px) saturate(140%); border: 1px solid var(--line-strong); border-radius: 999px; box-shadow: 0 8px 32px rgba(17,17,17,0.08); }
+.nav-logo { font-size: 13px; letter-spacing: 0.24em; text-transform: uppercase; font-weight: 500; }
+.nav-links { display: flex; gap: 22px; font-size: 13px; color: var(--ink-2); }
+.nav-links a { text-decoration: none; transition: color 0.2s; }
+.nav-links a:hover { color: var(--ink); }
+.nav-cta { display: inline-flex; align-items: center; gap: 5px; padding: 7px 13px; background: var(--ink); color: #fff; border-radius: 999px; font-size: 11px; font-weight: 600; text-decoration: none; white-space: nowrap; transition: transform 0.2s; }
+.nav-cta:hover { transform: scale(1.04); }
+
+/* Hero */
+.hero { padding: 180px 0 80px; position: relative; text-align: center; }
+.hero-meta { display: flex; justify-content: center; gap: 36px; flex-wrap: wrap; margin-top: 56px; font-family: var(--font-mono); font-size: 11px; color: var(--ink-3); letter-spacing: 0.08em; text-transform: uppercase; }
+.hero-meta-item { display: flex; flex-direction: column; gap: 4px; align-items: center; }
+.hero-meta-item strong { font-family: var(--font-sans); color: var(--ink); font-weight: 500; font-size: 14px; letter-spacing: 0; text-transform: none; }
+
+/* Buttons */
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 999px; font-size: 14px; font-weight: 500; text-decoration: none; border: 1px solid transparent; cursor: pointer; transition: all 0.2s; font-family: var(--font-sans); }
+.btn-primary { background: var(--ink); color: #fff; }
+.btn-primary:hover { box-shadow: 0 10px 30px rgba(17,17,17,0.2); transform: translateY(-1px); }
+.btn-ghost { background: var(--card); color: var(--ink); border-color: var(--line-strong); }
+.btn-ghost:hover { background: var(--bg-2); }
+
+/* Browser frame */
+.browser { border-radius: var(--radius-xl); border: 1px solid var(--line-strong); background: var(--card); overflow: hidden; box-shadow: 0 40px 100px rgba(17,17,17,0.12); position: relative; }
+.browser-bar { height: 40px; display: flex; align-items: center; gap: 8px; padding: 0 16px; background: var(--bg-2); border-bottom: 1px solid var(--line); }
+.browser-bar i { width: 10px; height: 10px; border-radius: 50%; background: rgba(17,17,17,0.12); display: inline-block; }
+.browser-bar span { margin: 0 auto; font-family: var(--font-mono); font-size: 11px; color: var(--ink-3); letter-spacing: 0.06em; padding: 4px 14px; border-radius: 6px; background: var(--card); border: 1px solid var(--line); }
+.browser img { width: 100%; height: auto; }
+.scroller { max-height: 620px; overflow: hidden; position: relative; }
+.scroller img { transition: transform 9s linear; }
+.scroller:hover img { transform: translateY(calc(-100% + 620px)); }
+.scroller::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 120px; background: linear-gradient(180deg, transparent, rgba(255,255,255,0.9)); pointer-events: none; }
+
+/* Cards */
+.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 28px; position: relative; transition: all 0.3s; }
+.card:hover { border-color: var(--line-strong); transform: translateY(-2px); box-shadow: 0 20px 40px rgba(17,17,17,0.05); }
+.card-num { font-family: var(--font-mono); font-size: 11px; color: var(--accent); letter-spacing: 0.1em; }
+.grid { display: grid; gap: 20px; }
+.grid-2 { grid-template-columns: repeat(2, 1fr); }
+.grid-3 { grid-template-columns: repeat(3, 1fr); }
+.grid-4 { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 900px) { .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; } }
+.section-head { display: flex; flex-direction: column; gap: 16px; margin-bottom: 64px; max-width: 760px; }
+.section-head .eyebrow { align-self: flex-start; }
+
+/* Marquee */
+.divider-marquee { border-top: 1px solid var(--line-strong); border-bottom: 1px solid var(--line-strong); padding: 18px 0; overflow: hidden; background: var(--card); margin: 80px 0; }
+.marquee-track { display: flex; gap: 56px; white-space: nowrap; animation: marquee 40s linear infinite; font-size: 12px; color: var(--ink-2); text-transform: uppercase; letter-spacing: 0.24em; width: max-content; }
+.marquee-track span { display: inline-flex; align-items: center; gap: 12px; }
+.marquee-track .sep { color: var(--accent); font-size: 8px; }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* Justified rows demo */
+.rows { display: flex; flex-direction: column; gap: 10px; }
+.rows .r { display: flex; gap: 10px; height: 110px; }
+.rows .r div { background: var(--bg-2); border: 1px solid var(--line); border-radius: 4px; position: relative; overflow: hidden; }
+.rows .r div::after { content: ""; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(47,111,94,0.18), rgba(17,17,17,0.06)); }
+.rows .r div span { position: absolute; left: 8px; bottom: 6px; font-family: var(--font-mono); font-size: 10px; color: var(--ink-3); z-index: 1; }
+.rows .r.m { height: 80px; }
+
+/* Stat */
+.stat { text-align: center; padding: 36px 20px; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--card); }
+.stat b { display: block; font-family: var(--font-display); font-size: 56px; line-height: 1; letter-spacing: -0.03em; font-weight: 400; }
+.stat span { display: block; margin-top: 10px; font-size: 13px; color: var(--ink-2); }
+
+/* Pill */
+.pill { display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 999px; background: var(--bg-2); border: 1px solid var(--line-strong); font-family: var(--font-mono); font-size: 11px; color: var(--ink-2); letter-spacing: 0.04em; }
+.pill.accent { color: var(--accent); border-color: rgba(47,111,94,0.35); background: var(--accent-dim); }
+
+/* Code */
+.code { background: #141414; color: #e6e6e2; border-radius: var(--radius); font-family: var(--font-mono); font-size: 12.5px; line-height: 1.7; overflow: hidden; }
+.code-head { padding: 10px 16px; border-bottom: 1px solid rgba(255,255,255,0.1); color: #8c8c85; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; }
+.code-body { padding: 18px 20px; white-space: pre; overflow-x: auto; }
+.code .k { color: #c4a8ff; } .code .s { color: #8fd6b6; } .code .c { color: #6b6b66; font-style: italic; } .code .f { color: #87d4ff; }
+
+/* Reveal */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.8s ease, transform 0.8s cubic-bezier(.2,.8,.2,1); }
+.reveal.in { opacity: 1; transform: none; }
+
+/* Footer */
+.footer { padding: 80px 0 60px; border-top: 1px solid var(--line-strong); margin-top: 60px; text-align: center; color: var(--ink-3); font-size: 13px; }
+.footer-big { font-family: var(--font-display); font-size: clamp(56px, 10vw, 150px); line-height: 0.95; letter-spacing: -0.03em; color: rgba(17,17,17,0.06); margin: 40px 0 60px; user-select: none; pointer-events: none; }
+
+@media (max-width: 720px) {
+  .nav-links { display: none; }
+  .section { padding: 80px 0; }
+  .hero { padding: 140px 0 60px; }
+  .wrap { padding: 0 20px; }
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-logo">Julie Chevassus</div>
+  <div class="nav-links">
+    <a href="#brief">Brief</a>
+    <a href="#galerie">Galerie</a>
+    <a href="#visionneuse">Visionneuse</a>
+    <a href="#admin">Back-office</a>
+    <a href="#stack">Stack</a>
+  </div>
+  <a class="nav-cta" href="index.html">← Arqova</a>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="wrap">
+    <div style="display:flex;justify-content:center;margin-bottom:28px">
+      <span class="eyebrow"><span class="dot"></span>Étude de cas · 2026 · Site d'artiste</span>
+    </div>
+
+    <h1 class="h1">
+      Un site qui s'efface<br />
+      <span class="italic accent">devant les œuvres.</span>
+    </h1>
+
+    <p class="lede" style="margin:32px auto 0">
+      Refonte complète du site de Julie Chevassus, peintre et graveuse.
+      Ses peintures classées par année, ses gravures, ses expositions, la presse,
+      un formulaire de contact, et un back-office pour publier seule, sans développeur.
+    </p>
+
+    <div style="display:flex;gap:12px;justify-content:center;margin-top:36px;flex-wrap:wrap">
+      <a class="btn btn-primary" href="https://www.juliechevassus.com" target="_blank" rel="noopener noreferrer">Visiter le site ↗</a>
+      <a class="btn btn-ghost" href="#galerie">Voir la galerie</a>
+    </div>
+
+    <div class="hero-meta">
+      <div class="hero-meta-item"><span>Rôle</span><strong>Solo · Design + Dev</strong></div>
+      <div class="hero-meta-item"><span>Période</span><strong>Août 2026</strong></div>
+      <div class="hero-meta-item"><span>Client</span><strong>Julie Chevassus, artiste</strong></div>
+      <div class="hero-meta-item"><span>Statut</span><strong class="accent">● En ligne</strong></div>
+    </div>
+
+    <div class="browser reveal in" style="margin-top:80px">
+      <div class="browser-bar"><i></i><i></i><i></i><span>juliechevassus.com</span></div>
+      <img src="images/julie-ecran-accueil.webp" alt="Page d'accueil : vue d'exposition, œuvres au mur" />
+    </div>
+  </div>
+</header>
+
+<div class="divider-marquee">
+  <div class="marquee-track">
+    <span>Peintures<span class="sep">●</span></span><span>Gravures<span class="sep">●</span></span><span>Expositions<span class="sep">●</span></span><span>Presse<span class="sep">●</span></span><span>À propos<span class="sep">●</span></span><span>Contact<span class="sep">●</span></span><span>Back-office<span class="sep">●</span></span>
+    <span>Peintures<span class="sep">●</span></span><span>Gravures<span class="sep">●</span></span><span>Expositions<span class="sep">●</span></span><span>Presse<span class="sep">●</span></span><span>À propos<span class="sep">●</span></span><span>Contact<span class="sep">●</span></span><span>Back-office<span class="sep">●</span></span>
+  </div>
+</div>
+
+<!-- BRIEF -->
+<section class="section" id="brief">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow"><span class="dot"></span>01 · Le brief</span>
+      <h2 class="h2">La qualité d'affichage <span class="italic accent">passe avant tout.</span></h2>
+      <p class="lede">Un site d'artiste n'a qu'un travail : montrer les œuvres comme elles sont. Chaque décision de design et de code découle de cette règle.</p>
+    </div>
+    <div class="grid grid-3">
+      <div class="card reveal">
+        <div class="card-num">RÈGLE · 01</div>
+        <h3 class="h3" style="margin:14px 0 10px">Aucune œuvre recadrée</h3>
+        <p style="margin:0;font-size:14px;color:var(--ink-2)">Une grille uniforme coupe les toiles. Chaque œuvre garde sa proportion exacte, du petit format carré au diptyque.</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-num">RÈGLE · 02</div>
+        <h3 class="h3" style="margin:14px 0 10px">Rien ne bouge sous le regard</h3>
+        <p style="margin:0;font-size:14px;color:var(--ink-2)">Pas de zoom au survol des vignettes, pas d'animation. La planche entière doit pouvoir se parcourir des yeux sans que les images sautent.</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-num">RÈGLE · 03</div>
+        <h3 class="h3" style="margin:14px 0 10px">L'artiste publie seule</h3>
+        <p style="margin:0;font-size:14px;color:var(--ink-2)">Ajouter une toile, corriger un cartel, retirer une pièce vendue : sans ouvrir un éditeur de code, sans appeler personne.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALERIE -->
+<section class="section" id="galerie">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow"><span class="dot"></span>02 · La galerie</span>
+      <h2 class="h2">Des rangées justifiées, <span class="italic accent">pas une grille.</span></h2>
+      <p class="lede">Chaque rangée remplit la largeur, les œuvres gardent leur proportion, aucune n'est recadrée. Le calcul est celui des planches de photographes, écrit à la main.</p>
+    </div>
+
+    <div class="grid grid-2" style="align-items:start">
+      <div class="reveal">
+        <div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>juliechevassus.com/peintures</span></div>
+          <div class="scroller"><img src="images/julie-ecran-peintures.webp" alt="La galerie des peintures, classée par année, en rangées justifiées" /></div>
+        </div>
+        <div class="mono" style="margin-top:12px">Survole pour faire défiler · 2026 → 2022</div>
+      </div>
+      <div class="grid" style="gap:16px">
+        <div class="card reveal">
+          <div class="pill accent">Algorithme</div>
+          <h3 class="h3" style="margin:14px 0 8px">Une hauteur par rangée</h3>
+          <p style="margin:0 0 16px;font-size:14px;color:var(--ink-2)">Les œuvres sont posées à la suite à une hauteur cible. Quand la rangée dépasse la largeur, elle est refermée et sa hauteur ajustée pour tomber juste. Un diptyque de 20×40 et un petit carré cohabitent sans être coupés.</p>
+          <div class="rows">
+            <div class="r"><div style="flex:1.5"><span>3:2</span></div><div style="flex:0.75"><span>3:4</span></div><div style="flex:1"><span>1:1</span></div><div style="flex:1.4"><span>7:5</span></div></div>
+            <div class="r"><div style="flex:2.2"><span>diptyque</span></div><div style="flex:0.8"><span>4:5</span></div><div style="flex:1"><span>1:1</span></div></div>
+            <div class="r m"><div style="flex:1"><span>mobile · 2 max</span></div><div style="flex:1.3"><span>mobile · 2 max</span></div></div>
+          </div>
+        </div>
+        <div class="card reveal">
+          <div class="pill accent">Mobile</div>
+          <h3 class="h3" style="margin:14px 0 8px">Deux œuvres par rangée, maximum</h3>
+          <p style="margin:0;font-size:14px;color:var(--ink-2)">Au-delà, les vignettes deviennent illisibles sur un téléphone. La règle est dans le calcul, pas dans une feuille de style à part.</p>
+        </div>
+        <div class="card reveal">
+          <div class="pill accent">Par année</div>
+          <h3 class="h3" style="margin:14px 0 8px">Une page par année, un menu déroulant</h3>
+          <p style="margin:0;font-size:14px;color:var(--ink-2)">De 2022 à 2026, chaque année a son adresse. Les anciennes adresses du site précédent sont redirigées en permanent, rien ne casse dans Google.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VISIONNEUSE -->
+<section class="section" id="visionneuse">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow"><span class="dot"></span>03 · La visionneuse</span>
+      <h2 class="h2">Vue en grand, <span class="italic accent">sur un mur blanc.</span></h2>
+      <p class="lede">Un clic ouvre l'œuvre seule, avec une marge autour et un cartel dessous : titre, année, technique, dimensions. Flèches au clic, glissement au doigt, Échap pour fermer.</p>
+    </div>
+
+    <div class="browser reveal">
+      <div class="browser-bar"><i></i><i></i><i></i><span>juliechevassus.com/peintures · vue en grand</span></div>
+      <img src="images/julie-ecran-visionneuse.webp" alt="La visionneuse : un diptyque sur fond blanc avec son cartel" />
+    </div>
+
+    <div class="grid grid-3" style="margin-top:24px">
+      <div class="card reveal">
+        <div class="card-num">DÉTAIL · 01</div>
+        <h3 class="h3" style="margin:14px 0 10px">La loupe suit le curseur</h3>
+        <p style="margin:0;font-size:14px;color:var(--ink-2)">La souris entre sur l'œuvre, la matière grossit sous le pointeur. Elle sort, tout revient. Pas de molette, pas de clic. Le doigt est ignoré, sinon l'œuvre resterait grossie après un glissement.</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-num">DÉTAIL · 02</div>
+        <h3 class="h3" style="margin:14px 0 10px">La pleine résolution, seulement si on regarde</h3>
+        <p style="margin:0;font-size:14px;color:var(--ink-2)">Au survol, le navigateur va chercher le fichier en grand pendant qu'il continue d'afficher celui déjà décodé. Rien ne clignote, et la bande passante n'est payée que si quelqu'un regarde vraiment.</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-num">DÉTAIL · 03</div>
+        <h3 class="h3" style="margin:14px 0 10px">Les voisines sont connues</h3>
+        <p style="margin:0;font-size:14px;color:var(--ink-2)">La visionneuse est tenue par la liste complète, pas par la vignette : seule la liste sait quelle est l'œuvre suivante. Une vignette ne fait que signaler qu'on l'a cliquée.</p>
+      </div>
+    </div>
+
+    <div class="code reveal" style="margin-top:24px">
+      <div class="code-head">Lightbox.tsx · la loupe, sans état React</div>
+      <div class="code-body"><span class="k">function</span> <span class="f">onMove</span>(e: PointerEvent) {
+  <span class="k">if</span> (e.pointerType !== <span class="s">'mouse'</span>) <span class="k">return</span>;                 <span class="c">// le doigt ne grossit pas</span>
+  <span class="k">const</span> r = img.getBoundingClientRect();
+  <span class="k">const</span> x = ((e.clientX - r.left) / r.width)  * 100;
+  <span class="k">const</span> y = ((e.clientY - r.top)  / r.height) * 100;
+  img.style.transformOrigin = <span class="s">`${x}% ${y}%`</span>;                    <span class="c">// posé en direct, pas de re-rendu</span>
+  img.sizes = <span class="s">'240vw'</span>;                                          <span class="c">// la pleine résolution arrive derrière</span>
+}</div>
+    </div>
+  </div>
+</section>
+
+<!-- ADMIN -->
+<section class="section" id="admin">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow"><span class="dot"></span>04 · Le back-office</span>
+      <h2 class="h2">Publier une toile <span class="italic accent">un dimanche soir.</span></h2>
+      <p class="lede">Une page d'administration protégée par mot de passe. Les fichiers envoyés partent sur un stockage objet, jamais dans le code du site.</p>
+    </div>
+    <div class="grid grid-4">
+      <div class="card reveal"><div class="card-num">ADMIN</div><h3 class="h3" style="margin:12px 0 8px;font-size:17px">Ajouter, corriger, retirer</h3><p style="margin:0;font-size:14px;color:var(--ink-2)">Une œuvre, son cartel, son année. Retirer une pièce vendue la cache du site sans la supprimer.</p></div>
+      <div class="card reveal"><div class="card-num">IMAGES</div><h3 class="h3" style="margin:12px 0 8px;font-size:17px">Plusieurs vues par œuvre</h3><p style="margin:0;font-size:14px;color:var(--ink-2)">Une image principale et des détails légendés. Dans la visionneuse, un détail affiche « Détail · titre, année ».</p></div>
+      <div class="card reveal"><div class="card-num">STOCKAGE</div><h3 class="h3" style="margin:12px 0 8px;font-size:17px">Cloudflare R2</h3><p style="margin:0;font-size:14px;color:var(--ink-2)">Les fichiers de l'admin vont sur R2. Le dépôt Git ne grossit pas, et le site se redéploie sans toucher aux images.</p></div>
+      <div class="card reveal"><div class="card-num">CONTACT</div><h3 class="h3" style="margin:12px 0 8px;font-size:17px">Formulaire sans serveur</h3><p style="margin:0;font-size:14px;color:var(--ink-2)">Le formulaire de contact passe par Web3Forms. Aucun back-end à maintenir pour recevoir un message.</p></div>
+    </div>
+
+    <div class="grid grid-3" style="margin-top:24px">
+      <div class="reveal">
+        <div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>/expositions</span></div><div class="scroller" style="max-height:340px"><img src="images/julie-ecran-expositions.webp" alt="Page des vues d'exposition" /></div></div>
+      </div>
+      <div class="reveal">
+        <div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>/gravures</span></div><div class="scroller" style="max-height:340px"><img src="images/julie-ecran-gravures.webp" alt="Page des gravures" /></div></div>
+      </div>
+      <div class="reveal">
+        <div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>/a-propos</span></div><div class="scroller" style="max-height:340px"><img src="images/julie-ecran-a-propos.webp" alt="Page à propos" /></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CHIFFRES -->
+<section class="section" id="chiffres">
+  <div class="wrap">
+    <div class="grid grid-4">
+      <div class="stat reveal"><b>8</b><span>pages, dont une par année d'œuvres</span></div>
+      <div class="stat reveal"><b>0</b><span>œuvre recadrée, sur ordinateur comme sur téléphone</span></div>
+      <div class="stat reveal"><b>2</b><span>œuvres par rangée maximum sur mobile</span></div>
+      <div class="stat reveal"><b>1</b><span>artiste autonome pour publier</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- STACK -->
+<section class="section" id="stack">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow"><span class="dot"></span>05 · Stack technique</span>
+      <h2 class="h2">Moderne, <span class="italic accent">et sans framework CSS.</span></h2>
+      <p class="lede">Le CSS est écrit à la main : un site d'artiste n'a pas besoin d'un système de composants, il a besoin de blanc et de précision.</p>
+    </div>
+    <div class="grid grid-3">
+      <div class="card reveal">
+        <div class="mono" style="margin-bottom:18px;color:var(--accent)">FRONT</div>
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div><div style="font-size:15px;font-weight:500">Next.js 14 · App Router</div><div style="font-size:13px;color:var(--ink-2);margin-top:2px">React 18, images optimisées, srcset par écran</div></div>
+          <div><div style="font-size:15px;font-weight:500">CSS à la main</div><div style="font-size:13px;color:var(--ink-2);margin-top:2px">Un seul fichier de styles, pas de framework</div></div>
+          <div><div style="font-size:15px;font-weight:500">TypeScript</div><div style="font-size:13px;color:var(--ink-2);margin-top:2px">Le calcul des rangées, la visionneuse, l'admin</div></div>
+        </div>
+      </div>
+      <div class="card reveal">
+        <div class="mono" style="margin-bottom:18px;color:var(--accent)">DONNÉES</div>
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div><div style="font-size:15px;font-weight:500">Catalogue JSON</div><div style="font-size:13px;color:var(--ink-2);margin-top:2px">Les œuvres d'origine, versionnées avec le site</div></div>
+          <div><div style="font-size:15px;font-weight:500">Cloudflare R2</div><div style="font-size:13px;color:var(--ink-2);margin-top:2px">Ce que l'artiste ajoute depuis l'admin</div></div>
+          <div><div style="font-size:15px;font-weight:500">Web3Forms</div><div style="font-size:13px;color:var(--ink-2);margin-top:2px">Le formulaire de contact</div></div>
+        </div>
+      </div>
+      <div class="card reveal">
+        <div class="mono" style="margin-bottom:18px;color:var(--accent)">HÉBERGEMENT</div>
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div><div style="font-size:15px;font-weight:500">Vercel</div><div style="font-size:13px;color:var(--ink-2);margin-top:2px">Déploiement à chaque commit, variables chiffrées</div></div>
+          <div><div style="font-size:15px;font-weight:500">Redirections permanentes</div><div style="font-size:13px;color:var(--ink-2);margin-top:2px">Les anciennes adresses continuent de mener au bon endroit</div></div>
+          <div><div style="font-size:15px;font-weight:500">GitHub</div><div style="font-size:13px;color:var(--ink-2);margin-top:2px">Le code appartient à l'artiste</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="contact" class="footer">
+  <div class="wrap">
+    <span class="eyebrow"><span class="dot"></span>Disponible pour de nouveaux projets</span>
+    <div class="footer-big">Julie Chevassus</div>
+    <div style="margin-bottom:32px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+      <a class="btn btn-primary" href="https://www.juliechevassus.com" target="_blank" rel="noopener noreferrer">Visiter juliechevassus.com ↗</a>
+      <a class="btn btn-ghost" href="/projet">Discuter d'un site →</a>
+      <a class="btn btn-ghost" href="index.html">← Retour au site</a>
+    </div>
+    <div class="mono" style="color:var(--ink-3)">© 2026 Arqova · Étude de cas portfolio · Design + Dev</div>
+  </div>
+</footer>
+
+<script>
+  (function(){
+    var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+  })();
+</script>
+
+</body>
+</html>
