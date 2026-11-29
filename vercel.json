@@ -7,6 +7,18 @@
   ],
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
+  "redirects": [
+    {
+      "source": "/weezdraw.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/weezdraw",
+      "destination": "/",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/sitemap.xml",
