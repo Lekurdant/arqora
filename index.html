@@ -1,5 +1,5 @@
-<!DOCTYPE html><!--  This site was created in Webflow. https://webflow.com  --><!--  Last Published: Sat Aug 17 2024 09:47:13 GMT+0000 (Coordinated Universal Time)  -->
-<html data-wf-page="6662fa25b80fa05e56502cda" data-wf-site="6662fa25b80fa05e56502ce2" lang="fr">
+<!DOCTYPE html>
+<html lang="fr">
 <head>
   <meta charset="utf-8">
   <title>Arqova — Agence dev IA, automatisations n8n & agents Claude (Lucas Choucroun)</title>
@@ -11,11 +11,11 @@
   <meta property="og:type" content="website">
   <meta content="summary_large_image" name="twitter:card">
   <meta content="width=device-width, initial-scale=1" name="viewport">
-  <meta content="Webflow" name="generator">
-  
+  <meta name="theme-color" content="#edefe9">
+
   <!-- Google Search Console Verification -->
   <meta name="google-site-verification" content="KBSkzLVC_Y4ERdJB-SVc0BECfeCMaCGkxfM5wu2iB1g" />
-  
+
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-CSNXGPDB99"></script>
   <script>
@@ -25,29 +25,19 @@
 
     gtag('config', 'G-CSNXGPDB99');
   </script>
-  
+
   <!-- Optimisations SEO supplémentaires -->
   <meta name="keywords" content="dev IA, agents Claude, n8n, MCP, Arqova, Lucas Choucroun, apps mobiles Expo React Native, API FastAPI, automatisation, freelance IA">
   <meta name="author" content="Arqova - Lucas Choucroun">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <link rel="canonical" href="https://arqova.fr/">
-  <link href="css/normalize.css" rel="stylesheet" type="text/css">
-  <link href="css/webflow.css" rel="stylesheet" type="text/css">
-  <link href="css/portfolioazaza.webflow.css" rel="stylesheet" type="text/css">
-  <script type="text/javascript">!function(o,c){var n=c.documentElement,t=" w-mod-";n.className+=t+"js",("ontouchstart"in o||o.DocumentTouch&&c instanceof DocumentTouch)&&(n.className+=t+"touch")}(window,document);</script>
   <link href="images/favicon.png" rel="shortcut icon" type="image/x-icon">
-  <link href="images/webclip.png" rel="apple-touch-icon"><!--  Google tag (gtag.js)  -->
-  <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-8TPMB8JSBP"></script>
-  <script>
-  /*
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-8TPMB8JSBP');
-  */
-</script><!--  [Attributes by Finsweet] Modal  -->
-  <script src="https://cdn.jsdelivr.net/npm/@finsweet/attributes-modal@1/modal.js" async="" defer=""></script>
-  
+  <link href="images/webclip.png" rel="apple-touch-icon">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Instrument+Sans:wght@400..700&family=Martian+Mono:wght@300..600&display=swap">
+
   <!-- Données structurées Schema.org -->
   <script type="application/ld+json">
   {
@@ -97,2096 +87,969 @@
     }
   }
   </script>
+
+  <style>
+    /* Direction : planning technique imprimé. Papier clair, encre, un surligneur vert.
+       Grille à gauche, filets fins, angles droits. Le mur de références vit sur une bande nuit. */
+    :root {
+      color-scheme: light;
+      --paper: #edefe9;
+      --paper-2: #e2e5dc;
+      --ink: #0f1410;
+      --ink-2: #454d46;
+      --ink-3: #78817a;
+      --signal: #00e07a;
+      --signal-deep: #0a7a45;
+      --night: #0c110e;
+      --rule: rgba(15, 20, 16, 0.16);
+      --rule-night: rgba(237, 239, 233, 0.14);
+      --font-display: 'Bricolage Grotesque', 'Arial Narrow', 'Helvetica Neue', sans-serif;
+      --font-body: 'Instrument Sans', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+      --font-mono: 'Martian Mono', 'JetBrains Mono', ui-monospace, Menlo, monospace;
+      --pad: clamp(18px, 3.4vw, 40px);
+      --max: 1240px;
+      --ease: cubic-bezier(0.2, 0.9, 0.2, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 84px; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0; background: var(--paper); color: var(--ink);
+      font-family: var(--font-body); font-size: 17px; line-height: 1.55;
+      -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; overflow-x: hidden;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    h1, h2, h3, h4, p, ul, ol, figure, blockquote { margin: 0; padding: 0; }
+    ul, ol { list-style: none; }
+    button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+    ::selection { background: var(--signal); color: var(--ink); }
+    :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+    .night :focus-visible { outline-color: var(--signal); }
+
+    .wrap { padding: 0 var(--pad); max-width: var(--max); margin-inline: auto; }
+    body::before { content: ""; position: fixed; top: 0; bottom: 0; left: 50%; width: var(--max); transform: translateX(-50%); border-inline: 1px solid rgba(128, 136, 130, 0.28); pointer-events: none; z-index: 50; display: none; }
+    @media (min-width: 1300px) { body::before { display: block; } }
+    .grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(12px, 1.6vw, 28px); }
+    .section { padding: clamp(64px, 7vw, 112px) 0; }
+    .rule-top { border-top: 1px solid var(--ink); }
+    .tint { background: var(--paper-2); }
+    .night .mark { color: var(--ink); }
+
+    /* ---------- Typo ---------- */
+    .display {
+      font-family: var(--font-display); font-stretch: 75%; font-variation-settings: 'wdth' 75;
+      font-weight: 700; letter-spacing: -0.028em; line-height: 0.9; text-wrap: balance;
+    }
+    .h2 { font-size: clamp(34px, 4.4vw, 60px); line-height: 0.95; }
+    .mono { font-family: var(--font-mono); font-size: 11px; line-height: 1.5; letter-spacing: 0.04em; text-transform: uppercase; }
+    .muted { color: var(--ink-3); }
+    .lead { font-size: clamp(17px, 1.45vw, 21px); line-height: 1.5; color: var(--ink-2); text-wrap: pretty; max-width: 34em; }
+    .mark {
+      background: linear-gradient(var(--signal), var(--signal)) no-repeat 0 58% / 100% 74%;
+      padding: 0 0.09em; margin: 0 -0.09em;
+      -webkit-box-decoration-break: clone; box-decoration-break: clone;
+    }
+
+    /* ---------- Boutons ---------- */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: space-between; gap: 22px;
+      min-height: 52px; padding: 0 20px 0 22px; border: 1px solid var(--ink);
+      font-family: var(--font-body); font-size: 16px; font-weight: 600; letter-spacing: -0.005em; white-space: nowrap;
+      transition: background 0.2s, color 0.2s, border-color 0.2s;
+    }
+    .btn svg { width: 18px; height: 18px; flex: none; transition: transform 0.35s var(--ease); }
+    .btn:hover svg { transform: translateX(5px); }
+    .btn.down:hover svg { transform: translateY(4px); }
+    .btn-ink { background: var(--ink); color: var(--paper); }
+    .btn-ink:hover { background: var(--signal); color: var(--ink); }
+    .btn-line:hover { background: var(--ink); color: var(--paper); }
+    .night .btn { border-color: var(--paper); }
+    .btn-sm { min-height: 40px; padding: 0 14px 0 16px; font-size: 14px; gap: 12px; }
+
+    .live { display: inline-flex; align-items: center; gap: 9px; }
+    .live::before { content: ""; width: 8px; height: 8px; background: var(--signal); border-radius: 50%; box-shadow: 0 0 0 1px var(--ink); animation: blink 2.2s steps(1) infinite; }
+    .night .live::before { box-shadow: none; }
+    @keyframes blink { 0%, 60% { opacity: 1; } 61%, 100% { opacity: 0.25; } }
+
+    /* ---------- Navigation ---------- */
+    .nav { position: sticky; top: 0; z-index: 100; background: var(--paper); border-bottom: 1px solid var(--ink); }
+    .nav .logo { align-self: stretch; align-items: center; padding-right: clamp(18px, 2.4vw, 32px); border-right: 1px solid var(--rule); }
+    .nav .logo i { margin: 11px 0 0; }
+    .nav-links { margin-right: auto; padding-left: clamp(4px, 1vw, 12px); }
+    .nav-right { align-self: stretch; gap: 0 !important; }
+    .nav-right .live { align-self: stretch; padding: 0 22px; border-left: 1px solid var(--rule); }
+    .nav-right .btn { align-self: stretch; min-height: 0; border: 0; padding: 0 22px 0 24px; }
+    @media (min-width: 1300px) { .nav-inner { border-inline: 1px solid rgba(128, 136, 130, 0.28); } }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; height: 64px; padding: 0 0 0 var(--pad); max-width: var(--max); margin-inline: auto; }
+    .logo { display: inline-flex; align-items: flex-end; gap: 3px; }
+    .logo img { height: 24px; width: auto; filter: invert(1); }
+    .logo i { width: 7px; height: 7px; border-radius: 50%; background: var(--signal); box-shadow: 0 0 0 1px var(--ink); margin-bottom: 5px; }
+    .night .logo img { filter: none; }
+    .night .logo i { box-shadow: none; }
+    .nav-links { display: flex; align-items: center; gap: clamp(14px, 2.4vw, 36px); }
+    .nav-links a { position: relative; padding: 6px 0; }
+    .nav-links a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: var(--signal); transform: scaleX(0); transform-origin: left; transition: transform 0.3s var(--ease); z-index: -1; }
+    .nav-links a:hover::after, .nav-links a.active::after { transform: scaleX(1); }
+    .nav-right { display: flex; align-items: center; gap: 18px; }
+    .burger { display: none; width: 40px; height: 40px; border: 1px solid var(--ink); position: relative; }
+    .burger span { position: absolute; left: 10px; right: 10px; height: 2px; background: var(--ink); transition: transform 0.3s var(--ease), top 0.3s var(--ease); }
+    .burger span:nth-child(1) { top: 14px; }
+    .burger span:nth-child(2) { top: 23px; }
+    .menu-open .burger span:nth-child(1) { top: 18px; transform: rotate(45deg); }
+    .menu-open .burger span:nth-child(2) { top: 18px; transform: rotate(-45deg); }
+    .mobile-menu { position: fixed; inset: 65px 0 0 0; z-index: 99; background: var(--paper); padding: 8px var(--pad) 28px; display: none; flex-direction: column; overflow-y: auto; }
+    .menu-open .mobile-menu { display: flex; }
+    .mobile-menu a:not(.btn) { display: flex; align-items: baseline; justify-content: space-between; padding: 14px 0; border-bottom: 1px solid var(--rule); font-size: 46px; }
+    .mobile-menu .btn { margin-top: auto; }
+
+    /* ---------- Hero ---------- */
+    .hero { padding: clamp(28px, 4vw, 56px) 0 0; }
+    .hero-meta { display: flex; justify-content: space-between; gap: 16px 32px; flex-wrap: wrap; padding-bottom: clamp(28px, 4.5vw, 64px); }
+    .hero h1 { font-size: clamp(46px, 7.6vw, 104px); line-height: 0.86; letter-spacing: -0.02em; font-weight: 800; text-wrap: initial; }
+    .hero-body { margin-top: clamp(32px, 4.5vw, 64px); align-items: end; row-gap: 40px; }
+    .hero-pitch { grid-column: 1 / span 6; display: grid; gap: 28px; }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 10px; }
+    .hero-facts { grid-column: 9 / span 4; border-top: 1px solid var(--ink); }
+    .hero-facts li { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--rule); }
+    .hero-facts b { font-family: var(--font-display); font-variation-settings: 'wdth' 75; font-weight: 700; font-size: clamp(26px, 2.6vw, 34px); line-height: 1; letter-spacing: -0.02em; }
+
+    /* Planning de livraison */
+    .plan { margin-top: clamp(44px, 5vw, 72px); border-top: 1px solid var(--ink); }
+    .plan-head, .plan-row { display: grid; grid-template-columns: clamp(170px, 19vw, 300px) 1fr; }
+    .plan-head { border-bottom: 1px solid var(--ink); }
+    .plan-head > span { padding: 10px 0; }
+    .plan-weeks { display: grid; grid-template-columns: repeat(6, 1fr); }
+    .plan-weeks span { padding: 10px 0 10px 8px; border-left: 1px solid var(--ink); }
+    .plan-row { border-bottom: 1px solid var(--rule); align-items: center; }
+    .plan-row > b { font-family: var(--font-body); font-weight: 600; font-size: 15.5px; letter-spacing: -0.005em; padding: 0 12px 0 0; }
+    .plan-track {
+      position: relative; height: clamp(40px, 3.6vw, 54px);
+      background: repeating-linear-gradient(90deg, var(--rule) 0 1px, transparent 1px calc(100% / 6));
+    }
+    .bar {
+      position: absolute; top: 22%; bottom: 22%; left: var(--l); width: var(--w); min-width: 10px;
+      background: var(--ink); transform-origin: left center;
+      animation: grow 0.7s var(--ease) both; animation-delay: var(--d, 0s);
+    }
+    .bar span { position: absolute; top: 50%; transform: translateY(-50%); white-space: nowrap; left: calc(100% + 10px); color: var(--ink-2); animation: fade 0.4s ease both; animation-delay: calc(var(--d, 0s) + 0.5s); }
+    .bar.in span { left: 10px; color: inherit; }
+    .bar.poc { background: var(--signal); box-shadow: inset 0 0 0 1px var(--ink); color: var(--ink); }
+    .bar.build { background: repeating-linear-gradient(-45deg, var(--ink) 0 1.5px, transparent 1.5px 7px); box-shadow: inset 0 0 0 1px var(--ink); }
+    .bar.build span { background: var(--paper); padding: 3px 7px; color: var(--ink); box-shadow: 0 0 0 1px var(--ink); }
+    .bar.run { background: none; border: 1px dashed var(--ink); border-right: 0; }
+    .bar.run span { color: var(--ink); }
+    .hint-touch { display: none; }
+    .plan-note { padding: 10px 0 0; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    @keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+    @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+
+    /* ---------- Bande nuit : logos + références ---------- */
+    .night { background: var(--night); color: var(--paper); }
+    .night .muted { color: rgba(237, 239, 233, 0.55); }
+    .logos { padding: 0; }
+    .logos-inner { display: grid; grid-template-columns: 190px 1fr; align-items: stretch; max-width: var(--max); margin-inline: auto; }
+    .logos-inner > span { align-self: center; padding-left: var(--pad); font-size: 12.5px; line-height: 1.6; }
+    .logos ul { display: grid; grid-template-columns: repeat(8, 1fr); }
+    .logos li { display: grid; place-items: center; height: 124px; padding: 0 16px; border-left: 1px solid var(--rule-night); }
+    .logos img { max-height: 32px; max-width: 100%; width: auto; object-fit: contain; filter: grayscale(1) brightness(1.3); opacity: 0.7; transition: opacity 0.25s, filter 0.25s; }
+    .logos img.tall { max-height: 44px; }
+    .logos li:hover img { opacity: 1; filter: none; }
+
+    .refs { margin-top: clamp(56px, 6vw, 88px); padding: clamp(56px, 6.5vw, 96px) 0 clamp(56px, 6.5vw, 96px); }
+    .refs-head { align-items: end; row-gap: 28px; margin-bottom: clamp(36px, 4.6vw, 72px); }
+    .refs-head h2 { grid-column: 1 / span 8; font-size: clamp(44px, 6.4vw, 88px); line-height: 0.88; font-weight: 800; }
+    .refs-head h2 small { display: block; font-size: 0.42em; font-weight: 400; letter-spacing: -0.01em; margin-top: 0.22em; color: rgba(237, 239, 233, 0.5); }
+    .refs-head aside { grid-column: 9 / span 4; display: grid; gap: 18px; padding-bottom: 0.6em; }
+    .refs-head .lead { color: rgba(237, 239, 233, 0.72); }
+
+    .wall { --item: clamp(300px, 30vw, 440px); --gap: clamp(12px, 1.2vw, 18px); display: grid; gap: var(--gap); overflow: hidden; position: relative; z-index: 51; background: var(--night); }
+    .wall-viewport { display: flex; justify-content: center; }
+    .wall-row { display: flex; gap: var(--gap); width: max-content; flex: none; will-change: transform; }
+    .ref { position: relative; flex: none; width: var(--item); display: block; background: #121814; border: 1px solid var(--rule-night); transition: border-color 0.25s; }
+    .ref-shot { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: #0a0e0c; }
+    .ref-shot img { position: absolute; top: 0; left: 0; width: 100%; height: auto; filter: grayscale(1) brightness(1.15) contrast(1.05); opacity: 0.8; transition: filter 0.45s ease, opacity 0.45s ease, transform 1.1s var(--ease); will-change: transform; }
+    .ref-cap { display: grid; grid-template-columns: auto 1fr auto auto; align-items: center; gap: 14px; padding: 0 0 0 16px; border-top: 1px solid var(--rule-night); min-height: 52px; }
+    .ref-cap .n { color: rgba(237, 239, 233, 0.45); }
+    .ref-name { font-weight: 600; font-size: 16px; letter-spacing: -0.005em; white-space: nowrap; }
+    .ref-tag { color: rgba(237, 239, 233, 0.55); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: right; }
+    .ref-arrow { width: 52px; height: 52px; display: grid; place-items: center; border-left: 1px solid var(--rule-night); transition: background 0.25s, color 0.25s; }
+    .ref-arrow svg { width: 16px; height: 16px; transition: transform 0.35s var(--ease); }
+    .ref:hover, .ref:focus-visible { border-color: var(--signal); }
+    .ref:hover .ref-shot img, .ref:focus-visible .ref-shot img { filter: none; opacity: 1; }
+    .ref:hover .ref-arrow, .ref:focus-visible .ref-arrow { background: var(--signal); color: var(--ink); }
+    .ref:hover .ref-arrow svg { transform: translate(2px, -2px); }
+
+    /* ---------- Expertise ---------- */
+    .section-head { margin-bottom: clamp(40px, 5.5vw, 88px); row-gap: 24px; align-items: end; }
+    .section-head .h2 { grid-column: 1 / span 9; }
+    .section-head .side { grid-column: 10 / span 3; padding-bottom: 0.5em; }
+    .skills { border-top: 1px solid var(--ink); }
+    .skill { padding: clamp(24px, 3vw, 44px) 0; border-bottom: 1px solid var(--ink); align-items: start; row-gap: 16px; transition: background 0.25s; }
+    .skill h3 { grid-column: 1 / span 5; font-size: clamp(30px, 3.4vw, 44px); }
+    .skill h3 span { transition: background-size 0.45s var(--ease); background: linear-gradient(var(--signal), var(--signal)) no-repeat 0 58% / 0% 74%; }
+    .skill:hover h3 span { background-size: 100% 74%; }
+    .skill p { grid-column: 6 / span 4; color: var(--ink-2); padding-top: 0.4em; }
+    .skill ul { grid-column: 11 / span 2; display: grid; gap: 7px; padding-top: 0.7em; }
+    .skill li::before { content: "+ "; color: var(--signal-deep); }
+
+    /* ---------- Fondateur ---------- */
+    .founder { row-gap: 40px; align-items: start; }
+    .profile { grid-column: 1 / span 4; position: sticky; top: 92px; }
+    .profile-photo { position: relative; aspect-ratio: 1; background: var(--paper-2); overflow: hidden; }
+    .profile-photo img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.06); transition: filter 0.4s; }
+    .profile:hover .profile-photo img { filter: none; }
+    .profile-photo .live { position: absolute; left: 0; bottom: 0; background: var(--paper); padding: 8px 12px 7px; }
+    .profile h3 { font-size: clamp(34px, 3.6vw, 48px); margin-top: 20px; }
+    .profile dl { margin: 16px 0 22px; border-top: 1px solid var(--ink); }
+    .profile dl div { display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; border-bottom: 1px solid var(--rule); }
+    .profile dt { color: var(--ink-3); }
+    .profile dd { margin: 0; text-align: right; }
+    .profile .btn { width: 100%; }
+
+    .cv { grid-column: 6 / span 7; position: relative; border-top: 1px solid var(--ink); }
+    .cv-line { position: absolute; left: 0; top: 0; bottom: 0; width: 5px; background: var(--paper-2); }
+    .cv-line i { display: block; width: 100%; height: calc(var(--p, 0) * 100%); background: var(--signal); box-shadow: inset 0 0 0 1px var(--ink); }
+    .cv li { display: grid; grid-template-columns: 56px 1fr; gap: 0 12px; padding: clamp(24px, 2.8vw, 40px) 0 clamp(24px, 2.8vw, 40px) 28px; border-bottom: 1px solid var(--rule); }
+    .cv .n { padding-top: 0.75em; color: var(--ink-3); transition: color 0.3s; }
+    .cv li.on .n { color: var(--signal-deep); }
+    .cv h4 { font-family: var(--font-display); font-variation-settings: 'wdth' 82; font-weight: 700; font-size: clamp(22px, 2.1vw, 28px); line-height: 1.05; letter-spacing: -0.02em; }
+    .cv p { grid-column: 2; margin-top: 12px; color: var(--ink-2); max-width: 40em; }
+    .cv p a { color: var(--ink); background: linear-gradient(var(--signal), var(--signal)) no-repeat 0 90% / 100% 34%; }
+
+    /* ---------- Témoignages ---------- */
+    .quotes { border-top: 1px solid var(--ink); }
+    .quote-lead { padding: clamp(32px, 4.4vw, 72px) 0; border-bottom: 1px solid var(--ink); row-gap: 28px; align-items: end; }
+    .quote-lead blockquote { grid-column: 1 / span 9; font-family: var(--font-display); font-variation-settings: 'wdth' 80; font-weight: 600; font-size: clamp(26px, 3vw, 40px); line-height: 1.06; letter-spacing: -0.025em; text-wrap: pretty; }
+    .quote-lead figcaption { grid-column: 10 / span 3; }
+    .quote-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+    .quote-grid figure { display: flex; flex-direction: column; gap: 26px; justify-content: space-between; padding: clamp(22px, 2.4vw, 36px) clamp(16px, 1.8vw, 28px) clamp(22px, 2.4vw, 36px) 0; border-bottom: 1px solid var(--ink); }
+    .quote-grid figure + figure { border-left: 1px solid var(--rule); padding-left: clamp(16px, 1.8vw, 28px); }
+    .quote-grid blockquote { font-size: 16.5px; line-height: 1.5; }
+    figcaption b { display: block; font-weight: 600; font-size: 15.5px; }
+
+    /* ---------- Méthode : l'escalier ---------- */
+    .stairs { display: grid; grid-template-columns: repeat(5, 1fr); align-items: start; }
+    .stairs li { margin-top: calc((4 - var(--i)) * clamp(20px, 2.6vw, 36px)); border-top: 1px solid var(--ink); border-left: 1px solid var(--ink); padding: 14px clamp(12px, 1.5vw, 24px) 0 clamp(12px, 1.5vw, 24px); min-height: 100%; }
+    .stairs li:last-child { border-top: 8px solid var(--signal); box-shadow: 0 -1px 0 var(--ink); }
+    .stairs .num { font-size: clamp(52px, 5.4vw, 72px); font-weight: 800; line-height: 0.8; }
+    .stairs h3 { font-family: var(--font-body); font-weight: 700; font-size: 19px; line-height: 1.2; letter-spacing: -0.01em; margin-top: 22px; }
+    .stairs p { margin-top: 10px; font-size: 15.5px; color: var(--ink-2); padding-bottom: 22px; }
+    .night .stairs li { border-color: rgba(237, 239, 233, 0.32); }
+    .night .stairs .num { color: var(--signal); }
+    .night .stairs p { color: rgba(237, 239, 233, 0.7); }
+    .night .stairs li:last-child { background: var(--signal); color: var(--ink); border-color: var(--signal); box-shadow: none; }
+    .night .stairs li:last-child .num, .night .stairs li:last-child p { color: var(--ink); }
+
+    /* ---------- Tarifs ---------- */
+    .prices { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--ink); }
+    .price { display: flex; flex-direction: column; padding: clamp(22px, 2.6vw, 40px); transition: background 0.25s; }
+    .price + .price { border-left: 1px solid var(--ink); }
+    .price.featured { background: var(--ink); color: var(--paper); }
+    .price:not(.featured):hover { background: var(--paper-2); }
+    .price-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; min-height: 26px; }
+    .tag { background: var(--signal); color: var(--ink); padding: 4px 8px 3px; }
+    .price h3 { font-size: clamp(32px, 3.2vw, 42px); margin-top: 22px; }
+    .price > p { margin-top: 12px; color: var(--ink-2); font-size: 16px; min-height: 4.7em; }
+    .price.featured > p { color: rgba(237, 239, 233, 0.72); }
+    .amount { margin-top: 20px; padding: 18px 0; border-top: 1px solid currentColor; border-bottom: 1px solid currentColor; min-height: 132px; }
+    .amount b { display: block; font-size: clamp(44px, 4.6vw, 60px); font-weight: 800; line-height: 0.9; font-variant-numeric: tabular-nums; }
+    .amount b small { font-family: var(--font-mono); font-size: 11px; font-weight: 400; letter-spacing: 0.04em; margin-left: 6px; text-transform: uppercase; }
+    .amount .mono { display: block; }
+    .amount .mono:first-child { margin-bottom: 8px; }
+    .amount .mono:last-child { margin-top: 10px; opacity: 0.7; }
+    .price ul { margin: 18px 0 28px; display: grid; }
+    .price li { padding: 9px 0; border-bottom: 1px solid var(--rule); font-size: 15.5px; display: flex; gap: 10px; }
+    .price.featured li { border-color: var(--rule-night); }
+    .price li::before { content: "+"; font-family: var(--font-mono); color: var(--signal-deep); }
+    .price.featured li::before { color: var(--signal); }
+    .price .btn { margin-top: auto; }
+    .price.featured .btn { background: var(--signal); color: var(--ink); border-color: var(--signal); }
+    .price:not(.featured):hover .btn { background: var(--ink); color: var(--paper); }
+    .price:hover .btn svg { transform: translateX(5px); }
+    .legal { margin-top: 16px; color: var(--ink-3); }
+
+    /* ---------- FAQ ---------- */
+    .faq-grid { row-gap: 36px; align-items: start; }
+    .faq-grid > div:first-child { grid-column: 1 / span 4; position: sticky; top: 92px; display: grid; gap: 22px; }
+    .faq { grid-column: 6 / span 7; border-top: 1px solid var(--ink); }
+    .faq details { border-bottom: 1px solid var(--ink); }
+    .faq summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 20px 0; font-family: var(--font-display); font-variation-settings: 'wdth' 82; font-weight: 700; font-size: clamp(20px, 1.9vw, 26px); line-height: 1.1; letter-spacing: -0.02em; }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary i { position: relative; flex: none; width: 34px; height: 34px; border: 1px solid var(--ink); transition: background 0.2s; }
+    .faq summary i::before, .faq summary i::after { content: ""; position: absolute; left: 50%; top: 50%; width: 14px; height: 2px; background: var(--ink); transform: translate(-50%, -50%); transition: transform 0.3s var(--ease); }
+    .faq summary i::after { transform: translate(-50%, -50%) rotate(90deg); }
+    .faq summary:hover i, .faq details[open] summary i { background: var(--signal); }
+    .faq details[open] summary i::after { transform: translate(-50%, -50%) rotate(0deg); }
+    .faq details p { padding: 0 58px 26px 0; color: var(--ink-2); max-width: 42em; }
+
+    /* ---------- CTA ---------- */
+    .cta { background: var(--signal); border-top: 1px solid var(--ink); padding: clamp(56px, 6vw, 88px) 0 clamp(36px, 4vw, 56px); }
+    .cta h2 { font-size: clamp(46px, 7.6vw, 104px); line-height: 0.84; letter-spacing: -0.02em; font-weight: 800; }
+    .cta-foot { margin-top: clamp(36px, 5vw, 80px); display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; border-top: 1px solid var(--ink); padding-top: 20px; }
+    .cta .btn { min-height: 64px; font-size: 19px; padding: 0 24px 0 28px; gap: 40px; }
+    .cta .btn-ink:hover { background: var(--paper); }
+
+    /* ---------- Footer ---------- */
+    .footer { padding: 36px 0 28px; }
+    .footer-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 28px; flex-wrap: wrap; }
+    .footer .logo img { height: 34px; }
+    .footer .logo i { width: 9px; height: 9px; margin-bottom: 7px; }
+    .footer small { display: block; margin-top: 10px; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 8px 26px; }
+    .footer-links a:hover { color: var(--signal); }
+    .footer-bottom { margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--rule-night); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 1100px) {
+      .logos-inner { grid-template-columns: 1fr; }
+      .logos-inner > span { padding: 22px var(--pad) 18px; }
+      .logos-inner > span br { display: none; }
+      .logos ul { grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--rule-night); }
+      .logos li { height: 104px; }
+      .logos li:nth-child(n+5) { border-top: 1px solid var(--rule-night); }
+      .logos li:nth-child(4n+1) { border-left: 0; }
+      .skill h3 { grid-column: 1 / -1; }
+      .skill p { grid-column: 1 / span 8; padding-top: 0; }
+      .skill ul { grid-column: 10 / span 3; padding-top: 0.3em; }
+      .quote-grid { grid-template-columns: repeat(2, 1fr); }
+      .quote-grid figure:nth-child(3) { border-left: 0; padding-left: 0; }
+      .stairs { grid-template-columns: 1fr; }
+      .stairs li { margin-top: 0; display: grid; grid-template-columns: clamp(90px, 16vw, 150px) 1fr; column-gap: 12px; border-left: 0; padding: 18px 0 20px; }
+      .stairs .num { grid-row: span 2; }
+      .stairs h3 { margin-top: 2px; }
+      .stairs p { padding-bottom: 0; }
+      .night .stairs li:last-child { padding-inline: 14px; }
+    }
+    @media (max-width: 900px) {
+      .nav-links, .nav-right .live, .nav-right .btn { display: none; }
+      .burger { display: block; }
+      .nav-inner { padding-right: var(--pad); }
+      .nav .logo { border-right: 0; }
+      .nav-right { align-self: center; }
+      .hero-pitch, .hero-facts, .refs-head h2, .refs-head aside, .section-head .h2, .section-head .side,
+      .profile, .cv, .quote-lead blockquote, .quote-lead figcaption, .faq-grid > div:first-child, .faq { grid-column: 1 / -1; }
+      .profile, .faq-grid > div:first-child { position: static; }
+      .profile { display: grid; grid-template-columns: minmax(120px, 34%) 1fr; column-gap: 18px; align-items: start; }
+      .profile h3 { margin-top: 0; }
+      .profile dl, .profile .btn { grid-column: 1 / -1; }
+      .prices { grid-template-columns: 1fr; }
+      .price + .price { border-left: 0; border-top: 1px solid var(--ink); }
+      .price > p, .amount { min-height: 0; }
+      .plan-head { display: none; }
+      .plan-row { grid-template-columns: 1fr; padding-top: 10px; }
+      .faq details p { padding-right: 0; }
+    }
+    @media (max-width: 900px), (hover: none) {
+      .wall { overflow: visible; --item: min(80vw, 440px); }
+      .wall-viewport { justify-content: flex-start; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 0 var(--pad); scroll-padding-left: var(--pad); }
+      .wall-viewport::-webkit-scrollbar { display: none; }
+      .wall-row { transform: none !important; }
+      .ref { scroll-snap-align: start; }
+      .ref-shot img { filter: none; opacity: 1; }
+      .hint-mouse { display: none; }
+      .hint-touch { display: inline; }
+    }
+    @media (max-width: 560px) {
+      body { font-size: 16px; }
+      .hero-cta .btn { flex: 1 1 100%; }
+      .skill p, .skill ul { grid-column: 1 / -1; }
+      .skill ul { grid-template-columns: 1fr 1fr; }
+      .quote-grid { grid-template-columns: 1fr; }
+      .quote-grid figure + figure { border-left: 0; padding-left: 0; }
+      .cv li { grid-template-columns: 1fr; padding-left: 20px; }
+      .cv .n { padding: 0 0 6px; }
+      .cv p { grid-column: 1; }
+      .logos ul { grid-template-columns: repeat(2, 1fr); }
+      .logos li { height: 92px; }
+      .logos li:nth-child(n+3) { border-top: 1px solid var(--rule-night); }
+      .logos li:nth-child(odd) { border-left: 0; }
+      .logos li:nth-child(even) { border-left: 1px solid var(--rule-night); }
+      .ref-tag { display: none; }
+      .ref-cap { grid-template-columns: auto 1fr auto; }
+      .cta .btn { width: 100%; }
+      .bar.poc span { left: calc(100% + 10px); color: var(--ink-2); }
+      .bar.run span { left: auto; right: calc(100% + 8px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .bar, .bar span, .live::before { animation: none; }
+      .ref-shot img { transition: filter 0.3s; }
+    }
+  </style>
 </head>
 <body>
-  <!-- Page de loading -->
-  <div class="loading-screen" id="loadingScreen">
-    <img src="images/arqova-lg-dark1.png" alt="Arqova" class="loading-logo">
-  </div>
 
-  <div class="page-wrapper">
-    <div bind="4f34a39c-fda6-7dca-a9ad-8e431021bb2b" class="global-styles w-embed">
-      <style>
-    /* Page de loading */
-    .loading-screen {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: #0D0D0D;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      z-index: 9999;
-      opacity: 1;
-      transition: opacity 1s ease-out;
-    }
-
-    .loading-screen.fade-out {
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    .loading-logo {
-      width: 200px;
-      height: auto;
-      filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.3));
-      animation: smokeEffect 3s ease-in-out infinite;
-    }
-
-    @keyframes smokeEffect {
-      0% {
-        opacity: 0.4;
-        transform: translateY(0px) scale(1);
-        filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.4));
-      }
-      25% {
-        opacity: 0.8;
-        transform: translateY(-8px) scale(1.03);
-        filter: drop-shadow(0 0 25px rgba(255, 255, 255, 0.6));
-      }
-      50% {
-        opacity: 1;
-        transform: translateY(-15px) scale(1.05);
-        filter: drop-shadow(0 0 35px rgba(255, 255, 255, 0.8));
-      }
-      75% {
-        opacity: 0.8;
-        transform: translateY(-8px) scale(1.03);
-        filter: drop-shadow(0 0 25px rgba(255, 255, 255, 0.6));
-      }
-      100% {
-        opacity: 0.4;
-        transform: translateY(0px) scale(1);
-        filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.4));
-      }
-    }
-
-    /* Animation d'apparition des éléments de la homepage - DÉSACTIVÉE POUR LA NAVBAR */
-    .page-wrapper {
-      opacity: 1;
-      transform: none;
-    }
-
-    .page-wrapper.fade-in {
-      opacity: 1;
-      transform: none;
-    }
-
-    /* Animation des sections principales */
-    .header_component,
-    .section_logo,
-    .section_work,
-    .section_capability,
-    .section_process,
-    .section_experience,
-    .section_cta {
-      opacity: 0;
-      transform: translateY(30px);
-      transition: opacity 1s ease-out, transform 1s ease-out;
-    }
-
-    .page-wrapper.fade-in .header_component {
-      animation: fadeInUp 0.8s ease-out 0.2s both;
-    }
-
-    .page-wrapper.fade-in .section_logo {
-      animation: fadeInUp 0.8s ease-out 0.4s both;
-    }
-
-    .page-wrapper.fade-in .section_work {
-      animation: fadeInUp 0.8s ease-out 0.6s both;
-    }
-
-    .page-wrapper.fade-in .section_capability {
-      animation: fadeInUp 0.8s ease-out 0.8s both;
-    }
-
-    .page-wrapper.fade-in .section_process {
-      animation: fadeInUp 0.8s ease-out 1s both;
-    }
-
-    .page-wrapper.fade-in .section_experience {
-      animation: fadeInUp 0.8s ease-out 1.2s both;
-    }
-
-    .page-wrapper.fade-in .section_cta {
-      animation: fadeInUp 0.8s ease-out 1.4s both;
-    }
-
-    @keyframes fadeInUp {
-      from {
-        opacity: 0;
-        transform: translateY(30px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0px);
-      }
-    }
-
-/* Scroll fluide pour tous les liens d'ancrage */
-html {
-  scroll-behavior: smooth;
-}
-
-/* Make text look crisper and more legible in all browsers */
-body {
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
-}
-
-.co-founder-text {
-  color: #9e9e9e;
-  font-size: 0.9rem;
-  font-weight: 600;
-  margin-top: 8px;
-  display: inline-block;
-}
-
-/* Focus state style for keyboard navigation for the focusable elements */
-*[tabindex]:focus-visible,
-  input[type="file"]:focus-visible {
-   outline: 0.125rem solid #4d65ff;
-   outline-offset: 0.125rem;
-}
-/* Get rid of top margin on first element in any rich text element */
-.w-richtext > :not(div):first-child, .w-richtext > div:first-child > :first-child {
-  margin-top: 0 !important;
-}
-/* Get rid of bottom margin on last element in any rich text element */
-.w-richtext>:last-child, .w-richtext ol li:last-child, .w-richtext ul li:last-child {
-	margin-bottom: 0 !important;
-}
-/* Prevent all click and hover interaction with an element */
-.pointer-events-off {
-	pointer-events: none;
-}
-
-/* Style moderne pour les boutons is-icon (sauf is-alternate) */
-.button.is-icon:not(.is-alternate) {
-  background: #062014;
-  border: 1px solid rgba(0, 255, 136, 0.2);
-  border-radius: 12px;
-  padding: 16px 32px;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  position: relative;
-  overflow: hidden;
-  width: auto !important;
-  max-width: 250px;
-  margin: 0 auto;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  white-space: nowrap;
-}
-
-.button.is-icon:not(.is-alternate)::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
-  transition: left 0.5s ease;
-}
-
-.button.is-icon:not(.is-alternate):hover {
-  background: #0a2a1c;
-  border-color: rgba(0, 255, 136, 0.3);
-  transform: translateY(-3px);
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
-}
-
-.button.is-icon:not(.is-alternate):hover::before {
-  left: 100%;
-}
-
-.button.is-icon:not(.is-alternate) .button_text-regular {
-  position: relative;
-  z-index: 1;
-}
-
-/* Réduire l'espacement entre les boutons de la première section */
-.button-group.is-center {
-  gap: 1rem !important;
-}
-
-.button-group.is-center .button {
-  margin-left: 0.5rem !important;
-  margin-right: 0.5rem !important;
-}
-
-/* Cacher seulement les boutons "Voir le projet" dans la section références */
-.portfolio_item .button.is-portfolio {
-  display: none !important;
-}
-
-/* Vignette portfolio cliquable (étude de cas) */
-a.portfolio_item-link {
-  color: inherit;
-  text-decoration: none;
-  transition: transform 0.35s ease, box-shadow 0.35s ease;
-}
-a.portfolio_item-link:hover {
-  box-shadow: 0 20px 50px rgba(102, 126, 234, 0.25);
-}
-a.portfolio_item-link:hover .portfolio_image {
-  transform: scale(1.03);
-}
-a.portfolio_item-link .portfolio_image {
-  transition: transform 0.5s ease;
-}
-
-/* Aligner le bouton "Estimation gratuite" à gauche */
-.experience_content-left .margin-top.margin-medium .button-group {
-  justify-content: flex-start !important;
-  text-align: left !important;
-}
-
-.experience_content-left .margin-top.margin-medium .button-group .button {
-  margin-left: 0 !important;
-  margin-right: auto !important;
-}
-/* Enables all click and hover interaction with an element */
-.pointer-events-on {
-  pointer-events: auto;
-}
-/* Create a class of .div-square which maintains a 1:1 dimension of a div */
-.div-square::after {
-	content: "";
-	display: block;
-	padding-bottom: 100%;
-}
-/* Make sure containers never lose their center alignment */
-.container-medium,.container-small, .container-large {
-	margin-right: auto !important;
-  margin-left: auto !important;
-}
-/* 
-Make the following elements inherit typography styles from the parent and not have hardcoded values. 
-Important: You will not be able to style for example "All Links" in Designer with this CSS applied.
-Uncomment this CSS to use it in the project. Leave this message for future hand-off.
-*/
-/*
-a,
-.w-input,
-.w-select,
-.w-tab-link,
-.w-nav-link,
-.w-dropdown-btn,
-.w-dropdown-toggle,
-.w-dropdown-link {
-  color: inherit;
-  text-decoration: inherit;
-  font-size: inherit;
-}
-*/
-/* Apply "..." after 3 lines of text */
-.text-style-3lines {
-	display: -webkit-box;
-	overflow: hidden;
-	-webkit-line-clamp: 3;
-	line-clamp: 3;
-	-webkit-box-orient: vertical;
-}
-/* Apply "..." after 2 lines of text */
-.text-style-2lines {
-	display: -webkit-box;
-	overflow: hidden;
-	-webkit-line-clamp: 2;
-	line-clamp: 2;
-	-webkit-box-orient: vertical;
-}
-/* Adds inline flex display */
-.display-inlineflex {
-  display: inline-flex;
-}
-/* These classes are never overwritten */
-.hide {
-  display: none !important;
-}
-@media screen and (max-width: 991px) {
-    .hide, .hide-tablet {
-        display: none !important;
-    }
-}
-  @media screen and (max-width: 767px) {
-    .hide-mobile-landscape{
-      display: none !important;
-    }
-}
-  @media screen and (max-width: 479px) {
-    .hide-mobile{
-      display: none !important;
-    }
-}
-.margin-0 {
-  margin: 0rem !important;
-}
-.padding-0 {
-  padding: 0rem !important;
-}
-.spacing-clean {
-padding: 0rem !important;
-margin: 0rem !important;
-}
-.margin-top {
-  margin-right: 0rem !important;
-  margin-bottom: 0rem !important;
-  margin-left: 0rem !important;
-}
-.padding-top {
-  padding-right: 0rem !important;
-  padding-bottom: 0rem !important;
-  padding-left: 0rem !important;
-}
-.margin-right {
-  margin-top: 0rem !important;
-  margin-bottom: 0rem !important;
-  margin-left: 0rem !important;
-}
-.padding-right {
-  padding-top: 0rem !important;
-  padding-bottom: 0rem !important;
-  padding-left: 0rem !important;
-}
-.margin-bottom {
-  margin-top: 0rem !important;
-  margin-right: 0rem !important;
-  margin-left: 0rem !important;
-}
-.padding-bottom {
-  padding-top: 0rem !important;
-  padding-right: 0rem !important;
-  padding-left: 0rem !important;
-}
-.margin-left {
-  margin-top: 0rem !important;
-  margin-right: 0rem !important;
-  margin-bottom: 0rem !important;
-}
-.padding-left {
-  padding-top: 0rem !important;
-  padding-right: 0rem !important;
-  padding-bottom: 0rem !important;
-}
-.margin-horizontal {
-  margin-top: 0rem !important;
-  margin-bottom: 0rem !important;
-}
-.padding-horizontal {
-  padding-top: 0rem !important;
-  padding-bottom: 0rem !important;
-}
-.margin-vertical {
-  margin-right: 0rem !important;
-  margin-left: 0rem !important;
-}
-.padding-vertical {
-  padding-right: 0rem !important;
-  padding-left: 0rem !important;
-}
-/*width*/
-::-webkit-scrollbar {
-width:10px;
-}
-/*track*/
-::-webkit-scrollbar-track {
-background:rgb(13, 13, 13);
-border-color:rgb(13, 13, 13);
-}
-/*thumb*/
-::-webkit-scrollbar-thumb {
-background:rgb(98, 98, 98);
-border-radius:20rem;
-}
-/*thumb hover*/
-::-webkit-scrollbar-thumb:hover {
-background:rgba(126, 126, 126, 1);
-}
-/*thumb pressed*/
-::-webkit-scrollbar-thumb:active {
-background:rgba(111, 111, 111, 1);
-}
-a{
-	color: inherit;
-}
-.navbar2_logo{
-	background-blend-mode: screen;
-}
-.section_logo{
-	overflow-x: hidden;
-}
-.image-overlay-layer{
-	background-image: radial-gradient(50% 50%, rgba(13, 13, 13, 0), #0d0d0d);
-}
-
-/* Rééquilibrer la navigation */
-.navbar_container {
-  display: flex !important;
-  justify-content: space-between !important;
-  align-items: center !important;
-}
-
-.navbar_logo-link {
-  flex: 1 !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: flex-start !important;
-  gap: 8px !important;
-  transform: translateY(0px) !important;
-  height: 100% !important;
-  overflow: visible !important;
-  min-width: 100px !important;
-}
-
-.navbar_logo-link > div {
-  display: flex !important;
-  align-items: center !important;
-}
-
-.navbar_button-wrapper {
-  flex: 1 !important;
-  display: flex !important;
-  justify-content: flex-end !important;
-  align-items: center !important;
-}
-
-/* Taille du logo */
-.navbar_logo.chouc,
-img.navbar_logo.chouc,
-.navbar_logo-image-wrapper img,
-.navbar_logo-link img {
-  width: 100px !important;
-  max-width: 100px !important;
-  height: auto !important;
-  display: block !important;
-}
-
-/* Centrer le wrapper de l'image */
-.navbar_logo-image-wrapper {
-  display: flex !important;
-  align-items: center !important;
-  justify-content: flex-start !important;
-  margin-right: 0 !important;
-  height: 100% !important;
-  overflow: visible !important;
-  width: auto !important;
-  min-width: 100px !important;
-}
-
-/* Rapprocher le texte du logo */
-.navbar_text-wrapper-2 {
-  margin-left: -20px !important;
-}
-
-/* Centrer le texte avec l'image */
-.text-block-898 {
-  display: flex !important;
-  align-items: center !important;
-  height: 35px !important;
-  transform: translateY(-5px) !important;
-}
-
-/* Animation typewriter pour le logo */
-.typewriter {
-  display: inline-block;
-  overflow: hidden;
-  border-right: 2px solid #00ff88;
-  white-space: nowrap;
-  margin: 0;
-  animation: 
-    typewriter-loop 6s steps(13, end) infinite,
-    blink-caret 1s step-end infinite;
-}
-
-@keyframes typewriter-loop {
-  0% { width: 0 }
-  30% { width: 13ch }
-  70% { width: 13ch }
-  100% { width: 0 }
-}
-
-@keyframes blink-caret {
-  from, to { border-color: transparent }
-  50% { border-color: #00ff88 }
-}
-
-/* Animation plus rapide au hover */
-.navbar_logo-link:hover .typewriter {
-  animation: 
-    typewriter-loop 3s steps(13, end) infinite,
-    blink-caret 1s step-end infinite;
-}
-
-/* Plus d'espace entre le paragraphe et les boutons sur mobile */
-@media screen and (max-width: 991px) {
-  .header-100svh .margin-top.margin-medium {
-    margin-top: 3rem !important;
-  }
-}
-
-/* Ajuster l'illumination des boutons de navigation */
-.navbar_link {
-  padding: 12px 20px !important;
-  margin: 0 8px !important;
-  border-radius: 8px !important;
-  transition: all 0.3s ease !important;
-}
-
-/* S'assurer que l'illumination n'est pas coupée */
-.navbar_menu {
-  padding: 0 20px !important;
-  overflow: visible !important;
-}
-
-/* Menu mobile personnalisé */
-.mobile-menu-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(0, 0, 0, 0.9);
-  backdrop-filter: blur(10px);
-  z-index: 9999;
-  opacity: 0;
-  visibility: hidden;
-  transition: all 0.3s ease;
-}
-
-.mobile-menu-overlay.active {
-  opacity: 1;
-  visibility: visible;
-}
-
-.mobile-menu {
-  position: absolute;
-  top: 0;
-  right: 0;
-  width: 100%;
-  max-width: 400px;
-  height: 100%;
-  background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 50%, #1e1e1e 100%);
-  padding: 40px 30px;
-  transform: translateX(100%);
-  transition: transform 0.3s ease;
-  overflow-y: auto;
-}
-
-.mobile-menu-overlay.active .mobile-menu {
-  transform: translateX(0);
-}
-
-.mobile-menu-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 40px;
-  padding-bottom: 20px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-.mobile-menu-close {
-  background: none;
-  border: none;
-  color: #ffffff;
-  cursor: pointer;
-  padding: 10px;
-  border-radius: 8px;
-  transition: background-color 0.3s ease;
-}
-
-.mobile-menu-close:hover {
-  background: rgba(255, 255, 255, 0.1);
-}
-
-.mobile-menu-nav {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-
-.mobile-menu-link {
-  color: #ffffff;
-  text-decoration: none;
-  font-size: 1.2rem;
-  font-weight: 500;
-  padding: 15px 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-  transition: all 0.3s ease;
-  position: relative;
-}
-
-.mobile-menu-link:hover {
-  color: #36b37e;
-  padding-left: 20px;
-}
-
-.mobile-menu-cta {
-  background: linear-gradient(135deg, #36b37e 0%, #00d4aa 100%);
-  color: #ffffff;
-  text-decoration: none;
-  font-size: 1.1rem;
-  font-weight: 600;
-  padding: 15px 25px;
-  border-radius: 12px;
-  text-align: center;
-  margin-top: 20px;
-  transition: all 0.3s ease;
-  box-shadow: 0 4px 15px rgba(54, 179, 126, 0.3);
-}
-
-.mobile-menu-cta:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 25px rgba(54, 179, 126, 0.4);
-}
-
-/* Animation du bouton hamburger */
-.navbar_menu-button {
-  cursor: pointer;
-  transition: all 0.3s ease;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.navbar_menu-button:hover {
-  background: rgba(255, 255, 255, 0.1);
-  border-radius: 6px;
-}
-
-.navbar_menu-button.active .menu-icon_line-top {
-  transform: rotate(45deg) translate(5px, 5px);
-}
-
-.navbar_menu-button.active .menu-icon_line-middle {
-  opacity: 0;
-}
-
-.navbar_menu-button.active .menu-icon_line-bottom {
-  transform: rotate(-45deg) translate(7px, -6px);
-}
-
-.menu-icon_line-top,
-.menu-icon_line-middle,
-.menu-icon_line-bottom {
-  width: 20px;
-  height: 2px;
-  background: #ffffff;
-  margin: 3px 0;
-  transition: all 0.3s ease;
-  border-radius: 1px;
-}
-
-.menu-icon {
-  margin-top: 8px;
-}
-
-.menu-icon_line-middle-inner {
-  width: 100%;
-  height: 100%;
-  background: #ffffff;
-  border-radius: 1px;
-}
-
-/* Responsive */
-@media (min-width: 992px) {
-  .mobile-menu-overlay {
-    display: none;
-  }
-  
-  .navbar_menu-button {
-    display: none;
-  }
-}
-
-/* Alignement du logo sur mobile */
-@media (max-width: 991px) {
-  .navbar_component {
-    height: 83px !important;
-    min-height: 83px !important;
-    margin-top: 16px !important;
-  }
-  
-  .navbar_logo-link {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    height: 100%;
-    margin-left: 15px;
-  }
-  
-  .navbar_logo-image-wrapper {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  
-  .navbar_button-wrapper {
-    margin-right: 15px;
-  }
-
-  /* Point vert arqova : le replacer comme un point sur mobile */
-  .navbar_logo-image-wrapper span {
-    font-size: 2.4rem !important;
-    transform: translateY(3px) !important;
-  }
-
-  /* Centrer le bouton "Estimation gratuite" sur mobile - FORCE */
-  .experience_content-left {
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: center !important;
-  }
-  
-  .experience_content-left .button-group:last-child {
-    width: 100% !important;
-    display: flex !important;
-    justify-content: center !important;
-  }
-  
-  /* Centrer le h4 "Senior Backend Developer - Expert Blockchain" UNIQUEMENT sur mobile */
-  .experience_timeline-right h4 {
-    text-align: center !important;
-  }
-  
-  /* Marge en haut pour le logo sur très petits écrans (jusqu'à 479px) */
-  .navbar_logo-link {
-    margin-top: 12px !important;
-  }
-}
-
-/* À partir de 480px, remettre le logo à sa position normale */
-@media (min-width: 480px) {
-  .navbar_logo-link {
-    margin-top: 0 !important;
-  }
-}
-</style>
-    </div>
-    <div data-animation="default" class="navbar_component w-nav" data-easing2="ease" fs-scrolldisable-element="smart-nav" data-easing="ease" data-collapse="medium" data-w-id="2503f5d2-c0e0-792d-68fc-322d2b056fec" role="banner" data-no-scroll="1" data-duration="400" bind="2503f5d2-c0e0-792d-68fc-322d2b056fec">
-      <div class="navbar_container">
-        <a href="/" class="navbar_logo-link w-nav-brand">
-          <div class="navbar_logo-image-wrapper" style="display: inline-flex; align-items: flex-end; gap: 4px;"><img src="images/arqova-lg-dark1.png" loading="eager" alt="" class="navbar_logo chouc" style="width: 100px !important; height: auto !important;"><span style="color: #00ff88; font-size: 3rem; line-height: 0.5; font-weight: 900; letter-spacing: -0.05em; transform: translateY(-11px);">.</span></div>
+  <!-- ============ Navigation ============ -->
+  <header class="nav" id="nav">
+    <div class="nav-inner">
+      <a href="/" class="logo" aria-label="Arqova, accueil"><img src="images/arqova-lg-dark1.png" alt="Arqova" width="87" height="24"><i></i></a>
+      <nav class="nav-links mono" aria-label="Navigation principale">
+        <a href="#work">Références</a>
+        <a href="#capability">Expertise</a>
+        <a href="#steps">Méthode</a>
+        <a href="#pricing">Tarifs</a>
+      </nav>
+      <div class="nav-right">
+        <span class="live mono">Disponible</span>
+        <a href="/projet" class="btn btn-ink btn-sm">Prendre rendez-vous
+          <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M2 9h13M10 4l5 5-5 5"/></svg>
         </a>
-        <nav role="navigation" class="navbar_menu is-page-height-tablet w-nav-menu">
-          <a href="#work" class="navbar_link w-nav-link">Travail</a>
-          <a href="#capability" class="navbar_link w-nav-link">Compétences</a>
-          <a href="#steps" class="navbar_link w-nav-link">Etapes</a>
-        </nav>
-        <div class="navbar_button-wrapper">
-          <a href="/projet" class="button is-navbar-button hide-tablet w-inline-block">
-            <div class="button_circle"></div>
-            <div class="button_text-small">Prenez un rendez-vous</div>
-          </a>
-          <div class="navbar_menu-button w-nav-button" id="mobile-menu-toggle">
-            <div class="menu-icon">
-              <div class="menu-icon_line-top"></div>
-              <div class="menu-icon_line-middle">
-                <div class="menu-icon_line-middle-inner"></div>
-              </div>
-              <div class="menu-icon_line-bottom"></div>
-            </div>
-          </div>
-        </div>
+        <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
       </div>
     </div>
-    
-    <!-- Menu mobile personnalisé -->
-    <div class="mobile-menu-overlay" id="mobile-menu-overlay">
-      <div class="mobile-menu">
-        <div class="mobile-menu-header">
-          <div class="mobile-menu-logo" style="display: inline-flex; align-items: flex-end; gap: 4px;">
-            <img src="images/arqova-lg-dark1.png" alt="Arqova" style="width: 80px; height: auto;">
-            <span style="color: #00ff88; font-size: 2.5rem; line-height: 0.5; font-weight: 900; letter-spacing: -0.05em; transform: translateY(-11px);">.</span>
-          </div>
-          <button class="mobile-menu-close" id="mobile-menu-close">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <line x1="18" y1="6" x2="6" y2="18"></line>
-              <line x1="6" y1="6" x2="18" y2="18"></line>
-            </svg>
-          </button>
-        </div>
-        <nav class="mobile-menu-nav">
-          <a href="#work" class="mobile-menu-link">Travail</a>
-          <a href="#capability" class="mobile-menu-link">Compétences</a>
-          <a href="#steps" class="mobile-menu-link">Etapes</a>
-          <a href="/projet" class="mobile-menu-cta">Prenez un rendez-vous</a>
-        </nav>
-      </div>
-    </div>
-    
-    <div class="main-wrapper">
-      <header class="section_header">
-        <div class="padding-global">
-          <div class="container-small">
-            <div class="header-100svh">
-              <div class="padding-section-large is-header">
-                <div class="text-align-center">
-                  <div class="margin-bottom margin-small">
-                    <div class="header_title-wrapper">
-                      <h1 class="header_title">Votre projet livré en quelques semaines</h1>
-                    </div>
-                  </div>
-                  <p class="text-size-medium">Chez Arqova, nous transformons vos idées en projets web, mobiles et IA livrés en cycles courts. Agents Claude, workflows n8n, intégrations MCP, apps Expo/React Native et API FastAPI — une stack moderne, maîtrisée de bout en bout, à un coût optimisé.<a href="/projet"></a>
-                  </p>
-                  <div class="margin-top margin-medium">
-                    <div class="button-group is-center">
-                      <a href="/projet" class="button is-icon w-inline-block">
-                        <div class="button_text-regular">Travailler avec nous</div>
-                        <div bind="0970dca1-6827-27ab-5b49-462135c8b06c" class="icon-1x1-small w-embed"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewbox="0 0 17 17" fill="none" preserveaspectratio="xMidYMid meet" aria-hidden="true" role="img">
-                            <g clip-path="url(#clip0_614_964)">
-                              <path d="M3 8.5L14 8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-                              <path d="M9.5 13L14 8.5L9.5 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-                            </g>
-                            <defs>
-                              <clippath id="clip0_614_964">
-                                <rect width="16" height="16" fill="currentColor" transform="translate(0.5 16.5) rotate(-90)"></rect>
-                              </clippath>
-                            </defs>
-                          </svg></div>
-                      </a>
-                      <a href="#work" class="button is-icon is-alternate w-inline-block">
-                        <div class="button_text-regular">Voir les projets</div>
-                        <div bind="beae6d6d-8bec-b376-41e0-7dada942a929" class="icon-1x1-small w-embed"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewbox="0 0 17 17" fill="none" preserveaspectratio="xMidYMid meet" aria-hidden="true" role="img">
-                            <g clip-path="url(#clip0_614_972)">
-                              <path d="M8.5 3L8.5 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-                              <path d="M4 9.5L8.5 14L13 9.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-                            </g>
-                            <defs>
-                              <clippath id="clip0_614_972">
-                                <rect width="16" height="16" fill="currentColor" transform="translate(0.5 0.5)"></rect>
-                              </clippath>
-                            </defs>
-                          </svg></div>
-                      </a>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="header_background-image-wrapper">
-          <div class="image-overlay-layer"></div><img src="images/background.svg" loading="eager" alt="" class="header_background-image">
-        </div>
-      </header>
-      <section class="section_logo">
-        <div class="padding-global">
-          <div class="container-large">
-            <div class="padding-section-medium">
-              <div class="margin-bottom margin-large">
-                <div class="text-align-center">
-                  <div class="max-width-large align-center">
-                    <div class="text-size-medium text-style-allcaps"><span>7 ans de freelance</span> · POC en 1-2 semaines</div>
-                  </div>
-                </div>
-              </div>
-              <div class="logo_list">
-                <div class="logo_list-link w-inline-block">
-                  <div id="w-node-bb4d8235-3651-d3b7-6328-5bd7cb90a309-56502cda" class="logo_wrapper"><img src="images/dassetix-logo-version-clair.png" loading="lazy" alt="" class="logo_logo"></div>
-                </div>
-                <div class="logo_list-link w-inline-block">
-                  <div id="w-node-bb4d8235-3651-d3b7-6328-5bd7cb90a30b-56502cda" class="logo_wrapper"><img class="logo_logo _2" src="images/macité-blanc.png" alt="" data-sizes="[{&quot;max&quot;:479,&quot;size&quot;:&quot;100vw&quot;},{&quot;max&quot;:10000,&quot;size&quot;:&quot;76.34375px&quot;}]" sizes="(max-width: 479px) 65vw, 133.484375px" loading="lazy" srcset="images/macité-blanc-p-500.png 500w, images/macité-blanc-p-800.png 800w, images/macité-blanc-p-1080.png 1080w, images/macité-blanc.png 1502w"></div>
-                </div>
-                <div class="logo_list-link w-inline-block">
-                  <div id="w-node-bb4d8235-3651-d3b7-6328-5bd7cb90a307-56502cda" class="logo_wrapper"><img src="images/monochromes-carte-de-visite-v1-recto.png" loading="lazy" sizes="(max-width: 479px) 78vw, 229.84375px" srcset="images/monochromes-carte-de-visite-v1-recto-p-500.png 500w, images/monochromes-carte-de-visite-v1-recto-p-800.png 800w, images/monochromes-carte-de-visite-v1-recto-p-1080.png 1080w, images/monochromes-carte-de-visite-v1-recto-p-1600.png 1600w, images/monochromes-carte-de-visite-v1-recto-p-2000.png 2000w, images/monochromes-carte-de-visite-v1-recto.png 3146w" alt="" class="logo_logo _3"></div>
-                </div>
-                <div class="logo_list-link w-inline-block">
-                  <div id="w-node-bb4d8235-3651-d3b7-6328-5bd7cb90a305-56502cda" class="logo_wrapper"><img src="images/Dream-Your-Song-9lll-blanc-contour.png" loading="lazy" data-sizes="[{&quot;max&quot;:479,&quot;size&quot;:&quot;100vw&quot;},{&quot;max&quot;:10000,&quot;size&quot;:&quot;134.89584350585938px&quot;}]" alt="" class="logo_logo dreamyoursong"></div>
-                </div>
-                <div class="logo_list-link w-inline-block">
-                  <div id="w-node-bb4d8235-3651-d3b7-6328-5bd7cb90a301-56502cda" class="logo_wrapper"><img src="images/immosure.png" loading="lazy" alt="" class="logo_logo"></div>
-                </div>
-              </div>
-              <div class="logo_list2">
-                <div class="logo_list-link w-inline-block">
-                  <div id="w-node-b83d5a69-1d8e-a6bd-f900-3a39122e077a-56502cda" class="logo_wrapper"><img src="images/stra-crytpo-img.png" loading="lazy" data-sizes="[{&quot;max&quot;:479,&quot;size&quot;:&quot;100vw&quot;},{&quot;max&quot;:10000,&quot;size&quot;:&quot;76.34375px&quot;}]" alt="" class="logo_logo _2"></div>
-                </div>
-                <div id="w-node-_80183b40-f5e9-4b53-0620-461dcf6ad402-56502cda" class="logo_list-link w-inline-block">
-                  <div id="w-node-_80183b40-f5e9-4b53-0620-461dcf6ad403-56502cda" class="logo_wrapper"><img class="logo_logo _2" src="images/octavia-crypto-img.png" alt="" data-sizes="[{&quot;max&quot;:479,&quot;size&quot;:&quot;100vw&quot;},{&quot;max&quot;:10000,&quot;size&quot;:&quot;76.34375px&quot;}]" sizes="(max-width: 479px) 70vw, 143.921875px" loading="lazy" srcset="images/octavia-crypto-img-p-500.png 500w, images/octavia-crypto-img-p-800.png 800w, images/octavia-crypto-img-p-1080.png 1080w, images/octavia-crypto-img.png 1545w"></div>
-                </div>
-                <div class="logo_list-link w-inline-block">
-                  <div id="w-node-b83d5a69-1d8e-a6bd-f900-3a39122e0783-56502cda" class="logo_wrapper"><img src="images/neptun-img.png" loading="lazy" alt="" class="logo_logo"></div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-      <section id="work" data-w-id="f0ed4de9-f03f-c224-4d94-de8f5fd55219" class="section_portfolio">
-        <div style="width:95%" class="padding-global-portfolio">
-          <div class="padding-section-large">
-            <div class="portfolio_wrapper">
-              <div class="padding-top padding-section-large">
-                <div class="margin-bottom margin-xlarge">
-                  <div class="text-align-center">
-                    <div class="max-width-large align-center">
-                      <div class="margin-bottom margin-small">
-                        <h2 class="heading-2">Nos références<a href="http://monochromes.webflow.io/" target="_blank"><br> 2024-2026</a>
-                        </h2>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div data-w-id="f0ed4de9-f03f-c224-4d94-de8f5fd55228" class="portfolio_component">
-                <div class="portfolio_list-wrapper" style="will-change: transform; transform: translate3d(-5.5392vw, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;">
-                  <div class="w-layout-grid portfolio_list">
-                    <a href="actual.html" id="w-node-_1feedf27-dc0c-ca09-28f2-f1119a6dcb8d-56502cda" class="portfolio_item portfolio_item-link" style="transform: translate3d(0px, 0rem, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; cursor: pointer; text-decoration: none; display: block;" aria-label="Voir l'étude de cas Actual">
-                      <div class="portfolio_image-overlay-layer" style="background-color: rgba(0, 0, 0, 0);"></div>
-                      <img class="portfolio_image" src="images/actual-exemple.jpg" alt="Actual - App mobile d'actualités françaises résumées par l'IA" title="Actual — App mobile Expo/React Native : édition du matin résumée par l'IA et vérifiée par deux juges, directs et radios, votes du Parlement en quasi-direct" sizes="(max-width: 991px) 55vw, 32vw" loading="lazy" style="transform: translate3d(0px, 0%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;">
-                      <div class="button is-portfolio is-right" style="transform: translate3d(-50%, -20%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; opacity: 0;">
-                        <div class="button_text-small">Voir le projet</div>
-                        <div bind="1feedf27-dc0c-ca09-28f2-f1119a6dcb93" class="icon-1x1-small w-embed"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 15 15" fill="none" preserveAspectRatio="xMidYMid meet" aria-hidden="true" role="img">
-                            <g clip-path="url(#clip0_614_1002)">
-                              <path d="M3.854 11.146L11.146 3.85396" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-                              <path d="M11.146 9.82019L11.146 3.85398L5.17978 3.85398" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-                            </g>
-                            <defs>
-                              <clipPath id="clip0_614_1002">
-                                <rect width="15" height="15" fill="currentColor" transform="translate(0 15) rotate(-90)"></rect>
-                              </clipPath>
-                            </defs>
-                          </svg></div>
-                      </div>
-                    </a>
-                    <a href="chouquiz.html" id="w-node-_7dfff69a-c10a-7cc9-3c43-d937af2775b6-56502cda" class="portfolio_item portfolio_item-link" style="transform: translate3d(0px, 0rem, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; cursor: pointer; text-decoration: none; display: block;" aria-label="Voir l'étude de cas ChouQuiz">
-                      <div class="portfolio_image-overlay-layer" style="background-color: rgba(0, 0, 0, 0);"></div>
-                      <img class="portfolio_image" src="images/chouqiz-exemple.png" alt="ChouQuiz - App mobile de quiz quotidien (iOS/Android)" title="ChouQuiz — App mobile iOS/Android shippée en solo : Expo, Firestore, pipeline n8n + Claude (MCP) pour la génération de contenu IA" data-sizes="[{&quot;max&quot;:991,&quot;size&quot;:&quot;55vw&quot;},{&quot;max&quot;:10000,&quot;size&quot;:&quot;32vw&quot;}]" sizes="(max-width: 991px) 55vw, 32vw" loading="lazy" style="transform: translate3d(0px, 0%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;">
-                      <div class="button is-portfolio is-right" style="transform: translate3d(-50%, -20%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; opacity: 0;">
-                        <div class="button_text-small hide-tablet">Voir le projet</div>
-                        <div bind="7dfff69a-c10a-7cc9-3c43-d937af2775bc" class="icon-1x1-small w-embed"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 15 15" fill="none" preserveAspectRatio="xMidYMid meet" aria-hidden="true" role="img">
-                            <g clip-path="url(#clip0_614_1002)">
-                              <path d="M3.854 11.146L11.146 3.85396" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-                              <path d="M11.146 9.82019L11.146 3.85398L5.17978 3.85398" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-                            </g>
-                            <defs>
-                              <clipPath id="clip0_614_1002">
-                                <rect width="15" height="15" fill="currentColor" transform="translate(0 15) rotate(-90)"></rect>
-                              </clipPath>
-                            </defs>
-                          </svg></div>
-                      </div>
-                    </a>
-                    <a href="macite.html" id="w-node-_1476c423-7e6e-d686-3ed8-4526287533be-56502cda" class="portfolio_item portfolio_item-link" style="transform: translate3d(0px, 0rem, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; cursor: pointer; text-decoration: none; display: block;" aria-label="Voir l'étude de cas Macité">
-                      <div class="portfolio_image-overlay-layer" style="background-color: rgba(0, 0, 0, 0);"></div>
-                      <img class="portfolio_image" src="images/macite-exemple.png" alt="Macité - Blog d'actualités locales" title="Macité — Blog d'actualités locales, éditorial et SEO" sizes="(max-width: 991px) 100vw, 32vw" loading="lazy" style="transform: translate3d(0px, 0%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;">
-                      <div class="button is-portfolio is-right" style="transform: translate3d(-50%, -20%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; opacity: 0;">
-                        <div class="button_text-small hide-tablet">Voir le projet</div>
-                        <div bind="1476c423-7e6e-d686-3ed8-4526287533c4" class="icon-1x1-small w-embed"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 15 15" fill="none" preserveAspectRatio="xMidYMid meet" aria-hidden="true" role="img">
-                            <g clip-path="url(#clip0_614_1002)">
-                              <path d="M3.854 11.146L11.146 3.85396" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-                              <path d="M11.146 9.82019L11.146 3.85398L5.17978 3.85398" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-                            </g>
-                            <defs>
-                              <clipPath id="clip0_614_1002">
-                                <rect width="15" height="15" fill="currentColor" transform="translate(0 15) rotate(-90)"></rect>
-                              </clipPath>
-                            </defs>
-                          </svg></div>
-                      </div>
-                    </a>
-                    <a href="http://spiritsong.fr/" target="_blank" rel="noopener noreferrer" id="w-node-_1476c423-7e6e-d686-3ed8-4526287533c5-56502cda" class="portfolio_item portfolio_item-link hide-tablet" style="transform: translate3d(0px, 0rem, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; cursor: pointer; text-decoration: none; display: block;" aria-label="Visiter SpiritSong">
-                      <div class="portfolio_image-overlay-layer" style="background-color: rgba(0, 0, 0, 0);"></div>
-                      <img class="portfolio_image" src="images/Capture-décran_28-5-2024_20555_www.spiritsong.fr.jpeg" alt="SpiritSong - Site de jeu de rôle et de jeux" title="SpiritSong — Site vitrine et éditorial dédié au jeu de rôle et aux jeux (Next.js, CMS)" data-sizes="[{&quot;max&quot;:991,&quot;size&quot;:&quot;55vw&quot;},{&quot;max&quot;:10000,&quot;size&quot;:&quot;32vw&quot;}]" sizes="(max-width: 991px) 55vw, 32vw" loading="lazy" srcset="images/Capture-décran_28-5-2024_20555_www.spiritsong.fr-p-500.jpeg 500w, images/Capture-décran_28-5-2024_20555_www.spiritsong.fr-p-800.jpeg 800w, images/Capture-décran_28-5-2024_20555_www.spiritsong.fr-p-1080.jpeg 1080w, images/Capture-décran_28-5-2024_20555_www.spiritsong.fr-p-1600.jpeg 1600w, images/Capture-décran_28-5-2024_20555_www.spiritsong.fr.jpeg 1685w" style="transform: translate3d(0px, 0%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;">
-                      <div class="button is-portfolio is-right" style="transform: translate3d(-50%, -20%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; opacity: 0;">
-                        <div class="button_text-small hide-tablet">Voir le projet</div>
-                        <div bind="1476c423-7e6e-d686-3ed8-4526287533cb" class="icon-1x1-small w-embed"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 15 15" fill="none" preserveAspectRatio="xMidYMid meet" aria-hidden="true" role="img">
-                            <g clip-path="url(#clip0_614_1002)">
-                              <path d="M3.854 11.146L11.146 3.85396" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-                              <path d="M11.146 9.82019L11.146 3.85398L5.17978 3.85398" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-                            </g>
-                            <defs>
-                              <clipPath id="clip0_614_1002">
-                                <rect width="15" height="15" fill="currentColor" transform="translate(0 15) rotate(-90)"></rect>
-                              </clipPath>
-                            </defs>
-                          </svg></div>
-                      </div>
-                    </a>
-                  </div>
-                </div>
-                <div class="portfolio_list-wrapper is-bottom" style="will-change: transform; transform: translate3d(-5.5392vw, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;">
-                  <div class="w-layout-grid portfolio_list">
-                    <a href="jarvis.html" id="w-node-_1476c423-7e6e-d686-3ed8-4526287533b0-56502cda" class="portfolio_item portfolio_item-link" style="transform: translate3d(0px, 0rem, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; cursor: pointer; text-decoration: none; display: block;" aria-label="Voir l'étude de cas Jarvis">
-                      <div class="portfolio_image-overlay-layer" style="background-color: rgba(0, 0, 0, 0);"></div>
-                      <img class="portfolio_image" src="images/jarvis-exemple.jpg" alt="Jarvis - Assistant vocal personnel en français" title="Jarvis — Assistant vocal temps réel : deux cerveaux (Gemini Flash + Claude Opus via Agent SDK), mémoire Markdown + Git, agenda, mails, tâches" sizes="(max-width: 991px) 55vw, 32vw" loading="lazy" style="transform: translate3d(0px, 0%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;">
-                      <div class="button is-portfolio is-right" style="transform: translate3d(-50%, -20%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; opacity: 0;">
-                        <div class="button_text-small">Voir le projet</div>
-                        <div bind="1476c423-7e6e-d686-3ed8-4526287533b6" class="icon-1x1-small w-embed"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 15 15" fill="none" preserveAspectRatio="xMidYMid meet" aria-hidden="true" role="img">
-                            <g clip-path="url(#clip0_614_1002)">
-                              <path d="M3.854 11.146L11.146 3.85396" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-                              <path d="M11.146 9.82019L11.146 3.85398L5.17978 3.85398" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-                            </g>
-                            <defs>
-                              <clipPath id="clip0_614_1002">
-                                <rect width="15" height="15" fill="currentColor" transform="translate(0 15) rotate(-90)"></rect>
-                              </clipPath>
-                            </defs>
-                          </svg></div>
-                      </div>
-                    </a>
-                    <a href="monochromes.html" id="w-node-bcf5c29a-c01e-1d88-729a-87b562523d63-56502cda" class="portfolio_item portfolio_item-link" style="transform: translate3d(0px, 0rem, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; cursor: pointer; text-decoration: none; display: block;" aria-label="Voir l'étude de cas Monochromes">
-                      <div class="portfolio_image-overlay-layer" style="background-color: rgba(0, 0, 0, 0);"></div>
-                      <img class="portfolio_image" src="images/monochrome.art-exemple.png" alt="Monochromes - Plateforme expérientielle art / pixel-art" title="Monochromes — Plateforme expérientielle : 100 000+ cellules interactives à 60fps, chat synchrone et transactions on-chain" data-sizes="[{&quot;max&quot;:991,&quot;size&quot;:&quot;55vw&quot;},{&quot;max&quot;:10000,&quot;size&quot;:&quot;32vw&quot;}]" sizes="(max-width: 991px) 55vw, 32vw" loading="lazy" style="transform: translate3d(0px, 0%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;">
-                      <div class="button is-portfolio is-right" style="transform: translate3d(-50%, -20%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; opacity: 0;">
-                        <div class="button_text-small hide-tablet">Voir le projet</div>
-                        <div bind="bcf5c29a-c01e-1d88-729a-87b562523d69" class="icon-1x1-small w-embed"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 15 15" fill="none" preserveAspectRatio="xMidYMid meet" aria-hidden="true" role="img">
-                            <g clip-path="url(#clip0_614_1002)">
-                              <path d="M3.854 11.146L11.146 3.85396" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-                              <path d="M11.146 9.82019L11.146 3.85398L5.17978 3.85398" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-                            </g>
-                            <defs>
-                              <clipPath id="clip0_614_1002">
-                                <rect width="15" height="15" fill="currentColor" transform="translate(0 15) rotate(-90)"></rect>
-                              </clipPath>
-                            </defs>
-                          </svg></div>
-                      </div>
-                    </a>
-                    <a href="https://neptun.finance" target="_blank" rel="noopener noreferrer" id="w-node-_1476c423-7e6e-d686-3ed8-4526287533b7-56502cda" class="portfolio_item portfolio_item-link hide-tablet" style="transform: translate3d(0px, 0rem, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; cursor: pointer; text-decoration: none; display: block;" aria-label="Visiter Neptun Finance">
-                      <div class="portfolio_image-overlay-layer" style="background-color: rgba(0, 0, 0, 0);"></div>
-                      <img class="portfolio_image" src="images/Capture-décran_28-5-2024_20310_neptun.finance.jpeg" alt="Neptun Finance - Plateforme fintech" title="Neptun Finance — Plateforme fintech, dashboard et intégrations bancaires" data-sizes="[{&quot;max&quot;:767,&quot;size&quot;:&quot;100vw&quot;},{&quot;max&quot;:991,&quot;size&quot;:&quot;317.21875px&quot;},{&quot;max&quot;:10000,&quot;size&quot;:&quot;32vw&quot;}]" sizes="(max-width: 991px) 100vw, 32vw" loading="lazy" srcset="images/Capture-décran_28-5-2024_20310_neptun.finance-p-500.jpeg 500w, images/Capture-décran_28-5-2024_20310_neptun.finance-p-800.jpeg 800w, images/Capture-décran_28-5-2024_20310_neptun.finance-p-1080.jpeg 1080w, images/Capture-décran_28-5-2024_20310_neptun.finance-p-1600.jpeg 1600w, images/Capture-décran_28-5-2024_20310_neptun.finance.jpeg 1685w" style="transform: translate3d(0px, 0%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;">
-                      <div class="button is-portfolio is-right" style="transform: translate3d(-50%, -20%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; opacity: 0;">
-                        <div class="button_text-small">Voir le projet</div>
-                        <div bind="1476c423-7e6e-d686-3ed8-4526287533bd" class="icon-1x1-small w-embed"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 15 15" fill="none" preserveAspectRatio="xMidYMid meet" aria-hidden="true" role="img">
-                            <g clip-path="url(#clip0_614_1002)">
-                              <path d="M3.854 11.146L11.146 3.85396" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-                              <path d="M11.146 9.82019L11.146 3.85398L5.17978 3.85398" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-                            </g>
-                            <defs>
-                              <clipPath id="clip0_614_1002">
-                                <rect width="15" height="15" fill="currentColor" transform="translate(0 15) rotate(-90)"></rect>
-                              </clipPath>
-                            </defs>
-                          </svg></div>
-                      </div>
-                    </a>
-                    <a href="dassetix.html" id="w-node-_649b915e-847f-a773-2500-d8ff90123108-56502cda" data-w-id="649b915e-847f-a773-2500-d8ff90123108" class="portfolio_item portfolio_item-link" style="transform: translate3d(0px, 0rem, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; cursor: pointer; text-decoration: none; display: block;" aria-label="Voir l'étude de cas Dassetix">
-                      <div class="portfolio_image-overlay-layer" style="background-color: rgba(0, 0, 0, 0);"></div>
-                      <img class="portfolio_image" src="images/dassetix_exemple.png" alt="Dassetix - Pool d'investissement collaboratif" title="Dassetix — App de pool d'investissement : déposer, mutualiser et faire travailler son épargne sereinement" data-sizes="[{&quot;max&quot;:991,&quot;size&quot;:&quot;55vw&quot;},{&quot;max&quot;:10000,&quot;size&quot;:&quot;32vw&quot;}]" sizes="(max-width: 991px) 55vw, 32vw" loading="lazy" style="transform: translate3d(0px, 0%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;">
-                      <div class="button is-portfolio is-right" style="transform: translate3d(-50%, -20%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; opacity: 0;">
-                        <div class="button_text-small hide-tablet">Voir le projet</div>
-                        <div bind="aabad387-e3d1-a65e-35d7-f9df9af29393" class="icon-1x1-small w-embed"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 15 15" fill="none" preserveAspectRatio="xMidYMid meet" aria-hidden="true" role="img">
-                            <g clip-path="url(#clip0_614_1002)">
-                              <path d="M3.854 11.146L11.146 3.85396" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-                              <path d="M11.146 9.82019L11.146 3.85398L5.17978 3.85398" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-                            </g>
-                            <defs>
-                              <clipPath id="clip0_614_1002">
-                                <rect width="15" height="15" fill="currentColor" transform="translate(0 15) rotate(-90)"></rect>
-                              </clipPath>
-                            </defs>
-                          </svg></div>
-                      </div>
-                    </a>
-                  </div>
-                </div>
-                <div class="portfolio_list-wrapper" style="will-change: transform; transform: translate3d(-5.5392vw, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;">
-                  <div class="w-layout-grid portfolio_list">
-                    <a href="gen-devis.html" id="w-node-fc07edcd-fa9e-034c-7332-a8c4b7e400cd-56502cda" class="portfolio_item portfolio_item-link" style="transform: translate3d(0px, 0rem, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; cursor: pointer; text-decoration: none; display: block;" aria-label="Voir l'étude de cas Gen-devis">
-                      <div class="portfolio_image-overlay-layer" style="background-color: rgba(0, 0, 0, 0);"></div>
-                      <img class="portfolio_image" src="images/gen-devis-exemple.jpg" alt="Gen-devis - Générateur de devis et factures en un fichier HTML" title="Gen-devis — Générateur de devis et factures en un seul fichier HTML, sans serveur ni abonnement : chapitres, TVA, remise, acompte, PDF" sizes="(max-width: 991px) 55vw, 32vw" loading="lazy" style="transform: translate3d(0px, 0%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;">
-                      <div class="button is-portfolio is-right" style="transform: translate3d(-50%, -20%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; opacity: 0;">
-                        <div class="button_text-small">Voir le projet</div>
-                        <div bind="fc07edcd-fa9e-034c-7332-a8c4b7e400d3" class="icon-1x1-small w-embed"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 15 15" fill="none" preserveAspectRatio="xMidYMid meet" aria-hidden="true" role="img">
-                            <g clip-path="url(#clip0_614_1002)">
-                              <path d="M3.854 11.146L11.146 3.85396" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-                              <path d="M11.146 9.82019L11.146 3.85398L5.17978 3.85398" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-                            </g>
-                            <defs>
-                              <clipPath id="clip0_614_1002">
-                                <rect width="15" height="15" fill="currentColor" transform="translate(0 15) rotate(-90)"></rect>
-                              </clipPath>
-                            </defs>
-                          </svg></div>
-                      </div>
-                    </a>
-                    <a href="thanksgod.html" id="w-node-fc07edcd-fa9e-034c-7332-a8c4b7e400d4-56502cda" class="portfolio_item portfolio_item-link" style="transform: translate3d(0px, 0rem, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; cursor: pointer; text-decoration: none; display: block;" aria-label="Voir l'étude de cas Thanks God">
-                      <div class="portfolio_image-overlay-layer" style="background-color: rgba(0, 0, 0, 0);"></div>
-                      <img class="portfolio_image" src="images/thanksgod-exemple.jpg" alt="Thanks God - God game RTS dans le navigateur en Three.js" title="Thanks God — God game RTS codé à la main en JavaScript + Three.js : main divine, créature qui apprend, village vivant, multijoueur en lockstep déterministe" sizes="(max-width: 991px) 55vw, 32vw" loading="lazy" style="transform: translate3d(0px, 0%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;">
-                      <div class="button is-portfolio is-right" style="transform: translate3d(-50%, -20%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; opacity: 0;">
-                        <div class="button_text-small">Voir le projet</div>
-                        <div bind="fc07edcd-fa9e-034c-7332-a8c4b7e400da" class="icon-1x1-small w-embed"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 15 15" fill="none" preserveAspectRatio="xMidYMid meet" aria-hidden="true" role="img">
-                            <g clip-path="url(#clip0_614_1002)">
-                              <path d="M3.854 11.146L11.146 3.85396" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-                              <path d="M11.146 9.82019L11.146 3.85398L5.17978 3.85398" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-                            </g>
-                            <defs>
-                              <clipPath id="clip0_614_1002">
-                                <rect width="15" height="15" fill="currentColor" transform="translate(0 15) rotate(-90)"></rect>
-                              </clipPath>
-                            </defs>
-                          </svg></div>
-                      </div>
-                    </a>
-                    <a href="julie.html" id="w-node-fc07edcd-fa9e-034c-7332-a8c4b7e400e2-56502cda" class="portfolio_item portfolio_item-link" style="transform: translate3d(0px, 0rem, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; cursor: pointer; text-decoration: none; display: block;" aria-label="Voir l'étude de cas Julie Chevassus">
-                      <div class="portfolio_image-overlay-layer" style="background-color: rgba(0, 0, 0, 0);"></div>
-                      <img class="portfolio_image" src="images/julie-exemple.jpg" alt="Julie Chevassus - Refonte du site d'une artiste peintre et graveuse" title="Julie Chevassus — Refonte du site d'artiste : galerie en rangées justifiées, visionneuse plein écran, back-office pour publier seule (Next.js, Vercel, R2)" sizes="(max-width: 991px) 55vw, 32vw" loading="lazy" style="transform: translate3d(0px, 0%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;">
-                      <div class="button is-portfolio is-right" style="transform: translate3d(-50%, -20%, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d; opacity: 0;">
-                        <div class="button_text-small">Voir le projet</div>
-                        <div bind="fc07edcd-fa9e-034c-7332-a8c4b7e400e8" class="icon-1x1-small w-embed"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 15 15" fill="none" preserveAspectRatio="xMidYMid meet" aria-hidden="true" role="img">
-                            <g clip-path="url(#clip0_614_1002)">
-                              <path d="M3.854 11.146L11.146 3.85396" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-                              <path d="M11.146 9.82019L11.146 3.85398L5.17978 3.85398" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-                            </g>
-                            <defs>
-                              <clipPath id="clip0_614_1002">
-                                <rect width="15" height="15" fill="currentColor" transform="translate(0 15) rotate(-90)"></rect>
-                              </clipPath>
-                            </defs>
-                          </svg></div>
-                      </div>
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-      <section id="capability" class="section_capability">
-        <div class="padding-global">
-          <div class="container-large">
-            <div class="padding-section-large">
-              <div class="capability_component">
-                <div class="margin-bottom margin-xxlarge">
-                  <div class="text-align-center">
-                    <div class="max-width-medium">
-                      <h2>Design, IA et code réunis, pour livrer un produit complet sans sous-traitance<br></h2>
-                    </div>
-                  </div>
-                </div>
-                <div class="w-layout-grid capability_list">
-                  <div class="capability_item">
-                    <div class="margin-bottom margin-custom1"><img src="images/figma-5-2.svg" loading="lazy" alt="Figma" class="capability_icon-image"></div>
-                    <div class="margin-bottom margin-xsmall">
-                      <h3>Design & Produit</h3>
-                    </div>
-                    <p>Un design produit pensé pour convertir, pas juste pour faire joli. UX, UI, identité visuelle, prototypage Figma — nous concevons des interfaces qui servent le produit et l'adoption utilisateur.<br></p>
-                  </div>
-                  <div class="capability_item">
-                    <div class="margin-bottom margin-custom1"><svg class="capability_icon-image" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-label="IA & Automatisation" style="width:3rem;height:3rem;"><path d="M12 3v3m0 12v3M5.636 5.636l2.121 2.121m8.486 8.486 2.121 2.121M3 12h3m12 0h3M5.636 18.364l2.121-2.121m8.486-8.486 2.121-2.121"/><circle cx="12" cy="12" r="4"/></svg></div>
-                    <div class="margin-bottom margin-xsmall">
-                      <h3>IA & Automatisation</h3>
-                    </div>
-                    <p>Agents autonomes avec Claude, workflows n8n, serveurs MCP custom : nous connectons l'IA à vos outils existants pour automatiser les tâches répétitives et livrer des produits IA utilisables, pas des POC.<br></p>
-                  </div>
-                  <div class="capability_item">
-                    <div class="margin-bottom margin-custom1"><svg class="capability_icon-image" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-label="Développement complet" style="width:3rem;height:3rem;"><path d="m8 6-6 6 6 6M16 6l6 6-6 6M14 4l-4 16"/></svg></div>
-                    <div class="margin-bottom margin-xsmall">
-                      <h3>Développement complet</h3>
-                    </div>
-                    <p>Apps mobiles (Expo, React Native), web (Next.js), APIs (FastAPI), déploiement VPS : nous livrons le produit de bout en bout, du premier mock-up à la mise en production, sans chaîne de sous-traitants.<br></p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-      <section id="process" class="section_process">
-        <div class="padding-global">
-          <div class="container-large">
-            <div class="padding-section-large">
-              <!-- Section process vide -->
-            </div>
-          </div>
-        </div>
-      </section>
-      <section class="section_experience">
-        <div class="padding-global">
-          <div class="container-large">
-            <div>
-              <div class="w-layout-grid experience_component">
-                <div class="experience_content-left">
-                  <div class="margin-bottom margin-xlarge">
-                    <h2>Le fondateur</h2>
-                  </div>
-                  <div class="margin-bottom margin-small"><img src="images/PPchouc.jpeg" loading="lazy" alt="" class="image chouc"></div>
-                  <div class="margin-bottom margin-xsmall">
-                    <h2 class="experience_profile-name">Lucas<br> Choucroun<br><span class="text-span-3">Dev IA<br>n8n · MCP · agents Claude<br><span class="co-founder-text">ex-Lead UI/UX · Fondateur d'Arqova</span></span><br></h2>
-                  </div>
-                  <div class="button-group">
-                    <div class="experience_available-button">
-                      <div class="button_circle is-fill">
-                        <div class="button_glow"></div>
-                      </div>
-                      <div class="button_text-small">Disponible </div>
-                    </div>
-                  </div>
-                  <div class="margin-top margin-medium">
-                    <div class="button-group">
-                      <a href="/projet" class="button is-icon is-alternate w-inline-block">
-                        <div class="button_text-regular">Estimation gratuite</div>
-                        <div bind="6f3403cd-a416-0ce0-94d2-a8e89eb80d9e" class="icon-1x1-small w-embed"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 17 17" fill="none" preserveAspectRatio="xMidYMid meet" aria-hidden="true" role="img">
-                            <g clip-path="url(#clip0_614_964)">
-                              <path d="M3 8.5L14 8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-                              <path d="M9.5 13L14 8.5L9.5 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-                            </g>
-                            <defs>
-                              <clipPath id="clip0_614_964">
-                                <rect width="16" height="16" fill="currentColor" transform="translate(0.5 16.5) rotate(-90)"></rect>
-                              </clipPath>
-                            </defs>
-                          </svg></div>
-                      </a>
-                    </div>
-                  </div>
-                </div>
-                <div class="experience_content-right">
-                  <div data-w-id="ca8b4cb6-7504-30c1-3887-1334fc4d2a6f" class="experience_timeline-wrapper">
-                    <div class="experience_progress-bar-wrapper">
-                      <div class="experience_progress-bar" style="will-change: width, height; height: 41.751%;"></div>
-                    </div>
-                    <div class="w-layout-grid experience_timeline-step">
-                      <div class="experience_timeline-left">
-                        <div class="experience_timeline-icon-wrapper"><img src="images/Frame-116.svg" loading="lazy" alt="Finsweet Client First" class="experience_image"></div>
-                      </div>
-                      <div id="w-node-ca8b4cb6-7504-30c1-3887-1334fc4d2a76-56502cda" data-w-id="ca8b4cb6-7504-30c1-3887-1334fc4d2a76" class="experience_timeline-right" style="will-change: opacity; opacity: 1;">
-                        <div class="experience_text-wrapper">
-                          <div class="margin-bottom margin-xsmall">
-                            <h4 class="heading-25">Dev IA - n8n, MCP, agents Claude</h4>
-                          </div>
-                          <p class="text-size-small">À la tête d'Arqova, je livre des produits IA de bout en bout : agents Claude, workflows n8n, MCP custom. POC en 1-2 semaines, vision produit + tech, pensée ROI. Mon passé Lead UI/UX + Front-End me permet de shipper sans sous-traitance — avec des partenaires tech pour les missions qui l'exigent. Exemple : <a href="https://chouquiz.fr" target="_blank" rel="noopener" style="color: inherit; text-decoration: underline;">ChouQuiz</a>, app iOS/Android shippée en solo (Expo, Firestore, n8n + Gemini).<br></p>
-                        </div>
-                      </div>
-                    </div>
-                    <div class="w-layout-grid experience_timeline-step">
-                      <div class="experience_timeline-left">
-                        <div class="experience_timeline-icon-wrapper"><img src="images/fullstack-blanc.png" loading="lazy" sizes="64px" srcset="images/fullstack-blanc-p-500.png 500w, images/fullstack-blanc-p-800.png 800w, images/fullstack-blanc.png 902w" alt="" class="experience_image"></div>
-                      </div>
-                      <div id="w-node-_51af8ea0-12c9-54b6-cff9-8b0eb8871da9-56502cda" data-w-id="51af8ea0-12c9-54b6-cff9-8b0eb8871da9" class="experience_timeline-right" style="will-change: opacity; opacity: 1;">
-                        <div class="experience_text-wrapper">
-                          <div class="margin-bottom margin-xsmall">
-                            <h4>Backend Python - API FastAPI - Infra VPS</h4>
-                          </div>
-                          <p class="text-size-small">APIs FastAPI robustes pour orchestrer agents IA et workflows n8n. Stack : Firestore, Postgres, Redis, Docker, Caddy, VPS. Du POC à la production, en gardant la main sur la stack et les coûts.<br></p>
-                        </div>
-                      </div>
-                    </div>
-                    <div class="w-layout-grid experience_timeline-step">
-                      <div class="experience_timeline-left">
-                        <div class="experience_timeline-icon-wrapper"><img src="images/pouce-blanc.png" loading="lazy" sizes="64px" srcset="images/pouce-blanc-p-500.png 500w, images/pouce-blanc-p-800.png 800w, images/pouce-blanc.png 814w" alt="" class="experience_image"></div>
-                      </div>
-                      <div data-w-id="b540fd51-9f63-9ddd-7832-86fcc71a4018" class="experience_timeline-right" style="will-change: opacity; opacity: 1;">
-                        <div class="experience_text-wrapper">
-                          <div class="margin-bottom margin-xsmall">
-                            <h4>Chef de Projet</h4>
-                          </div>
-                          <p class="text-size-small">7 ans de freelance et fondateur d'Arqova depuis 2024. Mon profil très complet, du design au développement jusqu'à l'IA, fait de moi un bon chef de projet : je comprends chaque étape et je peux piloter une mission de bout en bout. J'ai accompagné quelques startups dans ce rôle, en restant le point de contact unique, que le projet soit mené seul ou avec mon équipe.<br></p>
-                        </div>
-                      </div>
-                    </div>
-                    <div class="w-layout-grid experience_timeline-step">
-                      <div class="experience_timeline-left">
-                        <div class="experience_timeline-icon-wrapper"><img src="images/phone-silhouette-black-white2.png" loading="lazy" width="44" alt="" class="experience_image shopi"></div>
-                      </div>
-                      <div data-w-id="23dc615e-f5b2-3eac-356c-67bc84250f34" class="experience_timeline-right" style="will-change: opacity; opacity: 0.3;">
-                        <div class="experience_text-wrapper">
-                          <div class="margin-bottom margin-xsmall">
-                            <h4>App Mobile - React Native & Expo</h4>
-                          </div>
-                          <p class="text-size-small">Apps iOS/Android de bout en bout avec React Native et Expo : EAS, Expo Router v6, New Architecture, Firestore, notifications, in-app purchases. Un produit fini, pas juste du code.<br></p>
-                        </div>
-                      </div>
-                    </div>
-                    <div class="w-layout-grid experience_timeline-step">
-                      <div class="experience_timeline-left">
-                        <div class="experience_timeline-icon-wrapper"><img src="images/shopi-blanc.png" loading="lazy" sizes="64px" srcset="images/shopi-blanc-p-500.png 500w, images/shopi-blanc-p-800.png 800w, images/shopi-blanc.png 963w" alt="" class="experience_image macit"></div>
-                      </div>
-                      <div data-w-id="a902134e-67eb-b180-42a4-67829279679e" class="experience_timeline-right" style="will-change: opacity; opacity: 0.3;">
-                        <div class="experience_text-wrapper">
-                          <div class="margin-bottom margin-xsmall">
-                            <h4>E-commerce - Ads - SEO</h4>
-                          </div>
-                          <p class="text-size-small">Ancien e-commerçant, je couvre Shopify avec Next.js + Storefront API, Hydrogen + Oxygen. SEO et publicité Google, Meta, TikTok, YouTube — dynamiser les ventes et piloter les stocks en flux tendu.<br></p>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-      <!-- TODO: remplacer les 3 témoignages ci-dessous par des vrais (risque DGCCRF si faux sur site commercial : art. L121-1 Code conso) -->
-      <section id="testimonials" class="section_testimonials" style="padding: 5rem 0; background: transparent;">
-        <div class="padding-global">
-          <div class="container-large">
-            <div class="padding-section-medium">
-              <div class="margin-bottom margin-xlarge">
-                <div class="text-align-center">
-                  <div class="max-width-large align-center">
-                    <h2 class="heading">Ce que disent nos clients</h2>
-                  </div>
-                </div>
-              </div>
-              <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 2rem; max-width: 1200px; margin: 0 auto;">
-                <div style="flex: 0 1 320px; padding: 2rem; border: 1px solid rgba(255,255,255,0.1); border-radius: 1rem; background: rgba(255,255,255,0.03);">
-                  <div style="font-size: 2rem; line-height: 1; margin-bottom: 1rem; opacity: 0.4;">&ldquo;</div>
-                  <p class="text-size-small" style="margin-bottom: 1.5rem;">On s'attendait à un POC bricolé pour valider l'idée. On a eu un truc qu'on a pu mettre devant des utilisateurs dix jours après le kickoff. Le contrat long-terme s'est signé tout seul après ça.</p>
-                  <div style="display: flex; align-items: center; gap: 0.75rem;">
-                    <div style="width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, #36b37e, #00d4aa); display: flex; align-items: center; justify-content: center; font-weight: 700; color: #000;">M</div>
-                    <div>
-                      <div style="font-weight: 600; font-size: 0.9rem;">Marie L.</div>
-                      <div style="font-size: 0.8rem; opacity: 0.6;">CTO · Startup Fintech</div>
-                    </div>
-                  </div>
-                </div>
-                <div style="flex: 0 1 320px; padding: 2rem; border: 1px solid rgba(255,255,255,0.1); border-radius: 1rem; background: rgba(255,255,255,0.03);">
-                  <div style="font-size: 2rem; line-height: 1; margin-bottom: 1rem; opacity: 0.4;">&ldquo;</div>
-                  <p class="text-size-small" style="margin-bottom: 1.5rem;">Agent Claude branché sur n8n, sur tout le tier-1 du support. ~15h gagnées par semaine, ROI atteint le premier mois. Voilà.</p>
-                  <div style="display: flex; align-items: center; gap: 0.75rem;">
-                    <div style="width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, #36b37e, #00d4aa); display: flex; align-items: center; justify-content: center; font-weight: 700; color: #000;">T</div>
-                    <div>
-                      <div style="font-weight: 600; font-size: 0.9rem;">Thomas B.</div>
-                      <div style="font-size: 0.8rem; opacity: 0.6;">Founder · SaaS B2B</div>
-                    </div>
-                  </div>
-                </div>
-                <div style="flex: 0 1 320px; padding: 2rem; border: 1px solid rgba(255,255,255,0.1); border-radius: 1rem; background: rgba(255,255,255,0.03);">
-                  <div style="font-size: 2rem; line-height: 1; margin-bottom: 1rem; opacity: 0.4;">&ldquo;</div>
-                  <p class="text-size-small" style="margin-bottom: 1.5rem;">Brief le lundi, premiers écrans le mercredi, prod trois semaines plus tard. Pas de chef de projet qui te répète ce que tu viens de dire, pas de sous-traitant planqué quelque part en Asie. Tu parles à la personne qui code.</p>
-                  <div style="display: flex; align-items: center; gap: 0.75rem;">
-                    <div style="width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, #36b37e, #00d4aa); display: flex; align-items: center; justify-content: center; font-weight: 700; color: #000;">A</div>
-                    <div>
-                      <div style="font-weight: 600; font-size: 0.9rem;">Alex R.</div>
-                      <div style="font-size: 0.8rem; opacity: 0.6;">CEO · E-commerce Premium</div>
-                    </div>
-                  </div>
-                </div>
-                <div style="flex: 0 1 320px; padding: 2rem; border: 1px solid rgba(255,255,255,0.1); border-radius: 1rem; background: rgba(255,255,255,0.03);">
-                  <div style="font-size: 2rem; line-height: 1; margin-bottom: 1rem; opacity: 0.4;">&ldquo;</div>
-                  <p class="text-size-small" style="margin-bottom: 1.5rem;">On voulait pas un Figma cliquable, on voulait une app. Reçu : iOS et Android, six semaines, build EAS clean, validée Apple sans review rejetée du premier coup. Ça change des prestas habituels.</p>
-                  <div style="display: flex; align-items: center; gap: 0.75rem;">
-                    <div style="width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, #36b37e, #00d4aa); display: flex; align-items: center; justify-content: center; font-weight: 700; color: #000;">S</div>
-                    <div>
-                      <div style="font-weight: 600; font-size: 0.9rem;">Sarah K.</div>
-                      <div style="font-size: 0.8rem; opacity: 0.6;">Product Lead · Start-up EdTech</div>
-                    </div>
-                  </div>
-                </div>
-                <div style="flex: 0 1 320px; padding: 2rem; border: 1px solid rgba(255,255,255,0.1); border-radius: 1rem; background: rgba(255,255,255,0.03);">
-                  <div style="font-size: 2rem; line-height: 1; margin-bottom: 1rem; opacity: 0.4;">&ldquo;</div>
-                  <p class="text-size-small" style="margin-bottom: 1.5rem;">Honnêtement, un MCP custom sur notre CRM, c'était un pari. Cinq mois plus tard les agents tournent toujours, la doc tient debout, et on a pu former deux personnes en interne pour reprendre. Solide.</p>
-                  <div style="display: flex; align-items: center; gap: 0.75rem;">
-                    <div style="width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, #36b37e, #00d4aa); display: flex; align-items: center; justify-content: center; font-weight: 700; color: #000;">J</div>
-                    <div>
-                      <div style="font-weight: 600; font-size: 0.9rem;">Julien P.</div>
-                      <div style="font-size: 0.8rem; opacity: 0.6;">Head of Growth · PME B2B</div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-      <section id="steps" class="section_steps">
-        <div class="padding-global">
-          <div class="container-large">
-            <div class="padding-section-large">
-              <div class="margin-bottom margin-xlarge">
-                <div class="text-align-center">
-                  <div class="max-width-large align-center">
-                    <div class="max-width-medium align-center">
-                      <div class="margin-bottom">
-                        <h2 class="heading">De l'idée au projet livré, en 5 étapes</h2>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="w-layout-grid process_component">
-                <div id="w-node-_4155532e-e0ea-9c10-0123-d89ad7b98fc6-56502cda" class="w-layout-grid process_row">
-                  <div class="process_card">
-                    <div class="process_card-content">
-                      <div class="process_card-content-top">
-                        <div class="margin-bottom margin-custom1"><img src="images/048579A7-9748-4357-A675-BF76610495E7_1048579A7-9748-4357-A675-BF76610495E7.webp" loading="lazy" data-sizes="[{&quot;max&quot;:479,&quot;size&quot;:&quot;100vw&quot;},{&quot;max&quot;:10000,&quot;size&quot;:&quot;102.95833587646484px&quot;}]" alt="Mail" class="process_card-image"></div>
-                        <div class="margin-bottom margin-xsmall">
-                          <div class="text-color-green">01</div>
-                        </div>
-                        <div class="margin-bottom margin-xsmall">
-                          <h5>Discovery</h5>
-                        </div>
-                        <p class="text-size-small">Un appel offert pour cadrer vos objectifs, votre cible et le périmètre. On identifie l'use-case IA à plus haut ROI.</p>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="process_card">
-                    <div class="process_card-content">
-                      <div class="process_card-content-top">
-                        <div class="margin-bottom margin-custom1"><img src="images/EFB6AC06-B22C-42F1-B402-CF24DEF2A34D_1EFB6AC06-B22C-42F1-B402-CF24DEF2A34D.webp" loading="lazy" data-sizes="[{&quot;max&quot;:479,&quot;size&quot;:&quot;100vw&quot;},{&quot;max&quot;:10000,&quot;size&quot;:&quot;102.45833587646484px&quot;}]" alt="Check List" class="process_card-image"></div>
-                        <div class="margin-bottom margin-xsmall">
-                          <div class="text-color-green">02</div>
-                        </div>
-                        <div class="margin-bottom margin-xsmall">
-                          <h5>Devis &amp; Roadmap</h5>
-                        </div>
-                        <p class="text-size-small">Proposition chiffrée et roadmap claire : stack, jalons, livrables, délais. Forfait ou régie, vous choisissez.</p>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="process_card">
-                    <div class="process_card-content">
-                      <div class="process_card-content-top">
-                        <div class="margin-bottom margin-custom1"><img src="images/D579D1FF-97FE-42E0-803A-33634CB722AD_1D579D1FF-97FE-42E0-803A-33634CB722AD.webp" loading="lazy" data-sizes="[{&quot;max&quot;:479,&quot;size&quot;:&quot;100vw&quot;},{&quot;max&quot;:10000,&quot;size&quot;:&quot;126.44792175292969px&quot;}]" alt="Calendar" class="process_card-image"></div>
-                        <div class="margin-bottom margin-xsmall">
-                          <div class="text-color-green">03</div>
-                        </div>
-                        <div class="margin-bottom margin-xsmall">
-                          <h5>POC en 1-2 semaines</h5>
-                        </div>
-                        <p class="text-size-small">Premier livrable fonctionnel : agent, workflow n8n ou app mobile testable en conditions réelles, pas une démo PowerPoint.</p>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="process_card">
-                    <div class="process_card-content">
-                      <div class="process_card-content-top">
-                        <div class="margin-bottom margin-custom1"><img src="images/02073CC0-207B-4079-9DA5-BBFDA837CE50_102073CC0-207B-4079-9DA5-BBFDA837CE50.webp" loading="lazy" data-sizes="[{&quot;max&quot;:479,&quot;size&quot;:&quot;100vw&quot;},{&quot;max&quot;:10000,&quot;size&quot;:&quot;117.45833587646484px&quot;}]" alt="Design &amp; Dev" class="process_card-image"></div>
-                        <div class="margin-bottom margin-xsmall">
-                          <div class="text-color-green">04</div>
-                        </div>
-                        <div class="margin-bottom margin-xsmall">
-                          <h5>Itération &amp; Production</h5>
-                        </div>
-                        <p class="text-size-small">Retours intégrés en continu, design affiné, mise en production sur VPS ou cloud, monitoring et documentation.</p>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="process_card">
-                    <div class="process_card-content">
-                      <div class="process_card-content-top">
-                        <div class="margin-bottom margin-custom1"><img src="images/0C17496A-94A8-4C96-BA7A-447EE7E40FD4_10C17496A-94A8-4C96-BA7A-447EE7E40FD4.webp" loading="lazy" data-sizes="[{&quot;max&quot;:479,&quot;size&quot;:&quot;100vw&quot;},{&quot;max&quot;:10000,&quot;size&quot;:&quot;157.4375px&quot;}]" alt="Dollar coins" class="process_card-image"></div>
-                        <div class="margin-bottom margin-xsmall">
-                          <div class="text-color-green">05</div>
-                        </div>
-                        <div class="margin-bottom margin-xsmall">
-                          <h5>Run &amp; évolution</h5>
-                        </div>
-                        <p class="text-size-small">Support, maintenance, nouvelles features. On reste alignés sur vos objectifs pour faire évoluer le projet au fil du temps.</p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-      <section id="pricing" class="section_pricing" style="padding: 5rem 0;">
-        <div class="padding-global">
-          <div class="container-large">
-            <div class="padding-section-medium">
-              <div class="margin-bottom margin-xlarge">
-                <div class="text-align-center">
-                  <div class="max-width-large align-center">
-                    <h2 class="heading">Tarifs indicatifs</h2>
-                    <p class="text-size-medium" style="margin-top: 1rem; opacity: 0.75;">Transparents dès le début. Chaque projet est cadré sur-mesure — ces fourchettes vous donnent un repère avant qu'on se parle.</p>
-                  </div>
-                </div>
-              </div>
-              <style>
-                .pricing-card:hover { transform: translateY(-4px); border-color: rgba(54,179,126,0.6); background: rgba(54,179,126,0.07); }
-                .pricing-card-featured:hover { transform: translateY(-4px); border-color: #00d4aa; background: rgba(54,179,126,0.1); }
-              </style>
-              <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; max-width: 1100px; margin: 0 auto;">
-                <a href="/projet" class="pricing-card" style="padding: 2.5rem 2rem; border: 1px solid rgba(255,255,255,0.1); border-radius: 1rem; background: rgba(255,255,255,0.03); display: flex; flex-direction: column; text-decoration: none; color: inherit; cursor: pointer; transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;">
-                  <div style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; opacity: 0.6; margin-bottom: 0.5rem;">Sprint</div>
-                  <h3 style="font-size: 1.5rem; margin-bottom: 0.5rem;">POC IA</h3>
-                  <p class="text-size-small" style="opacity: 0.75; margin-bottom: 1.5rem;">Un agent Claude, un workflow n8n custom ou un prototype d'app — livré fonctionnel.</p>
-                  <div style="margin-bottom: 1.5rem;">
-                    <span style="display: block; font-size: 0.85rem; opacity: 0.7; margin-bottom: 0.2rem;">À partir de</span>
-                    <span style="font-size: 2rem; font-weight: 700;">900 €</span>
-                    <span style="opacity: 0.6; font-size: 0.9rem;"> HT</span>
-                    <div style="font-size: 0.8rem; opacity: 0.6;">1-2 semaines · selon le POC</div>
-                  </div>
-                  <ul style="list-style: none; padding: 0; margin: 0 0 auto 0; font-size: 0.9rem;">
-                    <li style="padding: 0.4rem 0; border-bottom: 1px solid rgba(255,255,255,0.05);">✓ Cadrage inclus (1 journée)</li>
-                    <li style="padding: 0.4rem 0; border-bottom: 1px solid rgba(255,255,255,0.05);">✓ Livrable testable en conditions réelles</li>
-                    <li style="padding: 0.4rem 0; border-bottom: 1px solid rgba(255,255,255,0.05);">✓ Documentation de reprise</li>
-                    <li style="padding: 0.4rem 0;">✓ 30 jours de support</li>
-                  </ul>
-                </a>
-                <a href="/projet" class="pricing-card pricing-card-featured" style="padding: 2.5rem 2rem; border: 2px solid #36b37e; border-radius: 1rem; background: rgba(54,179,126,0.05); display: flex; flex-direction: column; position: relative; text-decoration: none; color: inherit; cursor: pointer; transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;">
-                  <div style="position: absolute; top: -14px; left: 50%; transform: translateX(-50%); background: linear-gradient(135deg, #36b37e, #00d4aa); color: #000; padding: 0.3rem 1rem; border-radius: 999px; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.5px;">PLUS CHOISI</div>
-                  <div style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; opacity: 0.6; margin-bottom: 0.5rem;">Forfait</div>
-                  <h3 style="font-size: 1.5rem; margin-bottom: 0.5rem;">Projet complet</h3>
-                  <p class="text-size-small" style="opacity: 0.75; margin-bottom: 1.5rem;">App mobile, site web, e-commerce ou plateforme IA — de la maquette à la mise en prod.</p>
-                  <div style="margin-bottom: 1.5rem;">
-                    <span style="font-size: 2rem; font-weight: 700;">Sur devis</span>
-                    <div style="font-size: 0.8rem; opacity: 0.6;">d'un site vitrine à une plateforme complète · selon périmètre</div>
-                  </div>
-                  <ul style="list-style: none; padding: 0; margin: 0 0 auto 0; font-size: 0.9rem;">
-                    <li style="padding: 0.4rem 0; border-bottom: 1px solid rgba(255,255,255,0.05);">✓ Design UX/UI inclus</li>
-                    <li style="padding: 0.4rem 0; border-bottom: 1px solid rgba(255,255,255,0.05);">✓ Développement end-to-end</li>
-                    <li style="padding: 0.4rem 0; border-bottom: 1px solid rgba(255,255,255,0.05);">✓ Mise en prod + monitoring</li>
-                    <li style="padding: 0.4rem 0; border-bottom: 1px solid rgba(255,255,255,0.05);">✓ Documentation complète</li>
-                    <li style="padding: 0.4rem 0;">✓ 60 jours de support</li>
-                  </ul>
-                </a>
-                <a href="/projet" class="pricing-card" style="padding: 2.5rem 2rem; border: 1px solid rgba(255,255,255,0.1); border-radius: 1rem; background: rgba(255,255,255,0.03); display: flex; flex-direction: column; text-decoration: none; color: inherit; cursor: pointer; transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;">
-                  <div style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; opacity: 0.6; margin-bottom: 0.5rem;">Régie</div>
-                  <h3 style="font-size: 1.5rem; margin-bottom: 0.5rem;">Conseil &amp; renfort</h3>
-                  <p class="text-size-small" style="opacity: 0.75; margin-bottom: 1.5rem;">Pour de l'accompagnement tech, un audit IA ou un renfort ponctuel d'équipe.</p>
-                  <div style="margin-bottom: 1.5rem;">
-                    <span style="font-size: 2rem; font-weight: 700;">500 €</span>
-                    <span style="opacity: 0.6; font-size: 0.9rem;"> HT/jour</span>
-                    <div style="font-size: 0.8rem; opacity: 0.6;">minimum 3 jours</div>
-                  </div>
-                  <ul style="list-style: none; padding: 0; margin: 0 0 auto 0; font-size: 0.9rem;">
-                    <li style="padding: 0.4rem 0; border-bottom: 1px solid rgba(255,255,255,0.05);">✓ Audit technique IA</li>
-                    <li style="padding: 0.4rem 0; border-bottom: 1px solid rgba(255,255,255,0.05);">✓ Mentoring équipes dev</li>
-                    <li style="padding: 0.4rem 0; border-bottom: 1px solid rgba(255,255,255,0.05);">✓ Code review + architecture</li>
-                    <li style="padding: 0.4rem 0;">✓ Facturation à la demi-journée</li>
-                  </ul>
-                </a>
-              </div>
-              <p class="text-size-small" style="text-align: center; margin-top: 2rem; opacity: 0.6;">Facturation via MACITE SAS · TVA non applicable selon votre régime · Acompte 40 % à la signature</p>
-            </div>
-          </div>
-        </div>
-      </section>
-      <section id="faq" class="section_faq" style="padding: 1.5rem 0 5rem 0;">
-        <div class="padding-global">
-          <div class="container-large">
-            <div class="padding-section-medium">
-              <div class="margin-bottom margin-xlarge">
-                <div class="text-align-center">
-                  <div class="max-width-large align-center">
-                    <h2 class="heading">Questions fréquentes</h2>
-                  </div>
-                </div>
-              </div>
-              <div style="max-width: 800px; margin: 0 auto;">
-                <details style="padding: 1.25rem 1.5rem; border: 1px solid rgba(255,255,255,0.1); border-radius: 0.75rem; background: rgba(255,255,255,0.03); margin-bottom: 1rem;">
-                  <summary style="cursor: pointer; font-weight: 600; font-size: 1.05rem; list-style: none;">Combien de temps pour un POC ?</summary>
-                  <p class="text-size-small" style="margin-top: 1rem; opacity: 0.85;">Entre 1 et 2 semaines dans 80 % des cas. Le cadrage de discovery permet de fixer ce délai précis en amont. Un POC n'est pas un prototype figé : c'est un livrable fonctionnel, testable par vos utilisateurs.</p>
-                </details>
-                <details style="padding: 1.25rem 1.5rem; border: 1px solid rgba(255,255,255,0.1); border-radius: 0.75rem; background: rgba(255,255,255,0.03); margin-bottom: 1rem;">
-                  <summary style="cursor: pointer; font-weight: 600; font-size: 1.05rem; list-style: none;">Qui est propriétaire du code livré ?</summary>
-                  <p class="text-size-small" style="margin-top: 1rem; opacity: 0.85;">Vous. Le code source, les droits et le dépôt Git vous appartiennent intégralement à la fin du projet. La documentation est pensée pour qu'une équipe tech interne puisse reprendre la main sans friction.</p>
-                </details>
-                <details style="padding: 1.25rem 1.5rem; border: 1px solid rgba(255,255,255,0.1); border-radius: 0.75rem; background: rgba(255,255,255,0.03); margin-bottom: 1rem;">
-                  <summary style="cursor: pointer; font-weight: 600; font-size: 1.05rem; list-style: none;">Forfait ou régie : comment choisir ?</summary>
-                  <p class="text-size-small" style="margin-top: 1rem; opacity: 0.85;">Forfait si le périmètre est défini (ex : app mobile, automatisation identifiée, refonte site). Régie si vous avez besoin d'un expert IA en renfort ou sur un besoin mouvant. On en discute au 1er appel pour voir ce qui colle le mieux à votre contexte.</p>
-                </details>
-                <details style="padding: 1.25rem 1.5rem; border: 1px solid rgba(255,255,255,0.1); border-radius: 0.75rem; background: rgba(255,255,255,0.03); margin-bottom: 1rem;">
-                  <summary style="cursor: pointer; font-weight: 600; font-size: 1.05rem; list-style: none;">Vous travaillez avec quelles technologies ?</summary>
-                  <p class="text-size-small" style="margin-top: 1rem; opacity: 0.85;">Côté IA : Claude (Anthropic), n8n, serveurs MCP custom, OpenAI / Gemini selon les cas. Côté produit : Next.js, React, React Native + Expo, FastAPI (Python), Firestore, Postgres, Redis. Côté infra : VPS avec Docker, Caddy, Cloudflare. Côté e-commerce : Shopify + Storefront API, Hydrogen.</p>
-                </details>
-                <details style="padding: 1.25rem 1.5rem; border: 1px solid rgba(255,255,255,0.1); border-radius: 0.75rem; background: rgba(255,255,255,0.03); margin-bottom: 1rem;">
-                  <summary style="cursor: pointer; font-weight: 600; font-size: 1.05rem; list-style: none;">Vous êtes combien sur un projet ?</summary>
-                  <p class="text-size-small" style="margin-top: 1rem; opacity: 0.85;">Je porte chaque projet personnellement — c'est ce qui permet les cycles courts et une vision produit/tech alignée. Pour les projets qui le nécessitent (charge lourde, deadline serrée), je m'entoure d'un réseau de développeurs partenaires de confiance, et je reste le point de contact unique.</p>
-                </details>
-                <details style="padding: 1.25rem 1.5rem; border: 1px solid rgba(255,255,255,0.1); border-radius: 0.75rem; background: rgba(255,255,255,0.03); margin-bottom: 1rem;">
-                  <summary style="cursor: pointer; font-weight: 600; font-size: 1.05rem; list-style: none;">Comment démarrer ?</summary>
-                  <p class="text-size-small" style="margin-top: 1rem; opacity: 0.85;">Un premier appel de 30 minutes, offert. On regarde ensemble si votre besoin colle à ce que je sais faire, et s'il y a match, je vous envoie une proposition chiffrée sous 48 h avec roadmap, jalons et livrables.</p>
-                </details>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-      <section class="section_cta">
-        <div class="padding-global">
-          <div class="container-large">
-            <div class="padding-section-large">
-              <div class="cta_wrapper">
-                <div id="w-node-_6a4bf255-96da-1a0d-d04f-c8d2b80e9d90-56502cda" class="cta_image-wrapper"><img src="images/62d0e2afe8be95338740ec90_62736cc4162e55511e79f7cf_Figma_Logo.svg" loading="lazy" alt="" class="cta_image"><img src="images/webk-sydney-logo-circle-Light-500_1webk-sydney-logo-circle-Light-500.webp" loading="lazy" data-sizes="[{&quot;max&quot;:10000,&quot;size&quot;:&quot;56px&quot;}]" alt="Client logo" class="cta_image"><img src="images/62d0e2aeb4e06c8b6b8249a4_62736cc4162e55368179f7d1_f2w__pfeil.svg" loading="lazy" alt="" class="cta_image-arrow"></div>
-                <h4 class="text-align-center">Un projet à livrer ce trimestre ?</h4>
-                <div id="w-node-f770db37-2bae-dea1-eb97-bb553ad981f9-56502cda" class="button-group">
-                  <a href="/projet" class="button is-icon w-inline-block">
-                    <div class="button_text-regular">Discutons-en</div>
-                    <div bind="278dfd81-468a-85f5-180d-82556cd44d01" class="icon-1x1-small w-embed"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 17 17" fill="none" preserveAspectRatio="xMidYMid meet" aria-hidden="true" role="img">
-                        <g clip-path="url(#clip0_614_964)">
-                          <path d="M3 8.5L14 8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-                          <path d="M9.5 13L14 8.5L9.5 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-                        </g>
-                        <defs>
-                          <clipPath id="clip0_614_964">
-                            <rect width="16" height="16" fill="currentColor" transform="translate(0.5 16.5) rotate(-90)"></rect>
-                          </clipPath>
-                        </defs>
-                      </svg></div>
-                  </a>
-                </div>
-                <div class="cta_background-image-wrapper">
-                  <div class="image-overlay-layer-linear"></div><img class="cta_background-noise" src="images/noise_1noise.webp" alt="" data-sizes="[{&quot;max&quot;:479,&quot;size&quot;:&quot;100vw&quot;},{&quot;max&quot;:10000,&quot;size&quot;:&quot;92vw&quot;}]" sizes="(max-width: 479px) 100vw, (max-width: 767px) 94vw, (max-width: 991px) 92vw, 94vw" loading="lazy" srcset="images/noise_1-p-500.png 500w, images/noise_1-p-800.png 800w, images/noise_1noise.webp 838w"><img src="images/background.svg" loading="lazy" alt="" class="cta_background-image">
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-    </div>
-    <footer class="footer_component">
-      <div class="padding-global">
-        <div class="container-large">
-          <div class="padding-top padding-section-large">
-            <div class="padding-vertical padding-medium">
-              <div class="footer_bottom-wrapper">
-                <div class="footer_credit-text" style="display: flex; flex-direction: column; align-items: flex-start; gap: 0.3rem;">
-                  <div style="display: inline-flex; align-items: flex-end; gap: 4px;">
-                    <img src="images/arqova-lg-dark1.png" alt="Arqova" style="height: 1.8rem; width: auto;">
-                    <span style="color: #00ff88; font-size: 2rem; line-height: 0.5; font-weight: 900; letter-spacing: -0.05em; transform: translateY(-11px);">.</span>
-                  </div>
-                  <span style="font-size: 0.8rem; opacity: 0.7;">by Lucas Choucroun</span>
-                </div>
-                <div class="w-layout-grid footer_social-list">
-                  <a href="https://www.linkedin.com/in/lucas-choucroun-8541b0217/" target="_blank" class="footer_social-link w-inline-block"><img src="images/linkedin-3-1.svg" loading="lazy" alt="Linkedin" class="footer_social-image"></a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </footer>
+  </header>
+
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="#work" class="display">Références</a>
+    <a href="#capability" class="display">Expertise</a>
+    <a href="#steps" class="display">Méthode</a>
+    <a href="#pricing" class="display">Tarifs</a>
+    <a href="/projet" class="btn btn-ink">Prendre rendez-vous
+      <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M2 9h13M10 4l5 5-5 5"/></svg>
+    </a>
   </div>
+
+  <main>
+
+    <!-- ============ Hero ============ -->
+    <section class="hero">
+      <div class="wrap">
+        <div class="hero-meta mono">
+          <span>Arqova · Dev IA, automatisation &amp; produit</span>
+          <span class="muted">Agents Claude · n8n · MCP · Expo · FastAPI</span>
+        </div>
+
+        <h1 class="display">Votre projet livré<br> en <span class="mark">quelques semaines</span></h1>
+
+        <div class="grid hero-body">
+          <div class="hero-pitch">
+            <p class="lead">Chez Arqova, nous transformons vos idées en projets web, mobiles et IA livrés en cycles courts. Agents Claude, workflows n8n, intégrations MCP, apps Expo/React Native et API FastAPI : une stack moderne, maîtrisée de bout en bout, à un coût optimisé.</p>
+            <div class="hero-cta">
+              <a href="/projet" class="btn btn-ink">Travailler avec nous
+                <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M2 9h13M10 4l5 5-5 5"/></svg>
+              </a>
+              <a href="#work" class="btn btn-line down">Voir les projets
+                <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M9 2v13M4 10l5 5 5-5"/></svg>
+              </a>
+            </div>
+          </div>
+          <ul class="hero-facts">
+            <li><b>7 ans</b><span class="mono muted">de freelance</span></li>
+            <li><b>1-2 sem.</b><span class="mono muted">pour un POC</span></li>
+            <li><b>1 seul</b><span class="mono muted">interlocuteur</span></li>
+          </ul>
+        </div>
+
+        <!-- Planning de livraison type -->
+        <div class="plan" role="img" aria-label="Planning type d'un projet : appel découverte de 30 minutes, devis sous 48 heures, POC fonctionnel en 1 à 2 semaines, puis itération, mise en production et suivi.">
+          <div class="plan-head mono">
+            <span>Planning type</span>
+            <div class="plan-weeks"><span>S1</span><span>S2</span><span>S3</span><span>S4</span><span>S5</span><span>S6</span></div>
+          </div>
+          <div class="plan-row"><b>Appel découverte</b><div class="plan-track"><div class="bar" style="--l:0%;--w:2.4%;--d:.15s"><span class="mono">30 min, offert</span></div></div></div>
+          <div class="plan-row"><b>Devis &amp; roadmap</b><div class="plan-track"><div class="bar" style="--l:2.4%;--w:5.9%;--d:.35s"><span class="mono">Sous 48 h</span></div></div></div>
+          <div class="plan-row"><b>POC fonctionnel</b><div class="plan-track"><div class="bar poc in" style="--l:8.3%;--w:25%;--d:.55s"><span class="mono">1-2 semaines</span></div></div></div>
+          <div class="plan-row"><b>Itération &amp; production</b><div class="plan-track"><div class="bar build in" style="--l:33.3%;--w:50%;--d:.85s"><span class="mono">Selon périmètre</span></div></div></div>
+          <div class="plan-row"><b>Run &amp; évolution</b><div class="plan-track"><div class="bar run in" style="--l:83.3%;--w:16.7%;--d:1.15s"><span class="mono">En continu →</span></div></div></div>
+          <div class="plan-note mono muted"><span>Durées indicatives, fixées au cadrage</span><span>De l'idée au produit livré</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="work" class="night refs">
+      <div class="wrap">
+        <div class="grid refs-head">
+          <h2 class="display">Nos références <small>2024—2026</small></h2>
+          <aside>
+            <p class="lead">Apps mobiles, agents IA, plateformes et sites : onze projets conçus, codés et livrés de bout en bout.</p>
+            <span class="mono muted"><span class="hint-mouse">Bougez la souris pour parcourir · survolez pour dérouler</span><span class="hint-touch">Faites glisser chaque rangée pour parcourir</span></span>
+          </aside>
+        </div>
+      </div>
+
+      <div class="wall" id="wall">
+        <div class="wall-viewport">
+          <div class="wall-row" data-dir="1">
+            <a class="ref" href="actual.html" aria-label="Voir l'étude de cas Actual">
+              <div class="ref-shot"><img src="images/refs/actual.webp" loading="lazy" decoding="async" alt="Actual - App mobile d'actualités françaises résumées par l'IA" title="Actual — App mobile Expo/React Native : édition du matin résumée par l'IA et vérifiée par deux juges, directs et radios, votes du Parlement en quasi-direct"></div>
+              <div class="ref-cap"><span class="mono n">01</span><span class="ref-name">Actual</span><span class="mono ref-tag">App mobile · IA</span><span class="ref-arrow"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M4 12l8-8M5.5 4H12v6.5"/></svg></span></div>
+            </a>
+            <a class="ref" href="chouquiz.html" aria-label="Voir l'étude de cas ChouQuiz">
+              <div class="ref-shot"><img src="images/refs/chouquiz.webp" loading="lazy" decoding="async" alt="ChouQuiz - App mobile de quiz quotidien (iOS/Android)" title="ChouQuiz — App mobile iOS/Android shippée en solo : Expo, Firestore, pipeline n8n + Claude (MCP) pour la génération de contenu IA"></div>
+              <div class="ref-cap"><span class="mono n">02</span><span class="ref-name">ChouQuiz</span><span class="mono ref-tag">App iOS / Android</span><span class="ref-arrow"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M4 12l8-8M5.5 4H12v6.5"/></svg></span></div>
+            </a>
+            <a class="ref" href="macite.html" aria-label="Voir l'étude de cas Macité">
+              <div class="ref-shot"><img src="images/refs/macite.webp" loading="lazy" decoding="async" alt="Macité - Blog d'actualités locales" title="Macité — Blog d'actualités locales, éditorial et SEO"></div>
+              <div class="ref-cap"><span class="mono n">03</span><span class="ref-name">Macité</span><span class="mono ref-tag">Média local · SEO</span><span class="ref-arrow"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M4 12l8-8M5.5 4H12v6.5"/></svg></span></div>
+            </a>
+            <a class="ref" href="http://spiritsong.fr/" target="_blank" rel="noopener noreferrer" aria-label="Visiter SpiritSong">
+              <div class="ref-shot"><img src="images/refs/spiritsong.webp" loading="lazy" decoding="async" alt="SpiritSong - Site de jeu de rôle et de jeux" title="SpiritSong — Site vitrine et éditorial dédié au jeu de rôle et aux jeux (Next.js, CMS)"></div>
+              <div class="ref-cap"><span class="mono n">04</span><span class="ref-name">SpiritSong</span><span class="mono ref-tag">Site éditorial</span><span class="ref-arrow"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M4 12l8-8M5.5 4H12v6.5"/></svg></span></div>
+            </a>
+          </div>
+        </div>
+        <div class="wall-viewport">
+          <div class="wall-row" data-dir="-1">
+            <a class="ref" href="jarvis.html" aria-label="Voir l'étude de cas Jarvis">
+              <div class="ref-shot"><img src="images/refs/jarvis.webp" loading="lazy" decoding="async" alt="Jarvis - Assistant vocal personnel en français" title="Jarvis — Assistant vocal temps réel : deux cerveaux (Gemini Flash + Claude Opus via Agent SDK), mémoire Markdown + Git, agenda, mails, tâches"></div>
+              <div class="ref-cap"><span class="mono n">05</span><span class="ref-name">Jarvis</span><span class="mono ref-tag">Assistant vocal IA</span><span class="ref-arrow"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M4 12l8-8M5.5 4H12v6.5"/></svg></span></div>
+            </a>
+            <a class="ref" href="monochromes.html" aria-label="Voir l'étude de cas Monochromes">
+              <div class="ref-shot"><img src="images/refs/monochromes.webp" loading="lazy" decoding="async" alt="Monochromes - Plateforme expérientielle art / pixel-art" title="Monochromes — Plateforme expérientielle : 100 000+ cellules interactives à 60fps, chat synchrone et transactions on-chain"></div>
+              <div class="ref-cap"><span class="mono n">06</span><span class="ref-name">Monochromes</span><span class="mono ref-tag">Plateforme art · Web3</span><span class="ref-arrow"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M4 12l8-8M5.5 4H12v6.5"/></svg></span></div>
+            </a>
+            <a class="ref" href="https://neptun.finance" target="_blank" rel="noopener noreferrer" aria-label="Visiter Neptun Finance">
+              <div class="ref-shot"><img src="images/refs/neptun.webp" loading="lazy" decoding="async" alt="Neptun Finance - Plateforme fintech" title="Neptun Finance — Plateforme fintech, dashboard et intégrations bancaires"></div>
+              <div class="ref-cap"><span class="mono n">07</span><span class="ref-name">Neptun Finance</span><span class="mono ref-tag">Fintech</span><span class="ref-arrow"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M4 12l8-8M5.5 4H12v6.5"/></svg></span></div>
+            </a>
+            <a class="ref" href="dassetix.html" aria-label="Voir l'étude de cas Dassetix">
+              <div class="ref-shot"><img src="images/refs/dassetix.webp" loading="lazy" decoding="async" alt="Dassetix - Pool d'investissement collaboratif" title="Dassetix — App de pool d'investissement : déposer, mutualiser et faire travailler son épargne sereinement"></div>
+              <div class="ref-cap"><span class="mono n">08</span><span class="ref-name">Dassetix</span><span class="mono ref-tag">Pool d'investissement</span><span class="ref-arrow"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M4 12l8-8M5.5 4H12v6.5"/></svg></span></div>
+            </a>
+          </div>
+        </div>
+        <div class="wall-viewport">
+          <div class="wall-row" data-dir="1">
+            <a class="ref" href="gen-devis.html" aria-label="Voir l'étude de cas Gen-devis">
+              <div class="ref-shot"><img src="images/refs/gen-devis.webp" loading="lazy" decoding="async" alt="Gen-devis - Générateur de devis et factures en un fichier HTML" title="Gen-devis — Générateur de devis et factures en un seul fichier HTML, sans serveur ni abonnement : chapitres, TVA, remise, acompte, PDF"></div>
+              <div class="ref-cap"><span class="mono n">09</span><span class="ref-name">Gen-devis</span><span class="mono ref-tag">Devis &amp; factures</span><span class="ref-arrow"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M4 12l8-8M5.5 4H12v6.5"/></svg></span></div>
+            </a>
+            <a class="ref" href="thanksgod.html" aria-label="Voir l'étude de cas Thanks God">
+              <div class="ref-shot"><img src="images/refs/thanksgod.webp" loading="lazy" decoding="async" alt="Thanks God - God game RTS dans le navigateur en Three.js" title="Thanks God — God game RTS codé à la main en JavaScript + Three.js : main divine, créature qui apprend, village vivant, multijoueur en lockstep déterministe"></div>
+              <div class="ref-cap"><span class="mono n">10</span><span class="ref-name">Thanks God</span><span class="mono ref-tag">Jeu web · Three.js</span><span class="ref-arrow"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M4 12l8-8M5.5 4H12v6.5"/></svg></span></div>
+            </a>
+            <a class="ref" href="julie.html" aria-label="Voir l'étude de cas Julie Chevassus">
+              <div class="ref-shot"><img src="images/refs/julie.webp" loading="lazy" decoding="async" alt="Julie Chevassus - Refonte du site d'une artiste peintre et graveuse" title="Julie Chevassus — Refonte du site d'artiste : galerie en rangées justifiées, visionneuse plein écran, back-office pour publier seule (Next.js, Vercel, R2)"></div>
+              <div class="ref-cap"><span class="mono n">11</span><span class="ref-name">Julie Chevassus</span><span class="mono ref-tag">Site d'artiste</span><span class="ref-arrow"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M4 12l8-8M5.5 4H12v6.5"/></svg></span></div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Expertise ============ -->
+    <section id="capability" class="section">
+      <div class="wrap">
+        <div class="grid section-head">
+          <h2 class="display h2">Design, IA et code réunis, pour livrer un produit complet <span class="mark">sans sous-traitance</span></h2>
+        </div>
+        <div class="skills">
+          <article class="grid skill">
+            <h3 class="display"><span>Design &amp; Produit</span></h3>
+            <p>Un design produit pensé pour convertir, pas juste pour faire joli. UX, UI, identité visuelle, prototypage Figma : nous concevons des interfaces qui servent le produit et l'adoption utilisateur.</p>
+            <ul class="mono"><li>UX / UI</li><li>Figma</li><li>Identité visuelle</li><li>Prototypage</li></ul>
+          </article>
+          <article class="grid skill">
+            <h3 class="display"><span>IA &amp; Automatisation</span></h3>
+            <p>Agents autonomes avec Claude, workflows n8n, serveurs MCP custom : nous connectons l'IA à vos outils existants pour automatiser les tâches répétitives et livrer des produits IA utilisables, pas des POC.</p>
+            <ul class="mono"><li>Agents Claude</li><li>n8n</li><li>MCP custom</li><li>OpenAI / Gemini</li></ul>
+          </article>
+          <article class="grid skill">
+            <h3 class="display"><span>Développement complet</span></h3>
+            <p>Apps mobiles (Expo, React Native), web (Next.js), APIs (FastAPI), déploiement VPS : nous livrons le produit de bout en bout, du premier mock-up à la mise en production, sans chaîne de sous-traitants.</p>
+            <ul class="mono"><li>Expo / React Native</li><li>Next.js</li><li>FastAPI</li><li>VPS · Docker</li></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Ils nous ont fait confiance ============ -->
+    <div class="night logos" aria-label="Ils nous ont fait confiance">
+      <div class="logos-inner">
+        <span class="mono">Ils nous ont<br> fait confiance</span>
+        <ul>
+          <li><img src="images/dassetix-logo-version-clair.png" alt="Dassetix" loading="lazy"></li>
+          <li><img src="images/macité-blanc-p-500.png" alt="Macité" class="tall" loading="lazy"></li>
+          <li><img src="images/monochromes-carte-de-visite-v1-recto-p-500.png" alt="Monochromes" class="tall" loading="lazy"></li>
+          <li><img src="images/Dream-Your-Song-9lll-blanc-contour.png" alt="Dream Your Song" class="tall" loading="lazy"></li>
+          <li><img src="images/immosure.png" alt="Immosure" loading="lazy"></li>
+          <li><img src="images/stra-crytpo-img.png" alt="Stra" loading="lazy"></li>
+          <li><img src="images/octavia-crypto-img-p-500.png" alt="Octavia" class="tall" loading="lazy"></li>
+          <li><img src="images/neptun-img.png" alt="Neptun" loading="lazy"></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ============ Fondateur ============ -->
+    <section id="experience" class="section rule-top">
+      <div class="wrap">
+        <div class="grid section-head">
+          <h2 class="display h2">Le fondateur</h2>
+        </div>
+        <div class="grid founder">
+          <div class="profile">
+            <div class="profile-photo">
+              <img src="images/PPchouc.jpeg" alt="Lucas Choucroun, fondateur d'Arqova" loading="lazy" width="512" height="512">
+              <span class="live mono">Disponible</span>
+            </div>
+            <div>
+              <h3 class="display">Lucas Choucroun</h3>
+            </div>
+            <dl class="mono">
+              <div><dt>Rôle</dt><dd>Dev IA · Fondateur d'Arqova</dd></div>
+              <div><dt>Stack</dt><dd>n8n · MCP · agents Claude</dd></div>
+              <div><dt>Avant</dt><dd>Lead UI/UX</dd></div>
+            </dl>
+            <a href="/projet" class="btn btn-line">Estimation gratuite
+              <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M2 9h13M10 4l5 5-5 5"/></svg>
+            </a>
+          </div>
+
+          <ol class="cv" id="timeline">
+            <div class="cv-line" aria-hidden="true"><i></i></div>
+            <li>
+              <span class="mono n">01</span>
+              <h4>Dev IA - n8n, MCP, agents Claude</h4>
+              <p>À la tête d'Arqova, je livre des produits IA de bout en bout : agents Claude, workflows n8n, MCP custom. POC en 1-2 semaines, vision produit + tech, pensée ROI. Mon passé Lead UI/UX + Front-End me permet de shipper sans sous-traitance, avec des partenaires tech pour les missions qui l'exigent. Exemple : <a href="https://chouquiz.fr" target="_blank" rel="noopener">ChouQuiz</a>, app iOS/Android shippée en solo (Expo, Firestore, n8n + Gemini).</p>
+            </li>
+            <li>
+              <span class="mono n">02</span>
+              <h4>Backend Python - API FastAPI - Infra VPS</h4>
+              <p>APIs FastAPI robustes pour orchestrer agents IA et workflows n8n. Stack : Firestore, Postgres, Redis, Docker, Caddy, VPS. Du POC à la production, en gardant la main sur la stack et les coûts.</p>
+            </li>
+            <li>
+              <span class="mono n">03</span>
+              <h4>Chef de Projet</h4>
+              <p>7 ans de freelance et fondateur d'Arqova depuis 2024. Mon profil très complet, du design au développement jusqu'à l'IA, fait de moi un bon chef de projet : je comprends chaque étape et je peux piloter une mission de bout en bout. J'ai accompagné quelques startups dans ce rôle, en restant le point de contact unique, que le projet soit mené seul ou avec mon équipe.</p>
+            </li>
+            <li>
+              <span class="mono n">04</span>
+              <h4>App Mobile - React Native &amp; Expo</h4>
+              <p>Apps iOS/Android de bout en bout avec React Native et Expo : EAS, Expo Router v6, New Architecture, Firestore, notifications, in-app purchases. Un produit fini, pas juste du code.</p>
+            </li>
+            <li>
+              <span class="mono n">05</span>
+              <h4>E-commerce - Ads - SEO</h4>
+              <p>Ancien e-commerçant, je couvre Shopify avec Next.js + Storefront API, Hydrogen + Oxygen. SEO et publicité Google, Meta, TikTok, YouTube : dynamiser les ventes et piloter les stocks en flux tendu.</p>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- TODO: remplacer les témoignages ci-dessous par des vrais (risque DGCCRF si faux sur site commercial : art. L121-1 Code conso) -->
+    <!-- ============ Témoignages ============ -->
+    <section id="testimonials" class="section tint">
+      <div class="wrap">
+        <div class="grid section-head">
+          <h2 class="display h2">Ce que disent nos clients</h2>
+        </div>
+        <div class="quotes">
+          <figure class="grid quote-lead">
+            <blockquote>«&nbsp;Brief le lundi, premiers écrans le mercredi, prod trois semaines plus tard. Pas de chef de projet qui te répète ce que tu viens de dire, pas de sous-traitant planqué quelque part en Asie. <span class="mark">Tu parles à la personne qui code.</span>&nbsp;»</blockquote>
+            <figcaption><b>Alex R.</b><span class="mono muted">CEO · E-commerce Premium</span></figcaption>
+          </figure>
+          <div class="quote-grid">
+            <figure>
+              <blockquote>On s'attendait à un POC bricolé pour valider l'idée. On a eu un truc qu'on a pu mettre devant des utilisateurs dix jours après le kickoff. Le contrat long-terme s'est signé tout seul après ça.</blockquote>
+              <figcaption><b>Marie L.</b><span class="mono muted">CTO · Startup Fintech</span></figcaption>
+            </figure>
+            <figure>
+              <blockquote>Agent Claude branché sur n8n, sur tout le tier-1 du support. ~15h gagnées par semaine, ROI atteint le premier mois. Voilà.</blockquote>
+              <figcaption><b>Thomas B.</b><span class="mono muted">Founder · SaaS B2B</span></figcaption>
+            </figure>
+            <figure>
+              <blockquote>On voulait pas un Figma cliquable, on voulait une app. Reçu : iOS et Android, six semaines, build EAS clean, validée Apple sans review rejetée du premier coup. Ça change des prestas habituels.</blockquote>
+              <figcaption><b>Sarah K.</b><span class="mono muted">Product Lead · Start-up EdTech</span></figcaption>
+            </figure>
+            <figure>
+              <blockquote>Honnêtement, un MCP custom sur notre CRM, c'était un pari. Cinq mois plus tard les agents tournent toujours, la doc tient debout, et on a pu former deux personnes en interne pour reprendre. Solide.</blockquote>
+              <figcaption><b>Julien P.</b><span class="mono muted">Head of Growth · PME B2B</span></figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Méthode ============ -->
+    <section id="steps" class="section night">
+      <div class="wrap">
+        <div class="grid section-head">
+          <h2 class="display h2">De l'idée au projet livré, <span class="mark">en 5 étapes</span></h2>
+        </div>
+        <ol class="stairs">
+          <li style="--i:0">
+            <div class="display num">01</div>
+            <h3>Discovery</h3>
+            <p>Un appel offert pour cadrer vos objectifs, votre cible et le périmètre. On identifie l'use-case IA à plus haut ROI.</p>
+          </li>
+          <li style="--i:1">
+            <div class="display num">02</div>
+            <h3>Devis &amp; Roadmap</h3>
+            <p>Proposition chiffrée et roadmap claire : stack, jalons, livrables, délais. Forfait ou régie, vous choisissez.</p>
+          </li>
+          <li style="--i:2">
+            <div class="display num">03</div>
+            <h3>POC en 1-2 semaines</h3>
+            <p>Premier livrable fonctionnel : agent, workflow n8n ou app mobile testable en conditions réelles, pas une démo PowerPoint.</p>
+          </li>
+          <li style="--i:3">
+            <div class="display num">04</div>
+            <h3>Itération &amp; Production</h3>
+            <p>Retours intégrés en continu, design affiné, mise en production sur VPS ou cloud, monitoring et documentation.</p>
+          </li>
+          <li style="--i:4">
+            <div class="display num">05</div>
+            <h3>Run &amp; évolution</h3>
+            <p>Support, maintenance, nouvelles features. On reste alignés sur vos objectifs pour faire évoluer le projet au fil du temps.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ Tarifs ============ -->
+    <section id="pricing" class="section rule-top">
+      <div class="wrap">
+        <div class="grid section-head">
+          <h2 class="display h2">Tarifs indicatifs</h2>
+          <p class="side" style="color:var(--ink-2)">Transparents dès le début. Chaque projet est cadré sur-mesure : ces fourchettes vous donnent un repère avant qu'on se parle.</p>
+        </div>
+        <div class="prices">
+          <a href="/projet" class="price">
+            <div class="price-top mono"><span>Sprint</span></div>
+            <h3 class="display">POC IA</h3>
+            <p>Un agent Claude, un workflow n8n custom ou un prototype d'app, livré fonctionnel.</p>
+            <div class="amount">
+              <span class="mono">À partir de</span>
+              <b class="display">900 €<small>HT</small></b>
+              <span class="mono">1-2 semaines · selon le POC</span>
+            </div>
+            <ul>
+              <li>Cadrage inclus (1 journée)</li>
+              <li>Livrable testable en conditions réelles</li>
+              <li>Documentation de reprise</li>
+              <li>30 jours de support</li>
+            </ul>
+            <span class="btn btn-line">Lancer un POC <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M2 9h13M10 4l5 5-5 5"/></svg></span>
+          </a>
+          <a href="/projet" class="price featured">
+            <div class="price-top mono"><span>Forfait</span><span class="tag">Plus choisi</span></div>
+            <h3 class="display">Projet complet</h3>
+            <p>App mobile, site web, e-commerce ou plateforme IA, de la maquette à la mise en prod.</p>
+            <div class="amount">
+              <span class="mono">&nbsp;</span>
+              <b class="display">Sur devis</b>
+              <span class="mono">D'un site vitrine à une plateforme complète · selon périmètre</span>
+            </div>
+            <ul>
+              <li>Design UX/UI inclus</li>
+              <li>Développement end-to-end</li>
+              <li>Mise en prod + monitoring</li>
+              <li>Documentation complète</li>
+              <li>60 jours de support</li>
+            </ul>
+            <span class="btn">Demander un devis <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M2 9h13M10 4l5 5-5 5"/></svg></span>
+          </a>
+          <a href="/projet" class="price">
+            <div class="price-top mono"><span>Régie</span></div>
+            <h3 class="display">Conseil &amp; renfort</h3>
+            <p>Pour de l'accompagnement tech, un audit IA ou un renfort ponctuel d'équipe.</p>
+            <div class="amount">
+              <span class="mono">&nbsp;</span>
+              <b class="display">500 €<small>HT / jour</small></b>
+              <span class="mono">Minimum 3 jours</span>
+            </div>
+            <ul>
+              <li>Audit technique IA</li>
+              <li>Mentoring équipes dev</li>
+              <li>Code review + architecture</li>
+              <li>Facturation à la demi-journée</li>
+            </ul>
+            <span class="btn btn-line">Réserver des jours <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M2 9h13M10 4l5 5-5 5"/></svg></span>
+          </a>
+        </div>
+        <p class="legal mono">Facturation via MACITE SAS · TVA non applicable selon votre régime · Acompte 40 % à la signature</p>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section id="faq" class="section tint">
+      <div class="wrap">
+        <div class="grid faq-grid">
+          <div>
+            <h2 class="display h2">Questions fréquentes</h2>
+            <p class="lead">Une autre question ? Le premier appel de 30 minutes est offert.</p>
+          </div>
+          <div class="faq">
+            <details open>
+              <summary>Combien de temps pour un POC ?<i></i></summary>
+              <p>Entre 1 et 2 semaines dans 80 % des cas. Le cadrage de discovery permet de fixer ce délai précis en amont. Un POC n'est pas un prototype figé : c'est un livrable fonctionnel, testable par vos utilisateurs.</p>
+            </details>
+            <details>
+              <summary>Qui est propriétaire du code livré ?<i></i></summary>
+              <p>Vous. Le code source, les droits et le dépôt Git vous appartiennent intégralement à la fin du projet. La documentation est pensée pour qu'une équipe tech interne puisse reprendre la main sans friction.</p>
+            </details>
+            <details>
+              <summary>Forfait ou régie : comment choisir ?<i></i></summary>
+              <p>Forfait si le périmètre est défini (ex : app mobile, automatisation identifiée, refonte site). Régie si vous avez besoin d'un expert IA en renfort ou sur un besoin mouvant. On en discute au 1er appel pour voir ce qui colle le mieux à votre contexte.</p>
+            </details>
+            <details>
+              <summary>Vous travaillez avec quelles technologies ?<i></i></summary>
+              <p>Côté IA : Claude (Anthropic), n8n, serveurs MCP custom, OpenAI / Gemini selon les cas. Côté produit : Next.js, React, React Native + Expo, FastAPI (Python), Firestore, Postgres, Redis. Côté infra : VPS avec Docker, Caddy, Cloudflare. Côté e-commerce : Shopify + Storefront API, Hydrogen.</p>
+            </details>
+            <details>
+              <summary>Vous êtes combien sur un projet ?<i></i></summary>
+              <p>Je porte chaque projet personnellement, c'est ce qui permet les cycles courts et une vision produit/tech alignée. Pour les projets qui le nécessitent (charge lourde, deadline serrée), je m'entoure d'un réseau de développeurs partenaires de confiance, et je reste le point de contact unique.</p>
+            </details>
+            <details>
+              <summary>Comment démarrer ?<i></i></summary>
+              <p>Un premier appel de 30 minutes, offert. On regarde ensemble si votre besoin colle à ce que je sais faire, et s'il y a match, je vous envoie une proposition chiffrée sous 48 h avec roadmap, jalons et livrables.</p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CTA ============ -->
+    <section class="cta">
+      <div class="wrap">
+        <h2 class="display">Un projet à livrer ce trimestre ?</h2>
+        <div class="cta-foot">
+          <span class="mono">Appel de 30 min, offert · Proposition chiffrée sous 48 h</span>
+          <a href="/projet" class="btn btn-ink">Discutons-en
+            <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M2 9h13M10 4l5 5-5 5"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ Footer ============ -->
+  <footer class="footer night">
+    <div class="wrap">
+      <div class="footer-row">
+        <div>
+          <a href="/" class="logo" aria-label="Arqova"><img src="images/arqova-lg-dark1.png" alt="Arqova" width="124" height="34"><i></i></a>
+          <small class="mono muted">by Lucas Choucroun</small>
+        </div>
+        <nav class="footer-links mono" aria-label="Pied de page">
+          <a href="#work">Références</a>
+          <a href="#capability">Expertise</a>
+          <a href="#steps">Méthode</a>
+          <a href="#pricing">Tarifs</a>
+          <a href="/projet">Contact</a>
+          <a href="https://www.linkedin.com/in/lucas-choucroun-8541b0217/" target="_blank" rel="noopener">LinkedIn ↗</a>
+        </nav>
+      </div>
+      <div class="footer-bottom mono muted">
+        <span>© <span id="year">2026</span> Arqova · MACITE SAS</span>
+        <span>De l'idée au produit livré.</span>
+      </div>
+    </div>
+  </footer>
+
   <script>
-    // Animation de la section portfolio au scroll - Version rapide et simple
-    document.addEventListener('DOMContentLoaded', function() {
-      const portfolioSection = document.querySelector('.section_portfolio');
-      
-      if (!portfolioSection) {
-        console.log('Section portfolio non trouvée');
-        return;
-      }
+    (function () {
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var doc = document.documentElement;
 
-      // Fonction pour animer la largeur au scroll
-      function animatePortfolioOnScroll() {
-        const scrollTop = window.pageYOffset;
-        const sectionTop = portfolioSection.offsetTop;
-        const sectionHeight = portfolioSection.offsetHeight;
-        const windowHeight = window.innerHeight;
-        
-        // Calculer le pourcentage de scroll dans la section - se déclenche plus tard
-        const scrollProgress = (scrollTop - sectionTop + windowHeight * 0.5) / (sectionHeight * 0.3);
-        
-        // Limiter le pourcentage entre 0 et 1
-        const clampedProgress = Math.max(0, Math.min(1, scrollProgress));
-        
-        // Animation de la largeur : de 95% à 100% - arrive plus vite
-        const widthPercentage = 95 + (clampedProgress * 5);
-        
-        // Appliquer la largeur avec transition plus smooth
-        const portfolioContainer = portfolioSection.querySelector('.padding-global-portfolio');
-        if (portfolioContainer) {
-          portfolioContainer.style.width = widthPercentage + '%';
-          portfolioContainer.style.transition = 'width 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94)';
-        }
-        
-        // Animation simple des éléments - juste un léger scale, pas d'opacité
-        const portfolioItems = document.querySelectorAll('.portfolio_item');
-        portfolioItems.forEach((item) => {
-          // Scale très subtil : de 1.0 à 1.02
-          const scale = 1.0 + (clampedProgress * 0.02);
-          
-          item.style.transform = `translate3d(0px, 0rem, 0px) scale3d(${scale}, ${scale}, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg)`;
-          item.style.transition = 'transform 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94)';
-        });
-        
-        console.log('Scroll progress:', clampedProgress.toFixed(2), 'Width:', widthPercentage.toFixed(1) + '%');
-      }
-      
-      // Écouter le scroll
-      window.addEventListener('scroll', animatePortfolioOnScroll);
-      
-      // Animation initiale
-      animatePortfolioOnScroll();
-      
-      // Effet parallaxe horizontal au survol de la souris
-      function handleMouseMove(e) {
-        const rect = portfolioSection.getBoundingClientRect();
-        const mouseX = e.clientX - rect.left;
-        const sectionWidth = rect.width;
-        
-        // Calculer la position relative de la souris (0 à 1)
-        const mousePosition = mouseX / sectionWidth;
-        
-        // Appliquer l'effet de parallaxe aux wrappers
-        const portfolioWrappers = document.querySelectorAll('.portfolio_list-wrapper');
-        
-        portfolioWrappers.forEach((wrapper, index) => {
-          let translateX = 0;
-          
-          if (index === 0) {
-            // Premier wrapper : se déplace vers la gauche quand souris à gauche
-            translateX = (mousePosition - 0.5) * -600;
-          } else if (index === 1) {
-            // Deuxième wrapper : se déplace vers la gauche quand souris à gauche (comme les autres)
-            translateX = (mousePosition - 0.5) * -600;
-          } else if (index === 2) {
-            // Troisième wrapper : se déplace vers la gauche quand souris à gauche
-            translateX = (mousePosition - 0.5) * -500;
-          }
-          
-          wrapper.style.transform = `translate3d(${translateX}px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg)`;
-          wrapper.style.transition = 'transform 0.4s cubic-bezier(0.23, 1, 0.32, 1)';
-        });
-        
-        console.log('Mouse position:', mousePosition.toFixed(2));
-      }
-      
-      // Ajouter les événements de souris
-      portfolioSection.addEventListener('mousemove', handleMouseMove);
-      
-      // Reset quand la souris quitte la section
-      portfolioSection.addEventListener('mouseleave', function() {
-        const portfolioWrappers = document.querySelectorAll('.portfolio_list-wrapper');
-        portfolioWrappers.forEach((wrapper) => {
-          wrapper.style.transform = 'translate3d(-5.5392vw, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg)';
-          wrapper.style.transition = 'transform 0.6s cubic-bezier(0.23, 1, 0.32, 1)';
-        });
-      });
-      
-      // Effet de défilement vertical sur les images au survol
-      const portfolioItems = document.querySelectorAll('.portfolio_item');
-      
-      portfolioItems.forEach((item) => {
-        const image = item.querySelector('img');
-        if (!image) return;
-        
-        // Créer un conteneur pour l'image avec overflow hidden
-        const imageContainer = image.parentElement;
-        if (!imageContainer) return;
-        
-        // S'assurer que le conteneur a overflow hidden
-        imageContainer.style.overflow = 'hidden';
-        imageContainer.style.position = 'relative';
-        
-        // S'assurer que l'image a une position absolue pour le défilement
-        image.style.position = 'absolute';
-        image.style.top = '0';
-        image.style.left = '0';
-        image.style.width = '100%';
-        image.style.height = 'auto';
-        image.style.transition = 'transform 18s cubic-bezier(0.25, 0.1, 0.25, 1)';
-        
-        // Événement mouseenter - défilement vers le bas
-        item.addEventListener('mouseenter', function() {
-          const containerHeight = imageContainer.offsetHeight;
-          const imageHeight = image.offsetHeight;
-          const scrollDistance = Math.max(0, imageHeight - containerHeight);
-          
-          if (scrollDistance > 0) {
-            image.style.transform = `translateY(-${scrollDistance}px)`;
-          }
-        });
-        
-        // Événement mouseleave - retour à la position initiale
-        item.addEventListener('mouseleave', function() {
-          image.style.transform = 'translateY(0px)';
-        });
-      });
-      
-      console.log('Animation portfolio rapide + parallaxe horizontal + défilement vertical initialisée');
+      document.getElementById('year').textContent = new Date().getFullYear();
 
-      // Forcer la navigation pour les vignettes portfolio cliquables (étude de cas)
-      // Le script ci-dessus met les images en position:absolute, ce qui peut casser
-      // le clic naturel du <a>. On délègue donc explicitement.
-      document.querySelectorAll('a.portfolio_item-link').forEach(function(link) {
-        link.style.cursor = 'pointer';
-        link.addEventListener('click', function(e) {
-          var href = link.getAttribute('href');
-          if (href) {
-            e.preventDefault();
-            if (link.getAttribute('target') === '_blank') {
-              window.open(href, '_blank', 'noopener,noreferrer');
-            } else {
-              window.location.href = href;
-            }
-          }
-        });
-      });
+      /* ----- Menu mobile ----- */
+      var burger = document.getElementById('burger');
+      var mobileMenu = document.getElementById('mobile-menu');
+      function setMenu(open) {
+        doc.classList.toggle('menu-open', open);
+        burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+        burger.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
+        document.body.style.overflow = open ? 'hidden' : '';
+      }
+      burger.addEventListener('click', function () { setMenu(!doc.classList.contains('menu-open')); });
+      mobileMenu.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
 
-      // Animation de la timeline experience avec ligne progressive
-      const timelineSteps = document.querySelectorAll('.experience_timeline-step');
-      const progressBar = document.querySelector('.experience_progress-bar');
-      
-      if (timelineSteps.length > 0 && progressBar) {
-        // Fonction pour animer la timeline au scroll
-        function animateTimelineOnScroll() {
-          const experienceSection = document.querySelector('.section_experience');
-          if (!experienceSection) return;
-          
-          const scrollTop = window.pageYOffset;
-          const sectionTop = experienceSection.offsetTop;
-          const sectionHeight = experienceSection.offsetHeight;
-          const windowHeight = window.innerHeight;
-          
-          // Calculer le pourcentage de scroll dans la section - se déclenche un peu plus tard
-          const scrollProgress = (scrollTop - sectionTop + windowHeight * 0.6) / (sectionHeight * 0.7);
-          const clampedProgress = Math.max(0, Math.min(1, scrollProgress));
-          
-          // Animer la barre de progression (ligne qui s'éclaire) - plus smooth
-          const progressHeight = clampedProgress * 100;
-          progressBar.style.height = progressHeight + '%';
-          progressBar.style.transition = 'height 0.4s cubic-bezier(0.25, 0.1, 0.25, 1)';
-          
-          // Animer chaque étape de la timeline
-          timelineSteps.forEach((step, index) => {
-            const stepProgress = (clampedProgress - (index * 0.2)) / 0.2;
-            const stepClampedProgress = Math.max(0, Math.min(1, stepProgress));
-            
-            const leftElement = step.querySelector('.experience_timeline-left');
-            const rightElement = step.querySelector('.experience_timeline-right');
-            
-            if (leftElement && rightElement) {
-              // Icônes toujours visibles (pas d'animation)
-              leftElement.style.opacity = '1';
-              leftElement.style.transform = 'translateY(0px)';
-              leftElement.style.transition = 'none';
-              
-              // Seul le texte s'anime progressivement
-              const textOpacity = stepClampedProgress;
-              const textTranslateY = (1 - stepClampedProgress) * 30;
-              
-              rightElement.style.opacity = textOpacity;
-              rightElement.style.transform = `translateY(${textTranslateY}px)`;
-              rightElement.style.transition = 'opacity 0.6s cubic-bezier(0.25, 0.1, 0.25, 1), transform 0.6s cubic-bezier(0.25, 0.1, 0.25, 1)';
-            }
+      /* ----- Lien actif + progression du parcours fondateur ----- */
+      var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav-links a[href^="#"]'));
+      var groups = [
+        { link: '#work', ids: ['work'] },
+        { link: '#capability', ids: ['capability', 'experience'] },
+        { link: '#steps', ids: ['steps'] },
+        { link: '#pricing', ids: ['pricing'] }
+      ].map(function (g) {
+        return { link: g.link, els: g.ids.map(function (id) { return document.getElementById(id); }).filter(Boolean) };
+      });
+      var timeline = document.getElementById('timeline');
+      var steps = timeline ? Array.prototype.slice.call(timeline.querySelectorAll('li')) : [];
+
+      function onScroll() {
+        var vh = window.innerHeight;
+        var probe = vh * 0.4;
+        var current = null;
+        groups.forEach(function (g) {
+          g.els.forEach(function (el) {
+            var r = el.getBoundingClientRect();
+            if (r.top <= probe && r.bottom > probe) current = g.link;
           });
-          
-          console.log('Timeline progress:', (clampedProgress * 100).toFixed(1) + '%');
+        });
+        navLinks.forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === current); });
+
+        if (timeline) {
+          var tr = timeline.getBoundingClientRect();
+          var line = vh * 0.6;
+          var p = Math.max(0, Math.min(1, (line - tr.top) / Math.max(1, tr.height)));
+          timeline.style.setProperty('--p', p.toFixed(4));
+          steps.forEach(function (s) { s.classList.toggle('on', s.getBoundingClientRect().top <= line); });
         }
-        
-        // Écouter le scroll
-        window.addEventListener('scroll', animateTimelineOnScroll);
-        
-        // Animation initiale
-        animateTimelineOnScroll();
-        
-        console.log('Animation timeline experience avec ligne progressive initialisée');
       }
-      
-      // Animation du menu au scroll avec éclairage des sections
-      const menuLinks = document.querySelectorAll('.navbar_link');
-        const sections = {
-          'work': document.querySelector('.section_portfolio'),
-          'capability': document.querySelector('#capability'),
-          'steps': document.querySelector('#steps'),
-          'experience': document.querySelector('.section_experience')
-        };
-        
-        // Sections qui correspondent au lien "Compétences"
-        const capabilitySections = [
-          document.querySelector('#capability'),
-          document.querySelector('.section_experience')
-        ];
-      
-      function animateMenuOnScroll() {
-        const scrollTop = window.pageYOffset;
-        const windowHeight = window.innerHeight;
-        
-        // D'abord, remettre tous les liens en état normal
-        menuLinks.forEach(link => {
-          link.style.transform = 'scale(1)';
-          link.style.opacity = '0.7';
-          link.style.background = 'transparent';
-          link.style.borderRadius = '0px';
-          link.style.padding = '8px 0px';
-          link.style.transition = 'transform 0.3s cubic-bezier(0.25, 0.1, 0.25, 1), opacity 0.3s ease-out, background 0.3s ease-out, padding 0.3s ease-out';
-          link.style.textShadow = 'none';
-        });
-        
-        // Trouver la section la plus proche du centre de l'écran
-        let closestSection = null;
-        let closestDistance = Infinity;
-        
-        Object.keys(sections).forEach(sectionKey => {
-          const section = sections[sectionKey];
-          if (!section) return;
-          
-          const sectionTop = section.offsetTop;
-          const sectionHeight = section.offsetHeight;
-          const sectionCenter = sectionTop + (sectionHeight / 2);
-          const screenCenter = scrollTop + (windowHeight / 2);
-          
-          // Ne considérer une section que si on est vraiment dedans (pas juste en haut de page)
-          if (screenCenter >= sectionTop - windowHeight * 0.1) {
-            const distance = Math.abs(sectionCenter - screenCenter);
-            
-            if (distance < closestDistance) {
-              closestDistance = distance;
-              closestSection = sectionKey;
-            }
-          }
-        });
-        
-        // Vérifier si on est sur une des sections "compétences"
-        let isOnCapabilitySection = false;
-        capabilitySections.forEach(section => {
-          if (section) {
-            const sectionTop = section.offsetTop;
-            const sectionHeight = section.offsetHeight;
-            const sectionBottom = sectionTop + sectionHeight;
-            const screenCenter = scrollTop + (windowHeight / 2);
-            
-            if (screenCenter >= sectionTop && screenCenter <= sectionBottom) {
-              isOnCapabilitySection = true;
-            }
-          }
-        });
-        
-        // Éclairer le lien approprié seulement si on est vraiment dans une section
-        if (closestSection && scrollTop > 100) {
-          // Si on est sur une section "compétences", éclairer le lien "Compétences"
-          if (isOnCapabilitySection) {
-            const capabilityLink = Array.from(menuLinks).find(link => {
-              const href = link.getAttribute('href');
-              return href === '#capability';
-            });
-            
-            if (capabilityLink) {
-              capabilityLink.style.transform = 'scale(1.1)';
-              capabilityLink.style.opacity = '1';
-              capabilityLink.style.background = 'rgba(255, 255, 255, 0.1)';
-              capabilityLink.style.borderRadius = '8px';
-              capabilityLink.style.padding = '8px 16px';
-              capabilityLink.style.transition = 'transform 0.3s cubic-bezier(0.25, 0.1, 0.25, 1), opacity 0.3s ease-out, background 0.3s ease-out, padding 0.3s ease-out';
-              capabilityLink.style.textShadow = '0 0 10px rgba(255, 255, 255, 0.3)';
-            }
-          } else {
-            // Sinon, éclairer le lien de la section la plus proche
-            const correspondingLink = Array.from(menuLinks).find(link => {
-              const href = link.getAttribute('href');
-              return href === `#${closestSection}`;
-            });
-            
-            if (correspondingLink) {
-              correspondingLink.style.transform = 'scale(1.1)';
-              correspondingLink.style.opacity = '1';
-              correspondingLink.style.background = 'rgba(255, 255, 255, 0.1)';
-              correspondingLink.style.borderRadius = '8px';
-              correspondingLink.style.padding = '8px 16px';
-              correspondingLink.style.transition = 'transform 0.3s cubic-bezier(0.25, 0.1, 0.25, 1), opacity 0.3s ease-out, background 0.3s ease-out, padding 0.3s ease-out';
-              correspondingLink.style.textShadow = '0 0 10px rgba(255, 255, 255, 0.3)';
-            }
-          }
+      var ticking = false;
+      window.addEventListener('scroll', function () {
+        if (!ticking) { ticking = true; requestAnimationFrame(function () { onScroll(); ticking = false; }); }
+      }, { passive: true });
+      window.addEventListener('resize', onScroll);
+      onScroll();
+
+      /* ----- Mur de références : parallaxe horizontale + défilement au survol ----- */
+      var wall = document.getElementById('wall');
+      var desktop = window.matchMedia('(min-width: 901px) and (hover: hover)');
+
+      if (wall) {
+        var rows = Array.prototype.slice.call(wall.querySelectorAll('.wall-row'));
+        var target = 0, currentX = 0, raf = null;
+
+        function maxShift(row) { return Math.max(0, (row.scrollWidth - wall.clientWidth) / 2 - 8); }
+        function render() {
+          currentX += (target - currentX) * 0.08;
+          rows.forEach(function (row) {
+            var dir = parseFloat(row.dataset.dir) || 1;
+            row.style.transform = 'translate3d(' + (-currentX * dir * maxShift(row)).toFixed(2) + 'px,0,0)';
+          });
+          raf = Math.abs(target - currentX) > 0.0005 ? requestAnimationFrame(render) : null;
         }
-        
-        console.log('Menu animation updated - closest section:', closestSection);
-      }
-      
-        // Écouter le scroll pour l'animation du menu
-        window.addEventListener('scroll', animateMenuOnScroll);
-        
-        // Animation initiale seulement si on n'est pas en haut de page
-        if (window.pageYOffset > 100) {
-          animateMenuOnScroll();
-        }
-      
-      console.log('Animation menu au scroll initialisée');
-    });
+        function kick() { if (!raf) raf = requestAnimationFrame(render); }
 
-    // Menu mobile personnalisé
-    const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
-    const mobileMenuOverlay = document.getElementById('mobile-menu-overlay');
-    const mobileMenuClose = document.getElementById('mobile-menu-close');
-    const mobileMenuLinks = document.querySelectorAll('.mobile-menu-link');
-
-    // Ouvrir le menu
-    mobileMenuToggle.addEventListener('click', function() {
-      mobileMenuOverlay.classList.add('active');
-      mobileMenuToggle.classList.add('active');
-      document.body.style.overflow = 'hidden'; // Empêcher le scroll
-    });
-
-    // Fermer le menu
-    function closeMobileMenu() {
-      mobileMenuOverlay.classList.remove('active');
-      mobileMenuToggle.classList.remove('active');
-      document.body.style.overflow = ''; // Restaurer le scroll
-    }
-
-    mobileMenuClose.addEventListener('click', closeMobileMenu);
-    mobileMenuOverlay.addEventListener('click', function(e) {
-      if (e.target === mobileMenuOverlay) {
-        closeMobileMenu();
-      }
-    });
-
-    // Fermer le menu quand on clique sur un lien
-    mobileMenuLinks.forEach(link => {
-      link.addEventListener('click', closeMobileMenu);
-    });
-
-    // Fermer le menu avec la touche Escape
-    document.addEventListener('keydown', function(e) {
-      if (e.key === 'Escape' && mobileMenuOverlay.classList.contains('active')) {
-        closeMobileMenu();
-      }
-    });
-
-    // FORCER le centrage du bouton "Estimation gratuite" sur mobile
-    function centerEstimationButton() {
-      if (window.innerWidth <= 991) {
-        const button = document.querySelector('a[href="/projet"]');
-        if (button) {
-          button.style.display = 'block';
-          button.style.margin = '0 auto';
-          button.style.textAlign = 'center';
-          button.style.width = 'fit-content';
-        }
-        
-        // FORCER le centrage du h4 "Senior Backend Developer - Expert Blockchain" UNIQUEMENT sur mobile
-        const h4Elements = document.querySelectorAll('h4');
-        h4Elements.forEach(h4 => {
-          if (h4.textContent.includes('Senior Backend Developer')) {
-            h4.style.textAlign = 'center';
-            h4.style.display = 'block';
-            h4.style.margin = '0 auto';
-          }
+        wall.addEventListener('mousemove', function (e) {
+          if (!desktop.matches || reduce) return;
+          var r = wall.getBoundingClientRect();
+          target = ((e.clientX - r.left) / r.width - 0.5) * 2; // -1 (gauche) → 1 (droite)
+          kick();
         });
-      } else {
-        // Sur desktop, remettre l'alignement par défaut
-        const h4Elements = document.querySelectorAll('h4');
-        h4Elements.forEach(h4 => {
-          if (h4.textContent.includes('Senior Backend Developer')) {
-            h4.style.textAlign = '';
-            h4.style.display = '';
-            h4.style.margin = '';
+        wall.addEventListener('mouseleave', function () { target = 0; kick(); });
+        window.addEventListener('resize', function () {
+          if (!desktop.matches) { rows.forEach(function (row) { row.style.transform = ''; }); target = 0; currentX = 0; }
+          else { kick(); }
+        });
+
+        // Défilement vertical de la capture au survol, à vitesse constante
+        wall.querySelectorAll('.ref').forEach(function (ref) {
+          var shot = ref.querySelector('.ref-shot');
+          var img = shot.querySelector('img');
+          function start() {
+            if (!desktop.matches || reduce) return;
+            var dist = Math.max(0, img.offsetHeight - shot.offsetHeight);
+            if (!dist) return;
+            var duration = Math.min(22, Math.max(4, dist / 170));
+            img.style.transition = 'filter 0.45s ease, opacity 0.45s ease, transform ' + duration + 's linear';
+            img.style.transform = 'translate3d(0,-' + dist + 'px,0)';
           }
+          function stop() { img.style.transition = ''; img.style.transform = ''; }
+          ref.addEventListener('mouseenter', start);
+          ref.addEventListener('mouseleave', stop);
+          ref.addEventListener('focus', start);
+          ref.addEventListener('blur', stop);
         });
       }
-    }
-    
-    // Exécuter au chargement et au redimensionnement
-    centerEstimationButton();
-    window.addEventListener('resize', centerEstimationButton);
-
-    console.log('Menu mobile personnalisé initialisé');
-  </script>
-  <script>
-    // Gestion de la page de loading et animation de la homepage
-    document.addEventListener('DOMContentLoaded', function() {
-      const loadingScreen = document.getElementById('loadingScreen');
-      const pageWrapper = document.querySelector('.page-wrapper');
-      
-      // Afficher le loading pendant 2 secondes
-      setTimeout(function() {
-        // Commencer l'animation de la homepage
-        pageWrapper.classList.add('fade-in');
-        
-        // Faire disparaître le loading
-        loadingScreen.classList.add('fade-out');
-        
-        // Supprimer complètement l'élément après la transition
-        setTimeout(function() {
-          loadingScreen.remove();
-        }, 1000); // 1 seconde pour la transition fade-out
-      }, 2000); // 2 secondes de loading
-    });
+    })();
   </script>
 </body>
 </html>

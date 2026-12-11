@@ -6,6 +6,7 @@
   <meta content="Démarrer un projet — Arqova" property="og:title">
   <meta content="Démarrer un projet — Arqova" property="twitter:title">
   <meta content="width=device-width, initial-scale=1" name="viewport">
+  <meta name="theme-color" content="#edefe9">
   <!-- SEO / GEO : description + données structurées pour les moteurs et les IA -->
   <meta name="description" content="Démarrez votre projet avec Arqova : automatisations n8n, agents IA Claude, intégrations MCP, applications web & mobiles et sites sur-mesure. Décrivez votre besoin, réponse rapide.">
   <meta property="og:description" content="Démarrez votre projet avec Arqova : automatisations, agents IA et développement sur-mesure.">
@@ -36,154 +37,673 @@
     }
   }
   </script>
-  <link href="/css/normalize.css" rel="stylesheet" type="text/css">
-  <link href="/css/webflow.css" rel="stylesheet" type="text/css">
-  <link href="/css/portfolioazaza.webflow.css" rel="stylesheet" type="text/css">
   <link href="/images/favicon.png" rel="shortcut icon" type="image/x-icon">
   <link href="/images/webclip.png" rel="apple-touch-icon">
-  <script type="text/javascript">!function(o,c){var n=c.documentElement,t=" w-mod-";n.className+=t+"js",("ontouchstart"in o||o.DocumentTouch&&c instanceof DocumentTouch)&&(n.className+=t+"touch")}(window,document);</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Instrument+Sans:wght@400..700&family=Martian+Mono:wght@300..600&display=swap">
+
   <style>
-    /* Force le thème sombre avec des sélecteurs très spécifiques */
-    html, body, body.body-form-dark {
-      background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 50%, #1e1e1e 100%) !important;
-      color: #ffffff !important;
-      min-height: 100vh !important;
+    /* Même direction que l'accueil : planning technique imprimé. Ici, la « fiche de cadrage ». */
+    :root {
+      color-scheme: light;
+      --paper: #edefe9;
+      --paper-2: #e2e5dc;
+      --ink: #0f1410;
+      --ink-2: #454d46;
+      --ink-3: #78817a;
+      --signal: #00e07a;
+      --signal-deep: #0a7a45;
+      --night: #0c110e;
+      --alert: #b3261e;
+      --rule: rgba(15, 20, 16, 0.16);
+      --rule-night: rgba(237, 239, 233, 0.14);
+      --font-display: 'Bricolage Grotesque', 'Arial Narrow', 'Helvetica Neue', sans-serif;
+      --font-body: 'Instrument Sans', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+      --font-mono: 'Martian Mono', 'JetBrains Mono', ui-monospace, Menlo, monospace;
+      --pad: clamp(18px, 3.4vw, 40px);
+      --max: 1240px;
+      --ease: cubic-bezier(0.2, 0.9, 0.2, 1);
     }
-    
-    .form-full-dark, 
-    .form-full-dark #app,
-    div#app,
-    .page-wrapper,
-    .form-wrapper,
-    .form-wrapper-dark {
-      background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 50%, #1e1e1e 100%) !important;
-      min-height: 100vh !important;
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0; background: var(--paper); color: var(--ink);
+      font-family: var(--font-body); font-size: 17px; line-height: 1.55;
+      -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; overflow-x: hidden;
+      min-height: 100vh; display: flex; flex-direction: column;
     }
-    
-    /* Override tous les styles de fond possibles */
-    * {
-      background-color: transparent !important;
+    main { flex: 1; }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    h1, h2, h3, p, ul, ol { margin: 0; padding: 0; }
+    ul, ol { list-style: none; }
+    button, input, textarea { font: inherit; color: inherit; }
+    button { background: none; border: 0; padding: 0; cursor: pointer; }
+    ::selection { background: var(--signal); color: var(--ink); }
+    :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+    .night :focus-visible { outline-color: var(--signal); }
+
+    .wrap { padding: 0 var(--pad); max-width: var(--max); margin-inline: auto; }
+    body::before { content: ""; position: fixed; top: 0; bottom: 0; left: 50%; width: var(--max); transform: translateX(-50%); border-inline: 1px solid rgba(128, 136, 130, 0.28); pointer-events: none; z-index: 50; display: none; }
+    @media (min-width: 1300px) { body::before { display: block; } }
+    .grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(12px, 1.6vw, 28px); }
+
+    .display {
+      font-family: var(--font-display); font-stretch: 75%; font-variation-settings: 'wdth' 75;
+      font-weight: 700; letter-spacing: -0.028em; line-height: 0.9; text-wrap: balance;
     }
-    
-    body.body-form-dark,
-    .form-full-dark,
-    .form-full-dark #app {
-      background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 50%, #1e1e1e 100%) !important;
+    .mono { font-family: var(--font-mono); font-size: 11px; line-height: 1.5; letter-spacing: 0.04em; text-transform: uppercase; }
+    .muted { color: var(--ink-3); }
+    .lead { font-size: clamp(17px, 1.45vw, 20px); line-height: 1.5; color: var(--ink-2); text-wrap: pretty; max-width: 34em; }
+    .mark {
+      background: linear-gradient(var(--signal), var(--signal)) no-repeat 0 58% / 100% 74%;
+      padding: 0 0.09em; margin: 0 -0.09em;
+      -webkit-box-decoration-break: clone; box-decoration-break: clone;
     }
-    
-    /* Force la couleur blanche sur tous les textes */
-    body.body-form-dark *,
-    .form-full-dark *,
-    .form-wrapper-dark *,
-    h1, h2, h3, h4, h5, h6,
-    p, span, div, label,
-    .form-section-title,
-    .form-section-title-dark,
-    .checkbox-title,
-    .checkbox-title-dark,
-    .field-title,
-    .field-title-dark,
-    .paragraph,
-    .paragraph-dark,
-    .text-block-3,
-    .text-block-3-dark,
-    .text-counter,
-    .text-counter-dark {
-      color: #ffffff !important;
+    .sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: space-between; gap: 22px;
+      min-height: 52px; padding: 0 20px 0 22px; border: 1px solid var(--ink);
+      font-family: var(--font-body); font-size: 16px; font-weight: 600; letter-spacing: -0.005em; white-space: nowrap;
+      transition: background 0.2s, color 0.2s, border-color 0.2s;
     }
-    
-    /* Titres avec dégradé vert */
-    .form-section-title-dark {
-      background: linear-gradient(135deg, #36b37e 0%, #00d4aa 100%) !important;
-      -webkit-background-clip: text !important;
-      -webkit-text-fill-color: transparent !important;
-      background-clip: text !important;
-      color: transparent !important;
+    .btn svg { width: 18px; height: 18px; flex: none; transition: transform 0.35s var(--ease); }
+    .btn:hover svg { transform: translateX(5px); }
+    .btn-ink { background: var(--ink); color: var(--paper); }
+    .btn-ink:hover { background: var(--signal); color: var(--ink); }
+    .btn-line:hover { background: var(--ink); color: var(--paper); }
+
+    .live { display: inline-flex; align-items: center; gap: 9px; }
+    .live::before { content: ""; width: 8px; height: 8px; background: var(--signal); border-radius: 50%; box-shadow: 0 0 0 1px var(--ink); animation: blink 2.2s steps(1) infinite; }
+    @keyframes blink { 0%, 60% { opacity: 1; } 61%, 100% { opacity: 0.25; } }
+
+    /* ---------- Navigation ---------- */
+    .nav { position: sticky; top: 0; z-index: 100; background: var(--paper); border-bottom: 1px solid var(--ink); }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; height: 64px; padding: 0 0 0 var(--pad); max-width: var(--max); margin-inline: auto; }
+    @media (min-width: 1300px) { .nav-inner { border-inline: 1px solid rgba(128, 136, 130, 0.28); } }
+    .logo { display: inline-flex; align-items: center; gap: 3px; }
+    .logo img { height: 24px; width: auto; filter: invert(1); }
+    .logo i { width: 7px; height: 7px; border-radius: 50%; background: var(--signal); box-shadow: 0 0 0 1px var(--ink); margin-top: 11px; }
+    .nav .logo { align-self: stretch; padding-right: clamp(18px, 2.4vw, 32px); border-right: 1px solid var(--rule); }
+    .nav-links { display: flex; align-items: center; gap: clamp(14px, 2.4vw, 36px); margin-right: auto; padding-left: clamp(4px, 1vw, 12px); }
+    .nav-links a { position: relative; padding: 6px 0; }
+    .nav-links a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: var(--signal); transform: scaleX(0); transform-origin: left; transition: transform 0.3s var(--ease); z-index: -1; }
+    .nav-links a:hover::after { transform: scaleX(1); }
+    .nav-right { display: flex; align-items: center; align-self: stretch; }
+    .nav-right .live { align-self: stretch; padding: 0 22px; border-left: 1px solid var(--rule); }
+    .nav-back { align-self: stretch; display: inline-flex; align-items: center; gap: 12px; padding: 0 22px; border-left: 1px solid var(--rule); font-weight: 600; font-size: 14px; transition: background 0.2s, color 0.2s; }
+    .nav-back svg { width: 16px; height: 16px; transition: transform 0.35s var(--ease); }
+    .nav-back:hover { background: var(--ink); color: var(--paper); }
+    .nav-back:hover svg { transform: translateX(-4px); }
+
+    /* ---------- En-tête de page ---------- */
+    .head { padding: clamp(28px, 4vw, 52px) 0 clamp(36px, 4.6vw, 64px); }
+    .head-meta { display: flex; justify-content: space-between; gap: 12px 32px; flex-wrap: wrap; padding-bottom: clamp(24px, 3.6vw, 48px); }
+    .head h1 { font-size: clamp(44px, 7vw, 96px); line-height: 0.88; letter-spacing: -0.02em; font-weight: 800; }
+    .head .lead { margin-top: clamp(20px, 2.4vw, 32px); }
+
+    /* ---------- Mise en page ---------- */
+    .sheet { border-top: 1px solid var(--ink); align-items: start; padding-bottom: clamp(64px, 7vw, 112px); }
+    .side { grid-column: 1 / span 4; position: sticky; top: 64px; padding-top: clamp(24px, 2.8vw, 40px); display: grid; gap: clamp(24px, 2.6vw, 36px); }
+    .form { grid-column: 6 / span 7; }
+
+    /* Colonne latérale */
+    .next li { display: grid; grid-template-columns: 34px 1fr; gap: 0 10px; padding: 14px 0; border-bottom: 1px solid var(--rule); }
+    .next li:first-child { border-top: 1px solid var(--ink); }
+    .next .n { color: var(--signal-deep); padding-top: 4px; }
+    .next b { display: block; font-weight: 600; font-size: 16px; }
+    .next span.t { color: var(--ink-2); font-size: 15px; }
+    .progress { border: 1px solid var(--ink); padding: 16px 16px 14px; }
+    .progress-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+    .progress-top b { font-size: 34px; font-weight: 800; }
+    .progress-bar { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin-top: 12px; }
+    .progress-bar i { height: 12px; box-shadow: inset 0 0 0 1px var(--ink); background: repeating-linear-gradient(-45deg, var(--rule) 0 1.5px, transparent 1.5px 6px); transition: background 0.3s; }
+    .progress-bar i.on { background: var(--signal); }
+    .progress ul { margin-top: 12px; display: grid; gap: 5px; }
+    .progress li { display: flex; justify-content: space-between; gap: 12px; color: var(--ink-3); }
+    .progress li.on { color: var(--ink); }
+    .progress li::after { content: "—"; }
+    .progress li.on::after { content: "OK"; color: var(--signal-deep); }
+    .direct { display: grid; gap: 6px; }
+    .direct a { justify-self: start; background: linear-gradient(var(--signal), var(--signal)) no-repeat 0 92% / 100% 30%; font-weight: 600; }
+    .direct a:hover { background-size: 100% 100%; }
+
+    /* ---------- Questions ---------- */
+    .q { display: grid; grid-template-columns: 56px 1fr; gap: 0 12px; padding: clamp(26px, 3vw, 44px) 0; border-bottom: 1px solid var(--ink); }
+    .q > .n { padding-top: 0.75em; color: var(--ink-3); transition: color 0.3s; }
+    .q.done > .n { color: var(--signal-deep); }
+    .q h2 { font-size: clamp(26px, 2.8vw, 38px); line-height: 0.98; }
+    .q h2 small { font-family: var(--font-mono); font-stretch: 100%; font-variation-settings: 'wdth' 100; font-size: 11px; font-weight: 400; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-3); margin-left: 8px; white-space: nowrap; vertical-align: middle; }
+    .q .hint { margin-top: 10px; color: var(--ink-2); font-size: 16px; max-width: 36em; }
+    .q .body { margin-top: 20px; }
+    .q .err { display: none; margin-top: 12px; color: var(--alert); }
+    .q.invalid .err { display: block; }
+    .q.invalid > .n { color: var(--alert); }
+
+    /* Cases à cocher / choix */
+    .opts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .opts.two { grid-template-columns: repeat(2, minmax(0, 180px)); }
+    .opts.row { grid-template-columns: repeat(2, 1fr); }
+    .opts.row .opt span { white-space: nowrap; }
+    .opt { position: relative; display: block; cursor: pointer; }
+    .opt span { display: flex; flex-direction: column; justify-content: space-between; gap: 18px; min-height: 92px; height: 100%; padding: 12px 12px 12px 14px; border: 1px solid var(--ink); font-weight: 600; font-size: 15.5px; line-height: 1.2; letter-spacing: -0.005em; transition: background 0.18s, color 0.18s, transform 0.25s var(--ease); }
+    .opt span::before { content: ""; width: 14px; height: 14px; box-shadow: inset 0 0 0 1px currentColor; transition: background 0.18s, box-shadow 0.18s; }
+    .opts.two .opt span, .opts.row .opt span { min-height: 56px; flex-direction: row; align-items: center; justify-content: flex-start; gap: 12px; }
+    .opt:hover span { background: var(--paper-2); }
+    .opt:active span { transform: scale(0.98); }
+    .opt input:checked + span { background: var(--ink); color: var(--paper); }
+    .opt input:checked + span::before { background: var(--signal); box-shadow: none; }
+    .opt input:focus-visible + span { outline: 2px solid var(--ink); outline-offset: 3px; }
+    .opt input:disabled + span { opacity: 0.38; cursor: not-allowed; }
+    .opt input:disabled + span:hover { background: none; }
+
+    /* Champs */
+    .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 12px; }
+    .field { display: grid; gap: 7px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { display: flex; justify-content: space-between; gap: 12px; }
+    .field label em { font-style: normal; color: var(--ink-3); }
+    .input { width: 100%; min-height: 52px; padding: 12px 14px; background: transparent; border: 1px solid var(--ink); border-radius: 0; font-size: 17px; transition: background 0.18s, box-shadow 0.18s; -webkit-appearance: none; appearance: none; }
+    .input::placeholder { color: var(--ink-3); }
+    .input:hover { background: rgba(255, 255, 255, 0.35); }
+    .input:focus { outline: none; background: #fff; box-shadow: inset 4px 0 0 var(--signal); }
+    textarea.input { min-height: 132px; resize: vertical; line-height: 1.5; }
+    .field.invalid .input { border-color: var(--alert); box-shadow: inset 4px 0 0 var(--alert); }
+    .field .ferr { display: none; color: var(--alert); }
+    .field.invalid .ferr { display: block; }
+
+    /* Fichiers */
+    .files { margin-top: 16px; border: 1px dashed var(--ink); padding: 16px; display: grid; gap: 12px; transition: background 0.18s; }
+    [hidden] { display: none !important; }
+    .files.drag { background: var(--paper-2); }
+    .files-top { display: flex; align-items: center; justify-content: space-between; gap: 12px 20px; flex-wrap: wrap; }
+    .files-top p { font-size: 15.5px; color: var(--ink-2); flex: 1 1 240px; }
+    .files-list li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid var(--rule); }
+    .files-list li span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .files-list button { flex: none; width: 28px; height: 28px; border: 1px solid var(--ink); font-size: 15px; line-height: 1; }
+    .files-list button:hover { background: var(--ink); color: var(--paper); }
+    .files .ferr { color: var(--alert); }
+
+    /* Envoi */
+    .send { padding-top: clamp(24px, 3vw, 40px); display: grid; gap: 14px; }
+    .send .btn { justify-self: end; min-height: 52px; font-size: 16px; gap: 28px; }
+    .send .btn[disabled] { opacity: 0.6; cursor: progress; }
+    .send-err { display: none; border: 1px solid var(--alert); color: var(--alert); padding: 12px 14px; font-size: 15.5px; }
+    .send-err.on { display: block; }
+    .send-note { display: flex; justify-content: flex-end; gap: 8px 20px; flex-wrap: wrap; }
+    @media (max-width: 560px) { .send .btn { justify-self: stretch; } }
+
+    /* Confirmation */
+    .done-panel { display: none; grid-column: 6 / span 7; margin-top: clamp(24px, 2.8vw, 40px); background: var(--signal); border: 1px solid var(--ink); padding: clamp(24px, 3.4vw, 48px); }
+    .sent .done-panel { display: block; }
+    .sent .form { display: none; }
+    .done-panel h2 { font-size: clamp(52px, 7vw, 96px); font-weight: 800; line-height: 0.86; }
+    .done-panel p { margin-top: 18px; font-size: 19px; max-width: 30em; }
+    .done-panel .btn { margin-top: 28px; }
+    .done-panel .btn-ink:hover { background: var(--paper); }
+
+    /* ---------- Footer ---------- */
+    .night { background: var(--night); color: var(--paper); }
+    .night .muted { color: rgba(237, 239, 233, 0.55); }
+    .footer { padding: 26px 0 24px; }
+    .footer-row { display: flex; align-items: center; justify-content: space-between; gap: 16px 28px; flex-wrap: wrap; }
+    .footer .logo img { filter: none; height: 26px; }
+    .footer .logo i { box-shadow: none; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 8px 26px; }
+    .footer-links a:hover { color: var(--signal); }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 1000px) {
+      .side, .form, .done-panel { grid-column: 1 / -1; }
+      .side { position: static; }
+      .progress, .direct { display: none; }
+      .next { display: grid; grid-template-columns: repeat(3, 1fr); }
+      .next li { border-top: 1px solid var(--ink); border-bottom: 0; padding: 12px 12px 0 0; grid-template-columns: 1fr; }
+      .form { border-top: 1px solid var(--ink); margin-top: clamp(24px, 2.8vw, 40px); }
+      .opts { grid-template-columns: repeat(2, 1fr); }
     }
-    
-    /* Supprimer toutes les ombres */
-    .form-wrapper-dark *,
-    .checkbox-field-dark,
-    .form12_checkbox_field,
-    .w-checkbox,
-    .checkbox-field,
-    .form-content,
-    .form-content-dark {
-      box-shadow: none !important;
-      filter: none !important;
-      text-shadow: none !important;
+    @media (max-width: 760px) {
+      .nav-links, .nav-right .live { display: none; }
+      .nav .logo { border-right: 0; }
+    }
+    @media (max-width: 560px) {
+      body { font-size: 16px; }
+      .next { grid-template-columns: 1fr; }
+      .next li { padding: 12px 0; grid-template-columns: 34px 1fr; }
+      .q { grid-template-columns: 1fr; }
+      .q > .n { padding: 0 0 8px; }
+      .q h2 small { display: block; margin: 8px 0 0; }
+      .fields { grid-template-columns: 1fr; }
+      .opts.row { grid-template-columns: 1fr; }
+      .sheet { border-top: 0; }
+      .opt span { min-height: 80px; }
+      .nav-back span { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .live::before { animation: none; }
     }
   </style>
 </head>
-<body class="body-form-dark">
-  <!-- Contenu de repli lisible par les IA et crawlers (sans JavaScript). Invisible pour les visiteurs (JS actif). -->
-  <noscript>
-    <main style="max-width:760px;margin:0 auto;padding:2rem;color:#fff">
-      <h1>Démarrer un projet avec Arqova</h1>
-      <p>Arqova (Lucas Choucroun) conçoit des automatisations (n8n), des agents IA (Claude), des intégrations MCP, des applications web et mobiles (Expo / React Native), des API (FastAPI) et des sites sur-mesure — de l'idée au produit livré, en cycles courts.</p>
-      <h2>Comment travailler avec Arqova</h2>
-      <p>Décrivez votre besoin (automatisation, agent IA, application ou site), votre objectif et votre délai. Vous recevez une réponse rapide avec une proposition adaptée.</p>
-      <p>Contact : <a href="https://www.linkedin.com/in/lucas-choucroun-8541b0217/">LinkedIn — Lucas Choucroun</a></p>
-    </main>
-  </noscript>
-  <div class="form-full-dark" id="app"></div>
+<body>
+
+  <header class="nav">
+    <div class="nav-inner">
+      <a href="/" class="logo" aria-label="Arqova, accueil"><img src="/images/arqova-lg-dark1.png" alt="Arqova" width="87" height="24"><i></i></a>
+      <nav class="nav-links mono" aria-label="Navigation principale">
+        <a href="/#work">Références</a>
+        <a href="/#capability">Expertise</a>
+        <a href="/#steps">Méthode</a>
+        <a href="/#pricing">Tarifs</a>
+      </nav>
+      <div class="nav-right">
+        <span class="live mono">Disponible</span>
+        <a href="/" class="nav-back">
+          <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M16 9H3M8 4L3 9l5 5"/></svg>
+          <span>Retour au site</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="head">
+      <div class="wrap">
+        <div class="head-meta mono">
+          <span>Fiche de cadrage · Démarrer un projet</span>
+          <span class="muted">6 rubriques · 2 minutes</span>
+        </div>
+        <h1 class="display">Parlons de <span class="mark">votre projet</span></h1>
+        <p class="lead">Décrivez votre besoin (automatisation, agent IA, application ou site), votre objectif et votre budget. Vous recevez une réponse rapide avec une proposition adaptée.</p>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <div class="grid sheet" id="sheet">
+
+        <!-- Colonne latérale -->
+        <aside class="side">
+          <ol class="next" aria-label="Ce qui se passe ensuite">
+            <li><span class="mono n">01</span><div><b>On vous répond sous 24 h</b><span class="t">Votre demande est lue par la personne qui codera le projet.</span></div></li>
+            <li><span class="mono n">02</span><div><b>Appel découverte, 30 min</b><span class="t">Offert. On cadre vos objectifs et le périmètre.</span></div></li>
+            <li><span class="mono n">03</span><div><b>Proposition sous 48 h</b><span class="t">Chiffrée, avec roadmap, jalons et livrables.</span></div></li>
+          </ol>
+
+          <div class="progress" aria-live="polite">
+            <div class="progress-top"><span class="mono">Fiche complétée</span><b class="display"><span id="count">0</span>/5</b></div>
+            <div class="progress-bar" id="bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+            <ul class="mono" id="checklist">
+              <li data-k="type">Type de projet</li>
+              <li data-k="cdc">Cahier des charges</li>
+              <li data-k="design">Design</li>
+              <li data-k="budget">Budget</li>
+              <li data-k="contact">Coordonnées</li>
+            </ul>
+          </div>
+
+          <div class="direct">
+            <span class="mono muted">Vous préférez écrire directement ?</span>
+            <a href="mailto:team@arqova.fr">team@arqova.fr</a>
+            <a href="https://www.linkedin.com/in/lucas-choucroun-8541b0217/" target="_blank" rel="noopener">LinkedIn — Lucas Choucroun ↗</a>
+          </div>
+        </aside>
+
+        <!-- Formulaire -->
+        <form class="form" id="form" novalidate>
+
+          <div class="q" id="q-type" role="group" aria-labelledby="l-type">
+            <span class="mono n">01</span>
+            <div>
+              <h2 class="display" id="l-type">Que recherchez-vous ? <small>Plusieurs choix possibles</small></h2>
+              <div class="body opts">
+                <label class="opt"><input class="sr" type="checkbox" name="type" value="Site Vitrine"><span>Site vitrine</span></label>
+                <label class="opt"><input class="sr" type="checkbox" name="type" value="Application Web"><span>Application web</span></label>
+                <label class="opt"><input class="sr" type="checkbox" name="type" value="Application Mobile"><span>Application mobile</span></label>
+                <label class="opt"><input class="sr" type="checkbox" name="type" value="E-commerce"><span>E-commerce</span></label>
+                <label class="opt"><input class="sr" type="checkbox" name="type" value="Agent IA"><span>Agent IA / Chatbot</span></label>
+                <label class="opt"><input class="sr" type="checkbox" name="type" value="Automatisation n8n"><span>Automatisation n8n</span></label>
+                <label class="opt"><input class="sr" type="checkbox" name="type" value="API / Integration"><span>API / Intégration</span></label>
+                <label class="opt"><input class="sr" type="checkbox" name="type" value="Audit IA"><span>Audit / Conseil IA</span></label>
+              </div>
+              <p class="err mono" role="alert">Sélectionnez au moins un type de projet.</p>
+            </div>
+          </div>
+
+          <div class="q" id="q-cdc" role="radiogroup" aria-labelledby="l-cdc">
+            <span class="mono n">02</span>
+            <div>
+              <h2 class="display" id="l-cdc">Avez-vous établi un cahier des charges ?</h2>
+              <p class="hint">Pas d'inquiétude ! Nous pouvons vous accompagner dans cette étape de votre projet.</p>
+              <div class="body opts two">
+                <label class="opt"><input class="sr" type="radio" name="cdc" value="CDC"><span>Oui</span></label>
+                <label class="opt"><input class="sr" type="radio" name="cdc" value="NoCDC"><span>Non</span></label>
+              </div>
+              <div class="files" data-src="cdc" hidden>
+                  <div class="files-top">
+                    <p>Joignez votre cahier des charges : on le lit avant le premier appel.</p>
+                    <label class="btn btn-line" for="file-cdc">Ajouter des fichiers
+                      <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M9 3v12M3 9h12"/></svg>
+                    </label>
+                    <input class="sr" type="file" id="file-cdc" multiple accept=".pdf,.jpg,.jpeg,.png,.doc,.docx">
+                  </div>
+                  <ul class="files-list mono"></ul>
+                  <p class="mono ferr" role="alert" hidden></p>
+                </div>
+              <p class="err mono" role="alert">Répondez par Oui ou Non.</p>
+            </div>
+          </div>
+
+          <div class="q" id="q-design" role="radiogroup" aria-labelledby="l-design">
+            <span class="mono n">03</span>
+            <div>
+              <h2 class="display" id="l-design">Avez-vous un logo, un design ou une maquette ?</h2>
+              <p class="hint">Là aussi, en fonction de votre besoin, nous vous proposons un service adapté.</p>
+              <div class="body opts two">
+                <label class="opt"><input class="sr" type="radio" name="design" value="YesDesign"><span>Oui</span></label>
+                <label class="opt"><input class="sr" type="radio" name="design" value="NoDesign"><span>Non</span></label>
+              </div>
+              <div class="files" data-src="design" hidden>
+                  <div class="files-top">
+                    <p>Joignez votre logo, votre design ou votre maquette.</p>
+                    <label class="btn btn-line" for="file-design">Ajouter des fichiers
+                      <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M9 3v12M3 9h12"/></svg>
+                    </label>
+                    <input class="sr" type="file" id="file-design" multiple accept=".pdf,.jpg,.jpeg,.png,.doc,.docx">
+                  </div>
+                  <ul class="files-list mono"></ul>
+                  <p class="mono ferr" role="alert" hidden></p>
+                </div>
+              <p class="err mono" role="alert">Répondez par Oui ou Non.</p>
+            </div>
+          </div>
+
+          <div class="q" id="q-budget" role="group" aria-labelledby="l-budget">
+            <span class="mono n">04</span>
+            <div>
+              <h2 class="display" id="l-budget">Quel est votre budget ? <small>2 tranches maximum</small></h2>
+              <div class="body opts row">
+                <label class="opt"><input class="sr" type="checkbox" name="budget" value="1000+"><span>500 € – 2 500 €</span></label>
+                <label class="opt"><input class="sr" type="checkbox" name="budget" value="2500+"><span>2 500 € – 10 000 €</span></label>
+                <label class="opt"><input class="sr" type="checkbox" name="budget" value="10000+"><span>10 000 € – 20 000 €</span></label>
+                <label class="opt"><input class="sr" type="checkbox" name="budget" value="20000+"><span>20 000 € +</span></label>
+              </div>
+              <p class="err mono" role="alert">Sélectionnez au moins une tranche de budget.</p>
+            </div>
+          </div>
+
+          <div class="q" id="q-details">
+            <span class="mono n">05</span>
+            <div>
+              <h2 class="display">Votre projet en quelques mots <small>Optionnel</small></h2>
+              <div class="body">
+                <div class="field">
+                  <label class="mono" for="details"><span>Détaillez votre projet</span><em><span id="chars">0</span> / 1000</em></label>
+                  <textarea class="input" id="details" name="projectDetails" maxlength="1000" rows="4" placeholder="Décrivez votre projet en quelques mots..."></textarea>
+                </div>
+                <div class="files" data-src="other">
+                  <div class="files-top">
+                    <p>D'autres fichiers à joindre ? Branding, documents, captures…</p>
+                    <label class="btn btn-line" for="file-other">Ajouter des fichiers
+                      <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M9 3v12M3 9h12"/></svg>
+                    </label>
+                    <input class="sr" type="file" id="file-other" multiple accept=".pdf,.jpg,.jpeg,.png,.doc,.docx">
+                  </div>
+                  <ul class="files-list mono"></ul>
+                  <p class="mono muted">PDF, JPEG, PNG, DOC · 3 Mo maximum au total, tous fichiers confondus</p>
+                  <p class="mono ferr" role="alert" hidden></p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="q" id="q-contact">
+            <span class="mono n">06</span>
+            <div>
+              <h2 class="display">Vos coordonnées</h2>
+              <p class="hint">Nous sommes impatients de vous rencontrer. Vos informations sont bien gardées.</p>
+              <div class="body fields">
+                <div class="field" id="f-lastname">
+                  <label class="mono" for="lastname"><span>Votre nom</span></label>
+                  <input class="input" type="text" id="lastname" name="lastname" maxlength="256" autocomplete="family-name">
+                  <span class="mono ferr" role="alert">Indiquez votre nom ou votre prénom.</span>
+                </div>
+                <div class="field" id="f-firstname">
+                  <label class="mono" for="firstname"><span>Votre prénom</span></label>
+                  <input class="input" type="text" id="firstname" name="firstname" maxlength="256" autocomplete="given-name">
+                </div>
+                <div class="field" id="f-email">
+                  <label class="mono" for="email"><span>Votre e-mail</span></label>
+                  <input class="input" type="email" id="email" name="email" maxlength="256" autocomplete="email" placeholder="nom@email.com">
+                  <span class="mono ferr" role="alert">Saisissez une adresse e-mail valide.</span>
+                </div>
+                <div class="field">
+                  <label class="mono" for="phone"><span>Téléphone</span><em>Optionnel</em></label>
+                  <input class="input" type="tel" id="phone" name="phone" maxlength="256" autocomplete="tel" placeholder="(+33)">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="send">
+            <p class="send-err" id="send-err" role="alert"></p>
+            <button type="submit" class="btn btn-ink" id="submit"><span id="submit-label">Envoyer ma demande</span>
+              <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M2 9h13M10 4l5 5-5 5"/></svg>
+            </button>
+            <div class="send-note mono muted"><span>Réponse sous 24 h</span><span>Premier appel de 30 min offert</span></div>
+          </div>
+        </form>
+
+        <!-- Confirmation -->
+        <div class="done-panel" id="done" tabindex="-1">
+          <h2 class="display">Merci !</h2>
+          <p>Votre demande est bien partie. Nous vous contacterons dans les plus brefs délais, sous 24 h. Un e-mail de confirmation vient de vous être envoyé.</p>
+          <a href="/" class="btn btn-ink">Retour au site
+            <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M2 9h13M10 4l5 5-5 5"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer night">
+    <div class="wrap">
+      <div class="footer-row">
+        <a href="/" class="logo" aria-label="Arqova"><img src="/images/arqova-lg-dark1.png" alt="Arqova" width="95" height="26"><i></i></a>
+        <nav class="footer-links mono" aria-label="Pied de page">
+          <a href="/#work">Références</a>
+          <a href="/#steps">Méthode</a>
+          <a href="/#pricing">Tarifs</a>
+          <a href="https://www.linkedin.com/in/lucas-choucroun-8541b0217/" target="_blank" rel="noopener">LinkedIn ↗</a>
+        </nav>
+        <span class="mono muted">© <span id="year">2026</span> Arqova · MACITE SAS</span>
+      </div>
+    </div>
+  </footer>
+
   <script>
-    // Force le fond sombre immédiatement
-    document.documentElement.style.background = 'linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 50%, #1e1e1e 100%)';
-    document.body.style.background = 'linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 50%, #1e1e1e 100%)';
-    document.body.style.color = '#ffffff';
-    
-    // Force le fond sur tous les éléments
-    function forceDarkBackground() {
-      const app = document.getElementById('app');
-      if (app) {
-        app.style.background = 'linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 50%, #1e1e1e 100%)';
-        app.style.minHeight = '100vh';
+    (function () {
+      var $ = function (id) { return document.getElementById(id); };
+      var form = $('form');
+      var EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      var MAX_BYTES = 3 * 1024 * 1024;
+      var ALLOWED = ['application/pdf', 'image/jpeg', 'image/jpg', 'image/png', 'application/msword',
+        'application/vnd.openxmlformats-officedocument.wordprocessingml.document'];
+      var files = [];
+      var tried = false;
+
+      $('year').textContent = new Date().getFullYear();
+
+      function checked(name) {
+        return Array.prototype.slice.call(form.querySelectorAll('input[name="' + name + '"]:checked')).map(function (i) { return i.value; });
       }
-      
-      // Forcer sur tous les divs
-      const allDivs = document.querySelectorAll('div');
-      allDivs.forEach(div => {
-        if (!div.style.background || div.style.background === 'transparent') {
-          div.style.background = 'transparent';
+      function val(id) { return $(id).value.trim(); }
+
+      function state() {
+        var email = val('email');
+        return {
+          type: checked('type').length > 0,
+          cdc: checked('cdc').length > 0,
+          design: checked('design').length > 0,
+          budget: checked('budget').length > 0,
+          name: !!(val('lastname') || val('firstname')),
+          email: EMAIL.test(email)
+        };
+      }
+
+      function refresh() {
+        var s = state();
+        var keys = { type: s.type, cdc: s.cdc, design: s.design, budget: s.budget, contact: s.name && s.email };
+        var n = 0;
+        Object.keys(keys).forEach(function (k) {
+          if (keys[k]) n++;
+          var li = document.querySelector('#checklist [data-k="' + k + '"]');
+          if (li) li.classList.toggle('on', keys[k]);
+          var q = $('q-' + k);
+          if (q) q.classList.toggle('done', keys[k]);
+        });
+        $('count').textContent = n;
+        Array.prototype.forEach.call($('bar').children, function (seg, i) { seg.classList.toggle('on', i < n); });
+
+        // Budget : 2 tranches maximum
+        var budget = form.querySelectorAll('input[name="budget"]');
+        var full = checked('budget').length >= 2;
+        Array.prototype.forEach.call(budget, function (i) { i.disabled = full && !i.checked; });
+
+        syncFileBlocks();
+        if (tried) showErrors(s);
+        return s;
+      }
+
+      function showErrors(s) {
+        $('q-type').classList.toggle('invalid', !s.type);
+        $('q-cdc').classList.toggle('invalid', !s.cdc);
+        $('q-design').classList.toggle('invalid', !s.design);
+        $('q-budget').classList.toggle('invalid', !s.budget);
+        $('f-lastname').classList.toggle('invalid', !s.name);
+        $('f-email').classList.toggle('invalid', !s.email);
+      }
+
+      form.addEventListener('input', refresh);
+      form.addEventListener('change', refresh);
+      $('details').addEventListener('input', function () { $('chars').textContent = this.value.length; });
+
+      /* ----- Fichiers : un bloc sous chaque « Oui », plus un bloc libre ----- */
+      var blocks = Array.prototype.slice.call(document.querySelectorAll('.files'));
+      function fmt(b) { return b < 1024 * 1024 ? Math.max(1, Math.round(b / 1024)) + ' Ko' : (b / 1024 / 1024).toFixed(1).replace('.', ',') + ' Mo'; }
+      function fileError(block, msg) { var e = block.querySelector('.ferr'); e.textContent = msg || ''; e.hidden = !msg; }
+      function renderFiles() {
+        blocks.forEach(function (block) {
+          var src = block.dataset.src;
+          var list = block.querySelector('.files-list');
+          list.innerHTML = '';
+          files.forEach(function (f) {
+            if (f.src !== src) return;
+            var li = document.createElement('li');
+            var name = document.createElement('span');
+            name.textContent = f.file.name + ' · ' + fmt(f.file.size);
+            var rm = document.createElement('button');
+            rm.type = 'button'; rm.textContent = '×'; rm.setAttribute('aria-label', 'Retirer ' + f.file.name);
+            rm.addEventListener('click', function () { files.splice(files.indexOf(f), 1); fileError(block, ''); renderFiles(); });
+            li.appendChild(name); li.appendChild(rm); list.appendChild(li);
+          });
+        });
+      }
+      function addFiles(block, list) {
+        fileError(block, '');
+        Array.prototype.forEach.call(list, function (file) {
+          if (ALLOWED.indexOf(file.type) === -1) { fileError(block, '« ' + file.name + ' » : seuls les fichiers PDF, JPEG, PNG et DOC sont acceptés.'); return; }
+          var total = files.reduce(function (t, x) { return t + x.file.size; }, 0);
+          if (total + file.size > MAX_BYTES) { fileError(block, '« ' + file.name + ' » dépasse la limite de 3 Mo au total.'); return; }
+          files.push({ file: file, src: block.dataset.src });
+        });
+        renderFiles();
+      }
+      blocks.forEach(function (block) {
+        block.querySelector('input[type="file"]').addEventListener('change', function () { addFiles(block, this.files); this.value = ''; });
+        ['dragenter', 'dragover'].forEach(function (ev) { block.addEventListener(ev, function (e) { e.preventDefault(); block.classList.add('drag'); }); });
+        ['dragleave', 'drop'].forEach(function (ev) { block.addEventListener(ev, function (e) { e.preventDefault(); block.classList.remove('drag'); }); });
+        block.addEventListener('drop', function (e) { if (e.dataTransfer && e.dataTransfer.files) addFiles(block, e.dataTransfer.files); });
+      });
+      // Le bloc n'existe que si la réponse est « Oui » ; repasser à « Non » retire ses fichiers.
+      function syncFileBlocks() {
+        [['cdc', 'CDC'], ['design', 'YesDesign']].forEach(function (p) {
+          var block = document.querySelector('.files[data-src="' + p[0] + '"]');
+          var yes = checked(p[0])[0] === p[1];
+          if (block.hidden === !yes) return;
+          block.hidden = !yes;
+          if (!yes) { files = files.filter(function (f) { return f.src !== p[0]; }); fileError(block, ''); renderFiles(); }
+        });
+      }
+
+      function toDataUrl(file) {
+        return new Promise(function (resolve, reject) {
+          var r = new FileReader();
+          r.onload = function () { resolve(r.result); };
+          r.onerror = reject;
+          r.readAsDataURL(file);
+        });
+      }
+
+      /* ----- Envoi ----- */
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        tried = true;
+        var s = refresh();
+        var sendErr = $('send-err');
+        sendErr.classList.remove('on');
+
+        var firstBad = !s.type ? $('q-type') : !s.cdc ? $('q-cdc') : !s.design ? $('q-design') : !s.budget ? $('q-budget')
+          : !s.name ? $('lastname') : !s.email ? $('email') : null;
+        if (firstBad) {
+          sendErr.textContent = 'Il manque quelques réponses : elles sont signalées en rouge.';
+          sendErr.classList.add('on');
+          firstBad.scrollIntoView({ block: 'center' });
+          if (firstBad.focus && firstBad.tagName === 'INPUT') firstBad.focus({ preventScroll: true });
+          return;
         }
+
+        var btn = $('submit');
+        btn.disabled = true;
+        $('submit-label').textContent = 'Envoi en cours…';
+
+        Promise.all(files.map(function (f) {
+          return toDataUrl(f.file).then(function (dataUrl) { return { filename: f.file.name, dataUrl: dataUrl }; });
+        })).then(function (pdfs) {
+          var answers = {
+            type: checked('type'),
+            lastname: val('lastname') || null,
+            firstname: val('firstname') || null,
+            phone: val('phone') || null,
+            cdc: checked('cdc'),
+            design: checked('design'),
+            budget: checked('budget'),
+            email: val('email'),
+            projectDetails: val('details') || null
+          };
+          return window.fetch('/api/contact', {
+            method: 'POST',
+            headers: { 'content-type': 'application/json' },
+            body: JSON.stringify({ answers: answers, pdfs: pdfs })
+          });
+        }).then(function (r) {
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          $('sheet').classList.add('sent');
+          var done = $('done');
+          done.scrollIntoView({ block: 'center' });
+          done.focus({ preventScroll: true });
+        }).catch(function () {
+          btn.disabled = false;
+          $('submit-label').textContent = 'Envoyer ma demande';
+          sendErr.textContent = "L'envoi n'a pas abouti. Réessayez, ou écrivez directement à team@arqova.fr.";
+          sendErr.classList.add('on');
+        });
       });
-      
-      // Forcer la couleur blanche sur tous les textes
-      const allTextElements = document.querySelectorAll('h1, h2, h3, h4, h5, h6, p, span, div, label, .form-section-title, .checkbox-title, .field-title, .paragraph, .text-block-3, .text-counter');
-      allTextElements.forEach(element => {
-        if (!element.classList.contains('form-section-title-dark')) {
-          element.style.color = '#ffffff';
-        }
-      });
-      
-      // Titres avec dégradé vert
-      const titleElements = document.querySelectorAll('.form-section-title-dark');
-      titleElements.forEach(element => {
-        element.style.background = 'linear-gradient(135deg, #36b37e 0%, #00d4aa 100%)';
-        element.style.webkitBackgroundClip = 'text';
-        element.style.webkitTextFillColor = 'transparent';
-        element.style.backgroundClip = 'text';
-        element.style.color = 'transparent';
-      });
-      
-      // Supprimer toutes les ombres
-      const allElements = document.querySelectorAll('*');
-      allElements.forEach(element => {
-        element.style.boxShadow = 'none';
-        element.style.filter = 'none';
-        element.style.textShadow = 'none';
-      });
-    }
-    
-    // Exécuter immédiatement et après le chargement
-    forceDarkBackground();
-    document.addEventListener('DOMContentLoaded', forceDarkBackground);
-    window.addEventListener('load', forceDarkBackground);
-    
-    // Exécuter toutes les 100ms pour s'assurer que ça reste
-    setInterval(forceDarkBackground, 100);
+
+      refresh();
+    })();
   </script>
-  <script type="module" src="/main.ts"></script>
 </body>
 </html>
