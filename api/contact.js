@@ -144,13 +144,8 @@ export function buildConfirmationHtml(a, fromEmail) {
             </td>
           </tr>
           <tr>
-            <td style="padding:32px 28px 36px;">
-              <table role="presentation" cellpadding="0" cellspacing="0" border="0">
-                <tr>
-                  <td style="background:${INK};"><a href="https://www.arqova.fr/#work" style="display:inline-block;padding:16px 24px;font-family:${BODY};font-size:16px;font-weight:600;color:${PAPER};text-decoration:none;">Voir nos références &nbsp;&rarr;</a></td>
-                </tr>
-              </table>
-              <p style="margin:22px 0 0;font-family:${BODY};font-size:15px;line-height:22px;color:${GREY};">Une précision à ajouter ? Répondez simplement à cet e-mail.</p>
+            <td style="padding:26px 28px 34px;">
+              <p style="margin:0;font-family:${BODY};font-size:15px;line-height:22px;color:${GREY};">Une précision à ajouter ? Répondez simplement à cet e-mail.</p>
             </td>
           </tr>
           <tr>
@@ -172,6 +167,124 @@ export function buildConfirmationHtml(a, fromEmail) {
 </html>`;
 }
 
+// ---------- E-mail interne : la fiche du nouveau client ----------
+function clientName(a) {
+  const n = [a.firstname, a.lastname].filter(Boolean).join(' ').replace(/\s+/g, ' ').trim();
+  return n || a.email || 'sans nom';
+}
+function plain(list, map) {
+  return (Array.isArray(list) ? list : []).map(v => map[v] || v).join(', ');
+}
+
+export function buildInternalText(a, attachments = []) {
+  const NL = String.fromCharCode(10);
+  return [
+    `Nouveau client : ${clientName(a)}`,
+    '',
+    `E-mail : ${a.email || '-'}`,
+    `Téléphone : ${a.phone || '-'}`,
+    '',
+    `Projet : ${plain(a.type, TYPE_LABELS) || '-'}`,
+    `Budget : ${plain(a.budget, BUDGET_LABELS) || '-'}`,
+    `Cahier des charges : ${plain(a.cdc, YESNO_LABELS) || '-'}`,
+    `Logo, design, maquette : ${plain(a.design, YESNO_LABELS) || '-'}`,
+    '',
+    'Détails du projet :',
+    a.projectDetails || '-',
+    '',
+    `Pièces jointes : ${attachments.length ? attachments.map(f => f.filename).join(', ') : 'aucune'}`
+  ].join(NL);
+}
+
+export function buildInternalHtml(a, attachments = []) {
+  const INK = '#0f1410', PAPER = '#edefe9', GREEN = '#00e07a', GREY = '#5d665f', RULE = '#c9cdc4';
+  const DISPLAY = "'Arial Narrow','Helvetica Neue',Helvetica,Arial,sans-serif";
+  const BODY = "'Helvetica Neue',Helvetica,Arial,sans-serif";
+  const MONO = "Menlo,Consolas,'Courier New',monospace";
+  const mono = `font-family:${MONO};font-size:11px;line-height:16px;letter-spacing:0.6px;text-transform:uppercase;`;
+  const val = `font-family:${BODY};font-size:15px;line-height:21px;font-weight:600;color:${INK};vertical-align:top;`;
+  const link = `color:${INK};text-decoration:underline;`;
+  const none = `<span style="font-weight:400;color:${GREY};">Non renseigné</span>`;
+  const tel = String(a.phone || '').replace(/[^+\d]/g, '');
+
+  const row = (k, v) => `
+              <tr>
+                <td style="padding:11px 12px 11px 0;border-bottom:1px solid ${RULE};${mono}color:${GREY};width:38%;vertical-align:top;">${k}</td>
+                <td style="padding:11px 0;border-bottom:1px solid ${RULE};${val}">${v || none}</td>
+              </tr>`;
+  const section = (title, rowsHtml) => `
+          <tr>
+            <td style="padding:28px 28px 0;">
+              <div style="${mono}color:${INK};padding-bottom:10px;border-bottom:1px solid ${INK};">${title}</div>
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">${rowsHtml}
+              </table>
+            </td>
+          </tr>`;
+
+  const contact = row('E-mail', a.email ? `<a href="mailto:${esc(a.email)}" style="${link}">${esc(a.email)}</a>` : '')
+    + row('Téléphone', a.phone ? `<a href="tel:${esc(tel)}" style="${link}">${esc(a.phone)}</a>` : '');
+  const project = row('Type de projet', labels(a.type, TYPE_LABELS))
+    + row('Budget', labels(a.budget, BUDGET_LABELS))
+    + row('Cahier des charges', labels(a.cdc, YESNO_LABELS))
+    + row('Logo, design, maquette', labels(a.design, YESNO_LABELS))
+    + row('Pièces jointes', attachments.length ? attachments.map(f => esc(f.filename)).join('<br>') : `<span style="font-weight:400;color:${GREY};">Aucune</span>`);
+  const details = a.projectDetails
+    ? `<div style="font-family:${BODY};font-size:16px;line-height:25px;color:${INK};white-space:pre-wrap;">${esc(a.projectDetails)}</div>`
+    : `<div style="font-family:${BODY};font-size:15px;line-height:22px;color:${GREY};">Aucun détail donné.</div>`;
+
+  return `<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light only">
+  <title>Nouveau client</title>
+</head>
+<body style="margin:0;padding:0;background:${PAPER};">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:${PAPER};">
+    <tr>
+      <td align="center" style="padding:28px 12px;">
+        <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;border:1px solid ${INK};background:${PAPER};">
+          <tr>
+            <td style="background:#0c110e;padding:20px 28px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                  <td style="font-family:${BODY};font-size:24px;line-height:28px;font-weight:600;letter-spacing:-0.5px;color:${PAPER};">arqova<span style="color:${GREEN};">.</span></td>
+                  <td align="right" style="${mono}color:#a8ada6;">Formulaire projet <span style="color:${GREEN};">&#9679;</span></td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:34px 28px 0;">
+              <div style="${mono}color:${GREY};">Nouveau client</div>
+              <h1 style="margin:12px 0 0;font-family:${DISPLAY};font-weight:700;font-size:40px;line-height:44px;letter-spacing:-1px;color:${INK};"><span style="background:${GREEN};padding:0 6px;">${esc(clientName(a))}</span></h1>
+            </td>
+          </tr>${section('Contact', contact)}${section('Projet', project)}
+          <tr>
+            <td style="padding:28px 28px 0;">
+              <div style="${mono}color:${INK};padding-bottom:10px;border-bottom:1px solid ${INK};">Détails du projet</div>
+              <div style="padding:14px 0 0;">${details}</div>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:28px 28px 34px;">
+              ${a.email ? `<table role="presentation" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                  <td style="background:${INK};"><a href="mailto:${esc(a.email)}" style="display:inline-block;padding:15px 24px;font-family:${BODY};font-size:16px;font-weight:600;color:${PAPER};text-decoration:none;">Répondre au client &nbsp;&rarr;</a></td>
+                </tr>
+              </table>` : ''}
+              <p style="margin:16px 0 0;font-family:${BODY};font-size:14px;line-height:20px;color:${GREY};">« Répondre » dans votre messagerie écrit aussi directement au client. À recontacter sous 24 h.</p>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>`;
+}
+
 export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method Not Allowed' });
   try {
@@ -181,21 +294,6 @@ export default async function handler(req, res) {
     const transporter = buildTransporter();
     const toEmail = process.env.CONTACT_TO || 'team@arqova.fr';
     const fromEmail = process.env.CONTACT_FROM || 'team@arqova.fr';
-
-    const html = `
-      <p>Nouvelle demande via le formulaire:</p>
-      <ul>
-        <li>Type: ${Array.isArray(a.type) ? a.type.join(', ') : ''}</li>
-        <li>Nom: ${a.lastname || ''}</li>
-        <li>Prénom: ${a.firstname || ''}</li>
-        <li>Téléphone: ${a.phone || ''}</li>
-        <li>CDC: ${Array.isArray(a.cdc) ? a.cdc.join(', ') : ''}</li>
-        <li>Design: ${Array.isArray(a.design) ? a.design.join(', ') : ''}</li>
-        <li>Budget: ${Array.isArray(a.budget) ? a.budget.join(', ') : ''}</li>
-        <li>Email: ${a.email || ''}</li>
-        ${a.projectDetails ? `<li>Détails du projet: ${a.projectDetails}</li>` : ''}
-      </ul>
-    `;
 
     const attachments = Array.isArray(pdfs)
       ? pdfs.map((p, i) => {
@@ -210,8 +308,9 @@ export default async function handler(req, res) {
       from: fromEmail,
       to: toEmail,
       replyTo: a.email || fromEmail,
-      subject: 'Nouvelle demande client',
-      html,
+      subject: `Nouveau client : ${clientName(a)}`,
+      text: buildInternalText(a, attachments),
+      html: buildInternalHtml(a, attachments),
       attachments
     };
 
